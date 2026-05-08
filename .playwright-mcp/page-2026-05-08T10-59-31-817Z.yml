@@ -1,0 +1,456 @@
+- generic [active] [ref=e1]:
+  - dialog "Cookie Consent Banner" [ref=e7]:
+    - button "Close this dialog" [ref=e8] [cursor=pointer]:
+      - img "Close this dialog" [ref=e9]
+    - generic [ref=e10]:
+      - generic [ref=e11]: This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and targeted advertising. You may change your settings at any time or accept the default settings. You may close this banner to continue with only essential cookies.
+      - link "Privacy Policy" [ref=e12] [cursor=pointer]:
+        - /url: /terms
+      - paragraph [ref=e13]:
+        - link "Storage Preferences" [ref=e14] [cursor=pointer]:
+          - /url: "#f9bb07a7-7b2d-4fe9-854e-be7dff4222d7"
+      - group "Storage Preferences" [ref=e15]:
+        - list "Storage Preferences" [ref=e16]:
+          - listitem [ref=e17]:
+            - generic [ref=e18]:
+              - switch "Targeted Advertising" [ref=e19]
+              - generic [ref=e21]: Targeted Advertising
+          - listitem [ref=e22]:
+            - generic [ref=e23]:
+              - switch "Personalization" [ref=e24]
+              - generic [ref=e26]: Personalization
+          - listitem [ref=e27]:
+            - generic [ref=e28]:
+              - switch "Analytics" [ref=e29]
+              - generic [ref=e31]: Analytics
+    - generic [ref=e32]:
+      - button "Save" [ref=e33] [cursor=pointer]
+      - button "Accept All" [ref=e34] [cursor=pointer]
+      - button "Reject All" [ref=e35] [cursor=pointer]
+  - generic [ref=e37]:
+    - generic [ref=e39]:
+      - generic [ref=e40]: Create an account and start for free
+      - generic [ref=e41]:
+        - button "Sign Up" [ref=e42] [cursor=pointer]
+        - button "Log In" [ref=e43] [cursor=pointer]
+    - generic [ref=e45]:
+      - generic [ref=e46]:
+        - generic [ref=e48]:
+          - generic [ref=e49]:
+            - button [ref=e50] [cursor=pointer]
+            - generic [ref=e53]:
+              - generic [ref=e54]:
+                - generic [ref=e56]: "Anlas:"
+                - generic [ref=e58]: "0"
+              - button [ref=e60] [cursor=pointer]
+            - button [ref=e63] [cursor=pointer]
+          - generic [ref=e65]:
+            - generic [ref=e66]:
+              - img [ref=e68]
+              - generic [ref=e74]:
+                - generic [ref=e75]: Author
+                - generic [ref=e76]: Anonymous Trial
+            - generic [ref=e78]:
+              - generic [ref=e79]: Account
+              - button "Sign Up" [ref=e80] [cursor=pointer]:
+                - generic [ref=e81]:
+                  - img [ref=e82]
+                  - generic [ref=e85]: Sign Up
+              - button "End Session" [ref=e86] [cursor=pointer]:
+                - generic [ref=e89]: End Session
+              - generic [ref=e90]: Other
+              - button "Quick Start Gallery" [ref=e91] [cursor=pointer]:
+                - generic [ref=e94]: Quick Start Gallery
+              - button "Director Tools" [ref=e95] [cursor=pointer]:
+                - generic [ref=e98]: Director Tools
+              - link "Text Generation" [ref=e99] [cursor=pointer]:
+                - /url: /stories
+                - generic [ref=e103]: Text Generation
+              - button "Tokenizer" [ref=e104] [cursor=pointer]:
+                - generic [ref=e107]: Tokenizer
+              - generic [ref=e108]: Help
+              - button "Tutorial" [ref=e109] [cursor=pointer]:
+                - generic [ref=e112]: Tutorial
+              - link "Documentation" [ref=e113] [cursor=pointer]:
+                - /url: https://docs.novelai.net
+                - generic [ref=e116]: Documentation
+              - button "NovelAI Discord" [ref=e117] [cursor=pointer]:
+                - generic [ref=e120]: NovelAI Discord
+              - generic [ref=e121]:
+                - generic [ref=e122]: Version ac89a8a
+                - generic [ref=e123]:
+                  - log [ref=e125]
+                  - generic [ref=e126] [cursor=pointer]:
+                    - generic [ref=e127]:
+                      - img "English" [ref=e129]
+                      - combobox "Select a language" [ref=e130]
+                    - img [ref=e134]
+        - generic [ref=e136]:
+          - generic [ref=e139]:
+            - log [ref=e141]
+            - generic [ref=e142] [cursor=pointer]:
+              - generic [ref=e143]:
+                - generic [ref=e144]:
+                  - generic [ref=e145]: NAI Diffusion V4.5 Curated
+                  - generic [ref=e146]: A version of our newest model trained on a curated subset of images. Recommended for streaming.
+                - combobox "Select the Model" [ref=e147]
+              - img [ref=e151]
+          - generic [ref=e154]:
+            - generic [ref=e155]:
+              - generic [ref=e156]:
+                - generic [ref=e157]:
+                  - button [ref=e159] [cursor=pointer]
+                  - generic [ref=e161]: Prompt
+                - button [ref=e164] [cursor=pointer]
+              - generic [ref=e166]:
+                - paragraph [ref=e170]
+                - generic [ref=e171]:
+                  - generic [ref=e172]: or
+                  - button "Randomize" [ref=e173] [cursor=pointer]:
+                    - generic [ref=e175]: Randomize
+                - generic [ref=e182]:
+                  - generic [ref=e183]: Quality Tags Enabled
+                  - img [ref=e185]
+              - generic [ref=e188]:
+                - generic [ref=e189]: Undesired Content
+                - button [ref=e191] [cursor=pointer]
+              - generic [ref=e193]:
+                - paragraph [ref=e197]
+                - generic [ref=e204]:
+                  - generic [ref=e205]: UC Preset Enabled
+                  - img [ref=e207]
+            - generic [ref=e211]:
+              - generic [ref=e212]: Add a Base Img (Optional)
+              - generic [ref=e214]:
+                - button [ref=e215] [cursor=pointer]
+                - button [ref=e218] [cursor=pointer]
+            - generic [ref=e221]:
+              - generic [ref=e222]:
+                - text: Character Prompts
+                - text: Customize separate characters.
+              - button "Add Character" [ref=e224] [cursor=pointer]: Add Character
+            - generic [ref=e228]:
+              - generic [ref=e231]:
+                - generic [ref=e232]: Vibe Transfer
+                - generic [ref=e233]: Change the image, keep the vision.
+              - button [ref=e236] [cursor=pointer]
+            - generic [ref=e239]:
+              - generic [ref=e243]:
+                - strong [ref=e245]: Precise Reference
+                - generic [ref=e246]: Add a reference image for a character or style.
+              - button [ref=e248] [cursor=pointer]
+          - generic [ref=e251]:
+            - generic [ref=e252]: Image Settings
+            - generic [ref=e253]:
+              - generic [ref=e254]:
+                - log [ref=e256]
+                - generic [ref=e257] [cursor=pointer]:
+                  - generic [ref=e258]:
+                    - generic [ref=e259]: Normal Portrait
+                    - combobox "Select a Resolution" [ref=e260]
+                  - img [ref=e264]
+              - generic [ref=e266]:
+                - spinbutton [ref=e267]: "832"
+                - button [ref=e268] [cursor=pointer]
+                - spinbutton [ref=e270]: "1216"
+            - generic [ref=e275]:
+              - button "1" [ref=e276] [cursor=pointer]
+              - button "2" [ref=e277] [cursor=pointer]
+              - button "3" [ref=e278] [cursor=pointer]
+              - button "4" [ref=e279] [cursor=pointer]
+        - generic [ref=e280]:
+          - generic [ref=e282]:
+            - generic [ref=e283]:
+              - generic [ref=e284]:
+                - generic [ref=e285]: Steps
+                - spinbutton [ref=e288]: "23"
+              - generic [ref=e289]:
+                - generic [ref=e290]: Guidance
+                - spinbutton [ref=e293]: "5"
+              - generic [ref=e294]:
+                - generic [ref=e295]: Seed
+                - button "N/A" [ref=e296] [cursor=pointer]:
+                  - generic [ref=e297]: N/A
+              - generic [ref=e298]:
+                - generic [ref=e299]: Sampler
+                - button "Euler Ancestral" [ref=e300] [cursor=pointer]:
+                  - generic [ref=e301]: Euler Ancestral
+                - generic:
+                  - generic:
+                    - log [ref=e303]
+                    - generic [ref=e304] [cursor=pointer]:
+                      - generic [ref=e305]:
+                        - generic [ref=e306]: Euler Ancestral
+                        - combobox "Select a sampler" [ref=e307]
+                      - img [ref=e311]
+            - button [ref=e313] [cursor=pointer]
+          - button "Generate 1 Image 17 Anlas" [ref=e315] [cursor=pointer]:
+            - generic [ref=e316]: Generate 1 Image
+            - generic [ref=e317]:
+              - generic [ref=e319]: "17"
+              - generic [ref=e321]: Anlas
+      - generic [ref=e324]:
+        - img [ref=e327]
+        - generic [ref=e337]: Get Started
+        - generic [ref=e338]: Get Inspiration from our quick start gallery!
+        - generic [ref=e339]: Click an image to copy the prompt.
+        - generic [ref=e341]:
+          - generic [ref=e342]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e344]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e346]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e348]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e350]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e352]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e354]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e356]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e358]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e360]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e362]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e364]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e366]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e368]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e370]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e372]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e373]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e374]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e375]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e376]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e377]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e378]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e379]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e380]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e381]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e382]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e383]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e384]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e385]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e386]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e387]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e388]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e389]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e390]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e391]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e392]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e393]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e394]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e395]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e396]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e397]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e398]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e399]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e400]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e401]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e402]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e403]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e404]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e405]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e406]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e407]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e408]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e409]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e410]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e411]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e412]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e413]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e414]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e415]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e416]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e417]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e418]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e419]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e420]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e421]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e422]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e423]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e424]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e425]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e426]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e427]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e428]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e429]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e430]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e431]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e432]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e433]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e434]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e435]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e436]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e437]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e438]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e439]:
+            - button "Copied!":
+              - generic: Copied!
+          - generic [ref=e440]:
+            - button "Copied!":
+              - generic: Copied!
+      - button [ref=e443] [cursor=pointer]
+      - generic [ref=e448]:
+        - generic [ref=e449]:
+          - generic [ref=e450]: History
+          - img [ref=e453]
+        - button [ref=e457] [cursor=pointer]
+  - alert [ref=e460]
