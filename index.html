@@ -6,7 +6,7 @@
     <title>Ekphrasis — Prompt Studio for NovelAI</title>
     <meta
       name="description"
-      content="A Tampermonkey userscript that adds a templating, batch-queue, and randomizer studio to NovelAI Image Generation."
+      content="A Tampermonkey userscript that adds a template, placeholder, batch-queue, and art-style studio to NovelAI Image Generation — model-aware for V5 and V4.5, with live token and Anlas counters."
     />
     <link rel="icon" type="image/svg+xml" href="assets/images/logo1.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1202,7 +1202,7 @@
         <a class="nav-brand" href="#top">
           <img src="assets/images/logo1.svg" alt="" />
           <span><span class="cur">▌</span>ekphrasis</span>
-          <span class="v">v4.0.2</span>
+          <span class="v">v4.3.0</span>
         </a>
         <div class="nav-spacer"></div>
         <div class="nav-links">
@@ -1247,12 +1247,12 @@
           </h1>
           <p class="hero-tagline">
             <strong
-              >Templates, placeholders, framing presets, and a batch
-              queue</strong
+              >Templates, placeholders, framing presets, art-style tools, and a
+              batch queue</strong
             >
             — all overlaid on <code>novelai.net/image</code>. Save prompts you
-            reuse, run permutations automatically, count T5 tokens and Anlas in
-            real time.
+            reuse, run permutations automatically, count tokens and Anlas in
+            real time — model-aware for NovelAI V5 and V4.5.
           </p>
 
           <div class="hero-cta">
@@ -1340,7 +1340,7 @@
           <div class="panel" aria-hidden="true">
             <div class="panel-head">
               <div class="title">
-                <span class="cur">▌</span>ekphrasis<span class="v">v4.0.2</span>
+                <span class="cur">▌</span>ekphrasis<span class="v">v4.3.0</span>
               </div>
               <div class="spacer"></div>
               <div class="ico" title="palette">
@@ -1386,7 +1386,7 @@
                 Templates<span class="ct">12</span>
               </div>
               <div class="panel-tab">Placeholders<span class="ct">4</span></div>
-              <div class="panel-tab">Composition</div>
+              <div class="panel-tab">Tools &amp; Styles</div>
               <div class="panel-tab">Queue<span class="ct">6</span></div>
             </div>
 
@@ -1459,8 +1459,8 @@
                     <line x1="7" y1="7" x2="7.01" y2="7" />
                   </svg>
                 </span>
-                <span>Quality · V4.5 Full</span>
-                <span class="v green">~412/512</span>
+                <span>V5 Full</span>
+                <span class="v green">~412/1471</span>
               </div>
               <div class="strip">
                 <span class="glyph">
@@ -1482,8 +1482,8 @@
                     <line x1="12" y1="2" x2="12" y2="15.5" />
                   </svg>
                 </span>
-                <span>Anlas · Opus plan</span>
-                <span class="v green">0 · base</span>
+                <span>Anlas / image</span>
+                <span class="v green">0 Anlas</span>
               </div>
             </div>
           </div>
@@ -1502,7 +1502,7 @@
         <div class="section-head">
           <span class="eyebrow"><span class="dot"></span>What you get</span>
           <h2 class="section-title">
-            <span class="cur">▌</span>Eight primitives, one panel
+            <span class="cur">▌</span>Ten primitives, one panel
           </h2>
           <p class="section-lede">
             Every feature lives behind a single keyboard-driven surface. Nothing
@@ -1866,8 +1866,9 @@
                 <div class="step-body">
                   <h4>Watch the counters</h4>
                   <p>
-                    Footer strips show live T5 token count and Anlas cost. Green
-                    &le; 400 tokens, yellow up to 480, red beyond.
+                    Footer strips show live token count and Anlas cost, with
+                    thresholds that adapt to the active model — 1,471 tokens on
+                    V5 Full, 703 on V5 Curated, ~505 on V4.5/V4.
                   </p>
                 </div>
               </div>
@@ -2071,7 +2072,7 @@
             <p class="section-lede">
               If something here doesn't answer it, open an
               <a
-                href="../../issues"
+                href="https://github.com/lemburlab/ekphrasis/issues"
                 style="
                   color: var(--ekp-accent);
                   text-decoration: underline;
@@ -2356,7 +2357,7 @@
           <img src="assets/images/logo1.svg" alt="" />
           <span><span style="color: var(--ekp-accent)">▌</span>ekphrasis</span>
         </span>
-        <span>v4.0.2 · MIT</span>
+        <span>v4.3.0 · MIT</span>
         <span class="spacer"></span>
         <a href="./ekphrasis.user.js">Install</a>
         <span class="dot">·</span>
