@@ -29,11 +29,11 @@ Both must always be in sync.
 
 Everything lives in one IIFE. Sections are separated by comment headers:
 
-```
-CONFIGURATION → PRESETS (framing/camera/focus) → STATE → UI BUILDERS → EVENT HANDLERS → INIT
+```text
+CONFIGURATION → PRESETS (style/modifier/quality) → STATE → UI BUILDERS → EVENT HANDLERS → INIT
 ```
 
-Key globals: `CONFIG`, `state`, `FRAMING_PRESETS`, `CAMERA_ANGLE_PRESETS`, `FOCUS_PRESETS`
+Key globals: `CONFIG`, `state`, `STYLE_PRESETS`, `MODIFIER_PRESETS`, `QUALITY_TAG_PRESETS`, `MODEL_TOKEN_LIMITS`, `PANEL_ICONS`, `Randomizer`, `MultiCharacter`
 
 ## Storage Documents
 

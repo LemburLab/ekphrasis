@@ -1247,7 +1247,7 @@
           </h1>
           <p class="hero-tagline">
             <strong
-              >Templates, placeholders, framing presets, art-style tools, and a
+              >Templates, placeholders, art-style tools, and a
               batch queue</strong
             >
             — all overlaid on <code>novelai.net/image</code>. Save prompts you
@@ -1331,10 +1331,7 @@
         <div class="hero-preview">
           <div class="panel-annotation ann-1">
             <strong>Templates</strong>
-            Save snippets, link a negative prompt, apply with
-            <span class="code" style="font-size: 9.5px; padding: 0 3px"
-              >⌘↵</span
-            >
+            Save snippets, link a negative prompt, apply with one click.
           </div>
 
           <div class="panel" aria-hidden="true">
@@ -1343,15 +1340,15 @@
                 <span class="cur">▌</span>ekphrasis<span class="v">v4.3.0</span>
               </div>
               <div class="spacer"></div>
-              <div class="ico" title="palette">
+              <div class="ico" title="close">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
                 >
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.3-4.3" />
+                  <path d="M6 6l12 12" />
+                  <path d="M18 6 6 18" />
                 </svg>
               </div>
               <div class="ico" title="help">
@@ -1387,7 +1384,6 @@
               </div>
               <div class="panel-tab">Placeholders<span class="ct">4</span></div>
               <div class="panel-tab">Tools &amp; Styles</div>
-              <div class="panel-tab">Queue<span class="ct">6</span></div>
             </div>
 
             <div class="panel-body">
@@ -1404,7 +1400,6 @@
                   <path d="m21 21-4.3-4.3" />
                 </svg>
                 <span class="grow">Search templates…</span>
-                <span class="kbd-mini">⌘K</span>
               </div>
 
               <div class="panel-section-head">
@@ -1434,7 +1429,7 @@
               </div>
 
               <div class="panel-actions">
-                <a class="btn primary">Apply<span class="kbd-i">⌘↵</span></a>
+                <a class="btn primary">Apply+</a>
                 <a class="btn secondary">Pos+Neg</a>
                 <a class="btn secondary">+ Queue</a>
               </div>
@@ -1485,6 +1480,29 @@
                 <span>Anlas / image</span>
                 <span class="v green">0 Anlas</span>
               </div>
+              <div class="strip">
+                <span class="glyph">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                  </svg>
+                </span>
+                <span>Queue · 0/0</span>
+                <span class="v">ETA --</span>
+              </div>
             </div>
           </div>
 
@@ -1502,7 +1520,7 @@
         <div class="section-head">
           <span class="eyebrow"><span class="dot"></span>What you get</span>
           <h2 class="section-title">
-            <span class="cur">▌</span>Ten primitives, one panel
+            <span class="cur">▌</span>Nine primitives, one panel
           </h2>
           <p class="section-lede">
             Every feature lives behind a single keyboard-driven surface. Nothing
@@ -1530,7 +1548,8 @@
             <h3>Templates</h3>
             <p>
               Save and reuse prompt snippets. Organize by category, link a
-              negative prompt, apply with one click or <code>⌘↵</code>.
+              negative prompt, apply with one click, or queue every
+              combination at once.
             </p>
           </div>
 
@@ -1600,28 +1619,6 @@
             <p>
               Inline syntax <code>||red|blue|green||</code> expands into
               separate queue entries — combinatorial without scripts.
-            </p>
-          </div>
-
-          <div class="feature">
-            <span class="icon">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="2" y="6" width="20" height="12" rx="2" />
-                <circle cx="12" cy="12" r="3" />
-                <circle cx="6" cy="12" r="0.5" fill="currentColor" />
-              </svg>
-            </span>
-            <h3>Framing Presets</h3>
-            <p>
-              15 named composition bundles — close-up portrait, dutch angle,
-              dynamic action — each appends 2&ndash;4 tags.
             </p>
           </div>
 
@@ -1731,10 +1728,11 @@
                 <path d="M9 9h6v6h-6z" />
               </svg>
             </span>
-            <h3>⌘K Command Palette</h3>
+            <h3>Keyboard Queue Control</h3>
             <p>
-              Apply, queue, switch tabs, jump to a template — every action
-              reachable from one fuzzy-search input.
+              <code>Ctrl↵</code> start/resume, <code>Ctrl.</code> pause,
+              <code>Ctrl⇧.</code> stop — the queue keeps running hands-free and
+              survives page reloads.
             </p>
           </div>
         </div>
@@ -1808,8 +1806,8 @@
                   <h4>Open NovelAI</h4>
                   <p>
                     Visit <code>novelai.net/image</code>. The panel mounts on
-                    the right side. Press <span class="kbd">?</span> in the
-                    header for in-panel reference.
+                    the right side. Open the Help modal (question-mark icon in
+                    the panel header) for in-panel reference.
                   </p>
                 </div>
               </div>
@@ -1855,9 +1853,13 @@
                 <div class="step-body">
                   <h4>Apply or queue</h4>
                   <p>
-                    Hit <span class="kbd">⌘↵</span> to apply now, or
-                    <strong>+ Queue</strong> to append. The queue resumes after
-                    reload — close the tab without losing state.
+                    Click <strong>Apply+</strong>, or <strong>Pos+Neg</strong>
+                    to also send the linked negative. Add combinations with
+                    <strong>+ Add Selected to Queue</strong> — then
+                    <span class="kbd">Ctrl↵</span> starts or resumes,
+                    <span class="kbd">Ctrl.</span> pauses, and
+                    <span class="kbd">Ctrl⇧.</span> stops. The queue resumes
+                    after reload — close the tab without losing state.
                   </p>
                 </div>
               </div>
@@ -1868,7 +1870,7 @@
                   <p>
                     Footer strips show live token count and Anlas cost, with
                     thresholds that adapt to the active model — 1,471 tokens on
-                    V5 Full, 703 on V5 Curated, ~505 on V4.5/V4.
+                    V5 Full, 703 on V5 Curated, 505/512 on V4.5/V4/V3.
                   </p>
                 </div>
               </div>
@@ -1883,8 +1885,8 @@
               <span style="color: var(--ekp-accent)">▌</span> Already installed?
             </h3>
             <p>
-              Press <span class="kbd">?</span> in the panel header for the
-              in-app weight, randomizer, and placeholder reference.
+              Open <strong>Help</strong> from the panel header for the in-app
+              weight, randomizer, and placeholder reference.
             </p>
           </div>
           <a class="btn-primary" href="./ekphrasis.user.js">
@@ -2012,6 +2014,7 @@
             </div>
             <div class="footnote">
               Combinatorial — multiple randomizers in one template multiply.
+              Toggle <code>RAND</code> in the panel footer to enable expansion.
             </div>
           </div>
 
@@ -2337,11 +2340,13 @@
               </summary>
               <div class="answer">
                 <p>
-                  Yes. <span class="kbd">⌘K</span> opens the command palette;
-                  every action in the panel — apply, queue, switch tab, jump to
-                  a template — is reachable from there.
-                  <span class="kbd">⌘↵</span> applies the selected template.
-                  <span class="kbd">?</span> opens in-panel reference.
+                  Queue control is fully keyboard-driven:
+                  <span class="kbd">Ctrl↵</span> starts or resumes the queue,
+                  <span class="kbd">Ctrl.</span> pauses, and
+                  <span class="kbd">Ctrl⇧.</span> stops. Applying is one click
+                  on <strong>Apply+</strong>, and template search is an input
+                  filter. The Help modal (question-mark icon in the panel
+                  header) has the full reference.
                 </p>
               </div>
             </details>

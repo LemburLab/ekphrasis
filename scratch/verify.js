@@ -227,8 +227,75 @@ check("landing page has Tools & Styles feature card", () => {
 });
 check("README documents the toolkit", () => {
   const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
-  if (!readme.includes("Tools & Styles"))
-    throw new Error("README section missing");
+  if (!readme.includes("Tools & Styles")) throw new Error("README section missing");
+});
+
+console.log("\n[Expectation vs reality — landed claims are real]");
+
+check("landing makes no claims about unimplemented features", () => {
+  for (const stale of ["⌘K", "⌘↵", "Command Palette", "Framing Presets", "palette"]
+  ) {
+    if (landing.toLowerCase().includes(stale.toLowerCase()))
+      throw new Error(`stale claim still on landing page: ${stale}`);
+  }
+});
+check("keyboard shortcuts documented on landing exist in script", () => {
+  if (!script.includes('e.key === "Enter"')) throw new Error("Ctrl+Enter handler missing");
+  if (!script.includes('e.key === "."')) throw new Error("Ctrl+. handler missing");
+  if (!landing.includes("Ctrl↵")) throw new Error("landing shortcut hint missing");
+});
+check("Apply+ / Pos+Neg / Add-to-Queue actions wired", () => {
+  for (const id of [
+    "nai-ext-apply-prompt",
+    "nai-ext-apply-both",
+    "nai-ext-add-to-queue",
+  ]) {
+    if (!script.includes(`id="${id}"`)) throw new Error(`button missing: ${id}`);
+    if (!landing.includes(`Apply+`)) throw new Error("mock action label outdated");
+  }
+});
+check("model selector exposes all 7 presets", () => {
+  const count = (script.match(/data-model="/g) || []).length;
+  if (count !== 7) throw new Error(`expected 7 model buttons, found ${count}`);
+});
+check("token limits are model-aware (1471 / 703 / 505 / 512)", () => {
+  for (const limit of ["max: 1471", "max: 703", "max: 505", "max: 512"]) {
+    if (!script.includes(limit)) throw new Error(`missing token limit: ${limit}`);
+  }
+});
+check("queue is resumable across reloads", () => {
+  if (!script.includes("showQueueResumeNotification")) throw new Error("resume notification missing");
+  if (!script.includes("nai-ext-resume-queue")) throw new Error("resume button missing");
+});
+check("queue delay is configurable and persisted", () => {
+  if (!script.includes("delayMs")) throw new Error("delayMs setting missing");
+});
+check("randomizer expansion into queue is wired", () => {
+  if (!script.includes("Randomizer.generateVariations")) throw new Error("variation generator missing");
+});
+check("randomizer RAND toggle exists and is wired", () => {
+  if (!script.includes('id="nai-ext-randomizer-toggle"')) throw new Error("RAND toggle missing");
+  if (!script.includes("state.settings.randomizerEnabled = !state.settings.randomizerEnabled"))
+    throw new Error("toggle handler not wired");
+});
+check("placeholder multi-select expands into cartesian permutations", () => {
+  const m = script.match(/function generatePromptCombinations\([\s\S]*?\n  \}/);
+  if (!m) throw new Error("generatePromptCombinations() missing");
+  if (!m[0].includes("cartesian")) throw new Error("no cartesian expansion");
+});
+check("no telemetry — script performs zero network calls", () => {
+  const banned = /GM_xmlhttpRequest|fetch\(|XMLHttpRequest|new WebSocket/;
+  if (banned.test(script)) throw new Error("network call found in userscript");
+});
+check("panel mounts on the right side of the page", () => {
+  if (!script.includes("position: fixed")) throw new Error("panel not fixed");
+  if (!script.includes("right: 20px")) throw new Error("panel not on the right");
+});
+check("mock preview mirrors real panel structure", () => {
+  for (const label of ["Templates", "Placeholders", "Tools &amp; Styles", "Search templates", "Apply+", "Pos+Neg", "Anlas / image", "V5 Full"]) {
+    if (!landing.includes(label)) throw new Error(`mock element missing: ${label}`);
+  }
+  if (!landing.includes("Queue · 0/0")) throw new Error("queue strip missing in mock");
 });
 
 console.log("\n==============================");
