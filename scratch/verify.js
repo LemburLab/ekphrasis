@@ -325,12 +325,23 @@ check("no dead randomizer-preview code remains", () => {
     "countVariations",
     "nai-ext-randomizer-preview",
   ]) {
-    if (script.includes(dead)) throw new Error(`dead code still present: ${dead}`);
+    if (script.includes(dead))
+      throw new Error(`dead code still present: ${dead}`);
   }
 });
 check("user-created tab names are escaped (category/placeholder)", () => {
-  if (!script.includes('data-category="${escapeHtml(cat)}"')) throw new Error("category tab unescaped");
-  if (!script.includes('data-placeholder="${escapeHtml(type)}"')) throw new Error("placeholder tab unescaped");
+  if (!script.includes('data-category="${escapeHtml(cat)}"'))
+    throw new Error("category tab unescaped");
+  if (!script.includes('data-placeholder="${escapeHtml(type)}"'))
+    throw new Error("placeholder tab unescaped");
+});
+check("landing page shows the current script version", () => {
+  const matches = [...landing.matchAll(/v(\d+\.\d+\.\d+)/g)].map((m) => m[1]);
+  if (!headerVersion || matches.length === 0)
+    throw new Error("no version chip on landing page");
+  const stale = matches.filter((v) => v !== configVersion);
+  if (stale.length > 0)
+    throw new Error(`stale version on landing: ${stale.join(", ")} (script is ${configVersion})`);
 });
 check("mock preview mirrors real panel structure", () => {
   for (const label of [
