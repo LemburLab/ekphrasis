@@ -22,8 +22,9 @@
 | v4.0.2 | May 2026 | UI icon cleanup — emoji → SVG icons throughout, `.nai-ext-neg-badge` CSS class, collapsible `▾`/`▸` chevrons |
 | v4.2.0 | Aug 2026 | NovelAI Diffusion V5 format support — V5 Full / Curated, dynamic token budgets (1471/703), Opus allowance battery, V5 complexity/alpha tags |
 | v4.3.0 | Aug 2026 | Tools & Styles toolkit — Art styles presets UI, Dataset/Rating toggles, V4.5 Ref sheet generator, Multi-char interaction inserters |
+| v4.3.1 | Aug 2026 | Dead randomizer-preview code removed; landing claims synced to real features; escapeHtml coverage on category/placeholder tabs |
 
-All v1–v4.3.0 shipped features are complete. See git history for details.
+All v1–v4.3.1 shipped features are complete. See git history for details.
 
 ---
 

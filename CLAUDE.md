@@ -14,12 +14,13 @@ Single-file Tampermonkey userscript for NovelAI (`novelai.net/image`).
 Use **Semantic Versioning** (`MAJOR.MINOR.PATCH`):
 
 | Change type | Bump |
-|---|---|
+| --- | --- |
 | New feature (new tab, new system) | `MINOR` → 3.2.0 |
 | Bug fix, small tweak, UI polish | `PATCH` → 3.1.1 |
 | Breaking change / major rewrite | `MAJOR` → 4.0.0 |
 
 **Must update 2 places on every change:**
+
 1. `@version` in the UserScript header (line 4)
 2. `CONFIG.VERSION` inside the script (around line 22)
 
@@ -38,7 +39,7 @@ Key globals: `CONFIG`, `state`, `STYLE_PRESETS`, `MODIFIER_PRESETS`, `QUALITY_TA
 ## Storage Documents
 
 | Key | Maps to | Content |
-|-----|---------|---------|
+| ----- | --------- | --------- |
 | `ekphrasis.library.v4` | `library.json` | Unified `templates`, `placeholders`, `categories` |
 | `ekphrasis.settings.v4` | `settings.json` | Queue/model/anlas preferences plus Studio-only flags |
 | `ekphrasis.session.v4` | `session.json` | Queue resume data + `lastUsedTemplateId` |
@@ -55,9 +56,9 @@ Legacy keys (`nai_ext_*`, `nai_ext_templates_v2`, `nai_ext_artists`) are read fo
 - **Queue:** generates permutations of templates × placeholder combinations
 
 ## Model-Specific Tags
- 
+
 | Tag | Description | Model |
-|-----|-------------|-------|
+| ----- | ------------- | ------- |
 | `high complexity` / `ultra complexity` | Complexity scale (primary style/detail lever) | V5+ |
 | `transparent background` / `alpha transparency` | Native 32-channel alpha channel | V5+ |
 | `visual novel sprite` / `visual novel cg` | VN asset rendering styles | V5+ |
@@ -67,30 +68,31 @@ Legacy keys (`nai_ext_*`, `nai_ext_templates_v2`, `nai_ext_artists`) are read fo
 | `background dataset` | No-character mode | V4.5+ |
 | `rating:general` | Content rating | V4+ |
 | `year XXXX` | Era-specific style | V3+ |
- 
+
 ## Known Issues
- 
+
 1. **NovelAI UI Changes**: Script may break if NovelAI updates their UI structure
 2. **Error Detection**: Error popup detection might not catch all error types
 3. **Queue Reliability**: No automatic retry for network failures
 4. **Storage Limits**: LocalStorage has size limitations (~5-10MB)
 5. **Browser Compatibility**: Tested mainly on Chrome/Firefox
- 
+6. **innerHTML rendering**: Panel lists render via `innerHTML` template strings; all dynamic values must pass through `escapeHtml()` (automated lint flags this pattern — a DOM-API refactor is an opt-in follow-up)
+
 ## NovelAI UI Integration
- 
+
 The script finds the prompt textarea via DOM selectors (fragile — may break on NAI updates).
 All generation detection is polling-based (`GENERATION_CHECK_INTERVAL: 1000ms`).
- 
+
 ## Conventions
- 
+
 - ES6+, 2-space indent
 - No external dependencies — pure vanilla JS + GM APIs
 - `GM_getValue`/`GM_setValue` for persistence
 - Prefer modifying existing functions over adding new top-level ones
 - Keep everything in the single IIFE — no module splitting
- 
+
 ## Quality Tags Presets
- 
+
 ```
 V5 Full:       high complexity, very aesthetic, masterpiece, absurdres
 V5 Curated:    high complexity, masterpiece, rating:general

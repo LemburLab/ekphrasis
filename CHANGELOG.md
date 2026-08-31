@@ -4,6 +4,20 @@
 > Since there is no git history, versions prior to 3.2.0 were reconstructed
 > from evidence in the code (migration code, storage key suffixes, comments).
 
+## [4.3.1] — August 2026
+
+### Removed
+- **Dead randomizer-preview code** — removed event handlers for `nai-ext-pick-random`, `nai-ext-queue-all-variations`, and `nai-ext-preview-randomizer`, the `updateRandomizerPreview()` helper, orphaned `RANDOMIZER PREVIEW` CSS rules, the unused `state.randomizerVariations` field, and the unused `Randomizer.countVariations()` utility. None of these elements ever existed in the panel markup, so runtime behavior is unchanged. The wired RAND toggle, expansion-at-queue and random-pick-on-apply paths are untouched.
+
+### Fixed
+- **Escaping gaps in render code** — category names (tab buttons) and placeholder type names were interpolated into innerHTML without `escapeHtml()`. Both are user-created strings; they now render escaped, matching the surrounding code.
+- **Landing page accuracy** — copy and panel mock now only claim implemented features (documented in the previous commit); `CLAUDE.md` key globals corrected (`STYLE_PRESETS`, `MODIFIER_PRESETS`, `QUALITY_TAG_PRESETS`, `MODEL_TOKEN_LIMITS`).
+
+### Known Issues (documented)
+- InnerHTML-based rendering is flagged by automated lint as an XSS pattern; all dynamic values now pass through `escapeHtml()`, and the pattern is documented as a known issue in `CLAUDE.md` with an opt-in DOM-API refactor as follow-up.
+
+---
+
 ## [4.3.0] — August 2026
 
 ### Added

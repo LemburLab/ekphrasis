@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ekphrasis
 // @namespace    ekphrasis
-// @version      4.3.0
+// @version      4.3.1
 // @description  Prompt studio for NovelAI — templates, weights, randomizers, and batch queue
 // @author       lemburlab
 // @match        https://novelai.net/image*
@@ -19,7 +19,7 @@
   // CONFIGURATION
   // ============================================
   const CONFIG = {
-    VERSION: "4.3.0",
+    VERSION: "4.3.1",
     STORAGE_KEY_LIBRARY: "ekphrasis.library.v4",
     STORAGE_KEY_SETTINGS_DOC: "ekphrasis.settings.v4",
     STORAGE_KEY_SESSION: "ekphrasis.session.v4",
@@ -1278,34 +1278,6 @@
             color: var(--ekp-fg-primary);
         }
 
-        /* ============ RANDOMIZER PREVIEW ============ */
-        .nai-ext-randomizer-preview {
-            background: rgba(95, 191, 168, 0.06);
-            border: 1px solid rgba(95, 191, 168, 0.2);
-            border-radius: var(--ekp-radius-sm);
-            padding: 7px;
-            margin-bottom: 7px;
-            font-size: 11px;
-        }
-
-        .nai-ext-randomizer-variation {
-            padding: 4px 8px;
-            margin: 3px 0;
-            background: var(--ekp-bg-elevated);
-            border: 1px solid var(--ekp-border);
-            border-radius: var(--ekp-radius-sm);
-            cursor: pointer;
-            color: var(--ekp-fg-muted);
-            font-family: var(--ekp-font-mono);
-            font-size: 10px;
-            transition: background var(--ekp-duration-fast) var(--ekp-easing);
-        }
-
-        .nai-ext-randomizer-variation:hover {
-            background: var(--ekp-bg-hover);
-            color: var(--ekp-fg-primary);
-        }
-
         /* ============ MULTI-CHARACTER ============ */
         .nai-ext-char-slot {
             display: flex;
@@ -2085,8 +2057,6 @@
     },
     // Weight syntax state
     weightPresets: {}, // Custom weight presets
-    // Randomizer state
-    randomizerVariations: [], // Current randomizer preview variations
     // Multi-character slots
     charSlots: ["base", "char1", "char2"],
     selectedCharSlot: "base",
@@ -3532,14 +3502,6 @@
       );
     },
 
-    // Count total variations
-    countVariations(text) {
-      const randomizers = this.parse(text);
-      if (randomizers.length === 0) return 1;
-
-      return randomizers.reduce((acc, r) => acc * r.options.length, 1);
-    },
-
     // Pick one random option per group (for direct Apply)
     pickRandom(text) {
       const randomizers = this.parse(text);
@@ -3978,7 +3940,7 @@
             isActive && cat !== "all"
               ? `<span class="nai-ext-tab-action" data-cat-edit="${escapeHtml(cat)}" title="Rename">✎</span><span class="nai-ext-tab-action" data-cat-del="${escapeHtml(cat)}" title="Delete">×</span>`
               : "";
-          return `<button class="nai-ext-tab ${isActive ? "active" : ""}" data-category="${cat}">${cat}${actions}</button>`;
+          return `<button class="nai-ext-tab ${isActive ? "active" : ""}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}${actions}</button>`;
         })
         .join("") +
       '<button class="nai-ext-tab nai-ext-tab-add" id="nai-ext-add-category" title="Add category">+</button>';
@@ -4107,7 +4069,7 @@
         const linkedNegativeId = getTemplateLinkedNegativeId(template);
         const hasValidNeg = !!(linkedNegativeId && findNegativeTemplateById(linkedNegativeId));
         const catBadge = category
-          ? `<span class="nai-ext-template-category">${category}</span>`
+          ? `<span class="nai-ext-template-category">${escapeHtml(category)}</span>`
           : "";
         const negBadge = hasValidNeg
           ? `<span class="nai-ext-neg-badge" title="Linked to negative template">N</span>`
@@ -4150,7 +4112,6 @@
         updatePreview();
         updateButtonStates();
         updateWeightEditor();
-        updateRandomizerPreview();
       });
     });
 
@@ -4377,7 +4338,7 @@
           const actions = isActive
             ? `<span class="nai-ext-tab-action" data-ph-edit="${escapeHtml(type)}" title="Rename">✎</span><span class="nai-ext-tab-action" data-ph-del="${escapeHtml(type)}" title="Delete">×</span>`
             : "";
-          return `<button class="nai-ext-tab ${isActive ? "active" : ""}" data-placeholder="${type}">${type}${badge}${actions}</button>`;
+          return `<button class="nai-ext-tab ${isActive ? "active" : ""}" data-placeholder="${escapeHtml(type)}">${escapeHtml(type)}${badge}${actions}</button>`;
         })
         .join("") +
       '<button class="nai-ext-tab nai-ext-tab-add" id="nai-ext-add-placeholder-type">+</button>';
@@ -4717,45 +4678,6 @@
     saveTemplates();
     updatePreview();
     updateWeightEditor();
-  }
-
-  function updateRandomizerPreview() {
-    const info = document.getElementById("nai-ext-randomizer-info");
-    const previewBtn = document.getElementById("nai-ext-preview-randomizer");
-    const preview = document.getElementById("nai-ext-randomizer-preview");
-    const empty = document.getElementById("nai-ext-randomizer-empty");
-    const actions = document.getElementById("nai-ext-randomizer-actions");
-
-    if (!info || !previewBtn || !preview || !empty) return;
-
-    if (state.selectedTemplates.length === 0) {
-      info.style.display = "none";
-      previewBtn.style.display = "none";
-      preview.style.display = "none";
-      empty.style.display = "block";
-      if (actions) actions.style.display = "none";
-      return;
-    }
-
-    const template = state.templates[state.selectedTemplates[0]];
-    const content = typeof template === "object" ? template.content : template;
-
-    const count = Randomizer.countVariations(content);
-
-    if (count <= 1) {
-      info.style.display = "none";
-      previewBtn.style.display = "none";
-      preview.style.display = "none";
-      empty.style.display = "block";
-      if (actions) actions.style.display = "none";
-      return;
-    }
-
-    info.style.display = "block";
-    document.getElementById("nai-ext-randomizer-count").textContent = count;
-    previewBtn.style.display = "block";
-    empty.style.display = "none";
-    if (actions) actions.style.display = "flex";
   }
 
   function renderQueue() {
@@ -5972,7 +5894,6 @@
         updatePreview();
         updateButtonStates();
         updateWeightEditor();
-        updateRandomizerPreview();
       });
 
     document
@@ -6011,87 +5932,6 @@
       });
 
 
-
-    // Randomizer: Pick Random & Apply
-    document
-      .getElementById("nai-ext-pick-random")
-      ?.addEventListener("click", () => {
-        if (state.selectedTemplates.length === 0) return;
-
-        const template = state.templates[state.selectedTemplates[0]];
-        let content =
-          typeof template === "object" ? template.content : template;
-
-        // Apply placeholders first
-        for (const [type, indices] of Object.entries(state.selectedPlaceholders)) {
-          if (indices && indices.length > 0 && state.placeholders[type]) {
-            const value = state.placeholders[type][indices[0]];
-            if (value) {
-              const regex = new RegExp(`\\{${type}\\}`, "gi");
-              content = content.replace(regex, value);
-            }
-          }
-        }
-
-        const variations = Randomizer.generateVariations(content);
-        const random = variations[Math.floor(Math.random() * variations.length)];
-        NovelAI.setPrompt(random);
-      });
-
-    // Randomizer: Queue All Variations
-    document
-      .getElementById("nai-ext-queue-all-variations")
-      ?.addEventListener("click", () => {
-        if (state.selectedTemplates.length === 0) return;
-
-        const template = state.templates[state.selectedTemplates[0]];
-        const content =
-          typeof template === "object" ? template.content : template;
-
-        const prompts = generatePromptCombinations(content);
-        enqueuePrompts(prompts, template);
-
-        saveQueueState();
-        renderQueue();
-        updateButtonStates();
-      });
-
-    // Randomizer preview button
-    document
-      .getElementById("nai-ext-preview-randomizer")
-      ?.addEventListener("click", () => {
-        if (state.selectedTemplates.length === 0) return;
-
-        const template = state.templates[state.selectedTemplates[0]];
-        const content =
-          typeof template === "object" ? template.content : template;
-
-        const variations = Randomizer.generateVariations(content);
-        const preview = document.getElementById("nai-ext-randomizer-preview");
-
-        if (preview) {
-          preview.innerHTML =
-            variations
-              .slice(0, 10)
-              .map(
-                (v, i) =>
-                  `<div class="nai-ext-randomizer-variation" data-index="${i}" style="cursor:pointer;" title="Click to apply">${escapeHtml(v)}</div>`,
-              )
-              .join("") +
-            (variations.length > 10
-              ? `<div style="color:#888;font-size:10px;">...and ${variations.length - 10} more</div>`
-              : "");
-          preview.style.display = "block";
-
-          // Make variations clickable
-          preview.querySelectorAll(".nai-ext-randomizer-variation").forEach((el) => {
-            el.addEventListener("click", () => {
-              const text = el.textContent;
-              NovelAI.setPrompt(text);
-            });
-          });
-        }
-      });
 
     // Tools & Styles Section
     document
