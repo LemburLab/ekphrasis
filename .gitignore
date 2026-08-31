@@ -12,3 +12,9 @@ desktop.ini
 
 # Logs
 *.log
+
+# Local working assets (official copies live in docs/ and assets/images/)
+branding/
+
+# Packaged skill artifact (source folder novelai-v5-prompting/ is committed)
+*.skill
