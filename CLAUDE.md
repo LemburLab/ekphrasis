@@ -4,7 +4,7 @@
 
 Single-file Tampermonkey userscript for NovelAI (`novelai.net/image`).
 **Entry point:** `ekphrasis.user.js`
-**Current version:** 4.0.2 | **Storage documents:** `ekphrasis.library.v4`, `ekphrasis.settings.v4`, `ekphrasis.session.v4`
+**Current version:** 4.3.0 | **Storage documents:** `ekphrasis.library.v4`, `ekphrasis.settings.v4`, `ekphrasis.session.v4`
 
 **Landing page:** `index.html` (brand dark theme, IBM Plex, teal accent `#5FBFA8`)
 **Logo assets:** `assets/images/logo1.svg` (square icon mark), `assets/images/logo2.svg` (wordmark only), `assets/images/logo3.svg` (full `▌ekphrasis` wordmark — primary logo)
@@ -55,38 +55,45 @@ Legacy keys (`nai_ext_*`, `nai_ext_templates_v2`, `nai_ext_artists`) are read fo
 - **Queue:** generates permutations of templates × placeholder combinations
 
 ## Model-Specific Tags
-
+ 
 | Tag | Description | Model |
 |-----|-------------|-------|
+| `high complexity` / `ultra complexity` | Complexity scale (primary style/detail lever) | V5+ |
+| `transparent background` / `alpha transparency` | Native 32-channel alpha channel | V5+ |
+| `visual novel sprite` / `visual novel cg` | VN asset rendering styles | V5+ |
+| `depthness` | Deep contrast shading | V5+ |
+| `meta:novel era` / `meta:golden era` | Era-specific style | V5+ |
 | `fur dataset` | Furry art mode | V4+ |
 | `background dataset` | No-character mode | V4.5+ |
 | `rating:general` | Content rating | V4+ |
 | `year XXXX` | Era-specific style | V3+ |
-
+ 
 ## Known Issues
-
+ 
 1. **NovelAI UI Changes**: Script may break if NovelAI updates their UI structure
 2. **Error Detection**: Error popup detection might not catch all error types
 3. **Queue Reliability**: No automatic retry for network failures
 4. **Storage Limits**: LocalStorage has size limitations (~5-10MB)
 5. **Browser Compatibility**: Tested mainly on Chrome/Firefox
-
+ 
 ## NovelAI UI Integration
-
+ 
 The script finds the prompt textarea via DOM selectors (fragile — may break on NAI updates).
 All generation detection is polling-based (`GENERATION_CHECK_INTERVAL: 1000ms`).
-
+ 
 ## Conventions
-
+ 
 - ES6+, 2-space indent
 - No external dependencies — pure vanilla JS + GM APIs
 - `GM_getValue`/`GM_setValue` for persistence
 - Prefer modifying existing functions over adding new top-level ones
 - Keep everything in the single IIFE — no module splitting
-
+ 
 ## Quality Tags Presets
-
+ 
 ```
+V5 Full:       high complexity, very aesthetic, masterpiece, absurdres
+V5 Curated:    high complexity, masterpiece, rating:general
 V4.5 Full:     location, very aesthetic, masterpiece, no text
 V4.5 Curated:  location, masterpiece, no text, -0.8::feet::, rating:general
 V4 Full:       no text, best quality, very aesthetic, absurdres

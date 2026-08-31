@@ -20,17 +20,21 @@
 | v4.0.0 | May 2026 | Schema v4 alignment — unified library/settings/session docs, ID-based linking, direct `library.json` export/import |
 | v4.0.1 | May 2026 | Panel polish — header brand icon, SemVer badge, drag performance, help modal redesign, minimize state persistence |
 | v4.0.2 | May 2026 | UI icon cleanup — emoji → SVG icons throughout, `.nai-ext-neg-badge` CSS class, collapsible `▾`/`▸` chevrons |
+| v4.2.0 | Aug 2026 | NovelAI Diffusion V5 format support — V5 Full / Curated, dynamic token budgets (1471/703), Opus allowance battery, V5 complexity/alpha tags |
+| v4.3.0 | Aug 2026 | Tools & Styles toolkit — Art styles presets UI, Dataset/Rating toggles, V4.5 Ref sheet generator, Multi-char interaction inserters |
 
-All v1–v4.0.2 shipped features are complete. See git history for details.
+All v1–v4.3.0 shipped features are complete. See git history for details.
 
 ---
 
 ## 🚀 Phase 4: Planned
 
 ### 🔴 Active (in-progress)
+- [x] **Tools & Styles Toolkit** *(v4.3.0)* — Art styles (`STYLE_PRESETS`), Datasets, Ratings, V4.5 Turnaround/Expression generator, Multi-character interaction inserters
+- [x] **NovelAI Diffusion V5 Format Support** *(v4.2.0)* — V5 Full & Curated presets, dynamic token counter (1471/703/505), Opus allowance battery, V5 tags guide
 - [x] **Negative Template UI** *(v3.6.0)* — CRUD tab + positive→negative linking, Both button functional
-- [x] **T5 Token Counter** *(v3.7.0)* — live `~N/512` badge in footer, real-time via MutationObserver
-- [x] **Model-Aware Quality Tags** *(v3.7.0)* — footer Strip 4 with 5 model presets + Insert button
+- [x] **T5 Token Counter** *(v3.7.0)* — live `~N/max` badge in footer, real-time via MutationObserver
+- [x] **Model-Aware Quality Tags** *(v3.7.0)* — footer Strip 4 with model presets + Insert button
 - [x] **Estimated Anlas cost calculator** *(v3.8.0)* — footer Strip 5, Opus toggle, Precise Ref (+5 ea), Vibe Transfer (5th+ +2 ea)
 - [x] **Schema v4 storage alignment** *(v4.0.0)* — `library/settings/session` docs, legacy migration, direct `library.json` export/import
 
@@ -52,13 +56,13 @@ All v1–v4.0.2 shipped features are complete. See git history for details.
 - [ ] Sampler Preset Manager — save named sampler + steps + guidance combinations (e.g. "Fast" = Euler 20 steps, "Quality" = DPM++ 2M SDE 28 steps)
 
 ### NovelAI-Specific
-- [ ] Art style & medium presets UI — `STYLE_PRESETS` already exists in the codebase; UI still needs to be built
-- [ ] Character reference sheet generator (multiple views, turnaround, expression sheet)
-- [ ] Dataset tag toggles: `fur dataset` (V4+), `background dataset` (V4.5+)
-- [ ] Rating tag quick selector: `rating:general`, `rating:sensitive`, etc.
+- [x] Art style & medium presets UI — `STYLE_PRESETS` UI with Movements, Traditional, and Digital media *(v4.3.0)*
+- [x] Character reference sheet generator (Turnaround, Expression Sheet, Costume Concept) *(v4.3.0)*
+- [x] Dataset tag toggles: `fur dataset` (V4+), `background dataset` (V4.5+) *(v4.3.0)*
+- [x] Rating tag quick selector: `rating:general`, `rating:sensitive`, `rating:questionable`, `rating:explicit` *(v4.3.0)*
 - [ ] **Precise Reference Image Library** — save/load reference images with Info Extracted + Strength values; cost tracker (+5 Anlas/ref/image)
 - [ ] **Vibe Transfer Library** — save frequently-used reference images with IE + Strength parameters for quick-apply to generation
-- [ ] Multi-character Interaction Builder — visual builder for `base | char1 | char2` syntax + action tag dropdowns (`source#action`, `target#action`, `mutual#action`)
+- [x] Multi-character Interaction Builder — visual builder for `base | char1 | char2` syntax + action tag inserters (`source#action`, `target#action`, `mutual#action`) *(v4.3.0)*
 
 ---
 

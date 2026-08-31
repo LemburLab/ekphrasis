@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ekphrasis
 // @namespace    ekphrasis
-// @version      4.1.0
+// @version      4.3.0
 // @description  Prompt studio for NovelAI — templates, weights, randomizers, and batch queue
 // @author       lemburlab
 // @match        https://novelai.net/image*
@@ -19,7 +19,7 @@
   // CONFIGURATION
   // ============================================
   const CONFIG = {
-    VERSION: "4.1.0",
+    VERSION: "4.3.0",
     STORAGE_KEY_LIBRARY: "ekphrasis.library.v4",
     STORAGE_KEY_SETTINGS_DOC: "ekphrasis.settings.v4",
     STORAGE_KEY_SESSION: "ekphrasis.session.v4",
@@ -50,6 +50,8 @@
   ];
 
   const MODEL_STORAGE_KEY_MAP = {
+    v5_full: "v5-full",
+    v5_curated: "v5-curated",
     v45_full: "v4-5-full",
     v45_curated: "v4-5-curated",
     v4_full: "v4-full",
@@ -64,6 +66,16 @@
     ]),
   );
 
+  const MODEL_TOKEN_LIMITS = {
+    v5_full:    { max: 1471, warn: 1200, over: 1400, textMax: 750 },
+    v5_curated: { max: 703,  warn: 550,  over: 670,  textMax: 374 },
+    v45_full:   { max: 505,  warn: 400,  over: 480,  textMax: 118 },
+    v45_curated:{ max: 505,  warn: 400,  over: 480,  textMax: 118 },
+    v4_full:    { max: 512,  warn: 400,  over: 480,  textMax: null },
+    v4_curated: { max: 512,  warn: 400,  over: 480,  textMax: null },
+    v3:         { max: 512,  warn: 400,  over: 480,  textMax: null },
+  };
+
   const PANEL_ICONS = Object.freeze({
     brand: `<svg viewBox="0 0 4267 4267" class="nai-ext-brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="1352" y="1600" width="621" height="1055" fill="var(--ekp-accent)"></rect><path fill="var(--ekp-fg-primary)" d="M2585 1737l2.041.236c70.49 8.192 137.389 34.288 190.959 81.764l2.828 2.492c12.932 11.625 25.465 23.787 36.172 37.508 1.58 1.857 3.164 3.711 4.75 5.562 51.17 61.53 76.34 140.23 87.25 218.438l.366 2.551c1.052 7.466 1.882 14.947 2.634 22.449l.209 2.05c2.62 25.988 3.066 51.917 3.041 78.013l-.001 2.355c-.003 4.554-.013 9.108-.036 13.663-.007 1.392-.012 2.784-.016 4.177-.038 10.626-.606 21.111-1.197 31.743l-621 0c1.372 41.159 4.206 80.487 16 120l.847 2.839c8.098 26.598 19.8 52.593 36.153 75.161l1.229 1.701c7.449 10.198 15.835 19.379 24.771 28.299l1.641 1.781c21.424 22.881 52.312 37.845 81.359 48.219l2.143.776c54.368 19.229 122.724 17.171 176.857-.776l2.688-.886c43.202-14.472 82.024-40.15 110.312-76.114.907-1.107 1.816-2.213 2.727-3.316 13.106-15.964 24.446-33.117 35.273-50.684 5.701 3.05 10.635 6.668 15.688 10.688l4.836 3.801 2.347 1.846c2.621 2.05 5.274 4.053 7.942 6.041 5.403 4.026 10.767 8.102 16.125 12.188l2.725 2.077c4.567 3.482 9.132 6.968 13.693 10.458 10.077 7.705 20.212 15.32 30.445 22.816 4.09 2.997 8.149 6.035 12.199 9.086-8.722 16.56-18.787 32.025-30 47l-1.372 1.84c-8.27 11.056-17.168 21.559-26.457 31.77-1.458 1.605-2.906 3.22-4.344 4.844-8.071 9.101-16.56 17.665-25.828 25.547l-2.902 2.566c-20.236 17.813-42.298 32.823-66.098 45.434l-2.01 1.065c-16.217 8.516-33.074 15.804-50.588 21.19-1.644.51-3.285 1.031-4.922 1.563-41.47 13.478-86.121 18.585-129.552 18.442-3.858-.011-7.716 0-11.574.013-15.88.009-31.553-.701-47.354-2.273l-2.245-.215c-73.456-7.079-142.164-34.753-199.755-80.785l-3.113-2.461c-16.393-13.143-32.809-28.162-45.723-44.766-1.612-2.066-3.248-4.06-4.953-6.047-16.2-19.046-29.539-40.67-41.211-62.727l-1.635-3.087c-21.933-41.801-36.358-86.214-44.698-132.571-.491-2.46-1.041-4.844-1.672-7.268-1.002-3.932-1.646-7.882-2.179-11.902l-.303-2.226c-.323-2.398-.638-4.797-.95-7.196l-.33-2.51c-1.623-12.432-2.956-24.87-3.983-37.365l-.178-2.149c-1.623-19.858-2.311-39.678-2.322-59.601l-.002-3.468c.044-48.017 3.722-96.952 13.94-143.97l.772-3.555c16.378-73.884 48.335-142.655 99.505-198.879 1.819-2.015 3.587-4.063 5.348-6.129 7.259-8.323 15.272-15.986 23.688-23.125l2.934-2.598c54.926-48.424 124.879-74.996 197.066-83.402l2.987-.359c34.499-3.931 71.538-3.678 106.013.359zm-56.312 125.562c-15.842.047-31.25.407-46.792 3.792l-2.895.646c-40.039 8.4-81.358 25.846-110.148 55.984l-1.852 2.016c-38.552 41.474-59.765 92.531-68.55 148.133l-.45 2.867c-2.545 15.743-3.358 30.938-4 47l459 0c0-11.425.137-22.036-.914-33.259-.204-1.977-.407-3.953-.603-5.931-1.015-10.259-2.206-20.469-4.074-30.611l-.409-2.2c-7.35-40.967-21.37-81.179-47.613-114.055l-2.387-2.945c-24.654-32.072-62.263-53.513-101.148-63.324l-2.852-.676c-20.254-5.033-40.457-7.541-61.336-7.456l-2.976.019z"></path></svg>`,
     minimize: `<svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>`,
@@ -76,29 +88,92 @@
   const PANEL_CLOSE_ANIMATION_MS = 180;
 
   // ============================================
-  // ============================================
   // ART STYLE PRESETS
   // ============================================
   const STYLE_PRESETS = {
     movements: {
-      abstract: "abstract",
-      art_nouveau: "art nouveau",
-      impressionism: "impressionism",
-      ukiyo_e: "ukiyo-e",
-      realistic: "realistic",
+      label: "Movements",
+      items: [
+        { label: "Art Nouveau", tag: "art nouveau" },
+        { label: "Ukiyo-e", tag: "ukiyo-e" },
+        { label: "Impressionism", tag: "impressionism" },
+        { label: "Realistic", tag: "realistic" },
+        { label: "Surrealism", tag: "surrealism" },
+        { label: "Cyberpunk", tag: "cyberpunk" },
+        { label: "Retro 90s", tag: "retro 90s artstyle" },
+      ],
     },
     traditional: {
-      watercolor: "watercolor",
-      oil_painting: "oil painting",
-      ink: "ink drawing",
-      graphite: "graphite sketch",
-      pastel: "pastel",
+      label: "Traditional",
+      items: [
+        { label: "Watercolor", tag: "watercolor" },
+        { label: "Oil Painting", tag: "oil painting" },
+        { label: "Ink Drawing", tag: "ink drawing" },
+        { label: "Graphite", tag: "graphite sketch" },
+        { label: "Pastel", tag: "pastel" },
+        { label: "Gouache", tag: "gouache" },
+        { label: "Colored Pencil", tag: "colored pencil" },
+      ],
     },
     digital: {
-      painterly: "painterly",
-      sketch: "sketch",
-      lineart: "lineart",
-      vector_trace: "vector style",
+      label: "Digital",
+      items: [
+        { label: "Painterly", tag: "painterly" },
+        { label: "Lineart", tag: "lineart" },
+        { label: "Vector", tag: "vector style" },
+        { label: "Flat Color", tag: "flat color" },
+        { label: "Cel Shaded", tag: "cel shaded" },
+        { label: "Chibi", tag: "chibi" },
+      ],
+    },
+  };
+
+  // ============================================
+  // TAG MODIFIERS & NOVELAI-SPECIFIC PRESETS
+  // ============================================
+  const MODIFIER_PRESETS = {
+    datasets: {
+      label: "Datasets (V4.5+)",
+      items: [
+        { label: "BG Dataset (Scenery)", tag: "background dataset", title: "V4.5 pure scenery mode without characters" },
+        { label: "Fur Dataset", tag: "fur dataset", title: "V4+ furry art mode" },
+      ],
+    },
+    ratings: {
+      label: "Content Rating",
+      items: [
+        { label: "General (SFW)", tag: "rating:general" },
+        { label: "Sensitive", tag: "rating:sensitive" },
+        { label: "Questionable", tag: "rating:questionable" },
+        { label: "Explicit (NSFW)", tag: "rating:explicit" },
+      ],
+    },
+    refSheets: {
+      label: "Reference Sheets (V4.5 Consistency)",
+      items: [
+        { label: "Turnaround Sheet", tags: "character sheet, turnaround, multiple views, full body, neutral pose, simple background, white background", title: "Generate multi-view character reference sheet" },
+        { label: "Expression Sheet", tags: "expression sheet, facial expression study, multiple views, headshot, close-up, simple background", title: "Generate facial expression variations" },
+        { label: "Costume Concept", tags: "costume design sheet, clothing details, accessories breakdown, full body, simple background", title: "Generate clothing/costume details" },
+      ],
+    },
+    v45Suppression: {
+      label: "V4.5 Negative Modifiers",
+      items: [
+        { label: "-0.8::feet::", tag: "-0.8::feet::", title: "Reduce foot focus artifact in V4.5" },
+        { label: "-1::extra limbs::", tag: "-1::extra limbs::", title: "Suppress duplicate limbs" },
+        { label: "-1::bad anatomy::", tag: "-1::bad anatomy::", title: "Suppress distorted anatomy" },
+        { label: "-1::monochrome::", tag: "-1::monochrome::", title: "Enforce color in character" },
+      ],
+    },
+    interactions: {
+      label: "Multi-Char Interactions (V4.5)",
+      items: [
+        { label: "Holding Hands", tag: "mutual#holding hands" },
+        { label: "Hugging", tag: "source#hugging, target#hugging" },
+        { label: "Kissing", tag: "source#kissing, target#kissing" },
+        { label: "Looking At Each Other", tag: "mutual#looking at each other" },
+        { label: "Standing Beside", tag: "mutual#standing next to each other" },
+      ],
     },
   };
 
@@ -106,11 +181,13 @@
   // QUALITY TAG PRESETS (model-aware)
   // ============================================
   const QUALITY_TAG_PRESETS = {
-    v45_full:    { label: "V4.5 Full",  tags: "location, very aesthetic, masterpiece, no text" },
-    v45_curated: { label: "V4.5 Cur",   tags: "location, masterpiece, no text, -0.8::feet::, rating:general" },
-    v4_full:     { label: "V4 Full",    tags: "no text, best quality, very aesthetic, absurdres" },
-    v4_curated:  { label: "V4 Cur",     tags: "rating:general, amazing quality, very aesthetic, absurdres" },
-    v3:          { label: "V3",         tags: "best quality, amazing quality, very aesthetic, absurdres" },
+    v5_full:     { label: "V5 Full",   tags: "high complexity, very aesthetic, masterpiece, absurdres" },
+    v5_curated:  { label: "V5 Cur",    tags: "high complexity, masterpiece, rating:general" },
+    v45_full:    { label: "V4.5 Full", tags: "location, very aesthetic, masterpiece, no text" },
+    v45_curated: { label: "V4.5 Cur",  tags: "location, masterpiece, no text, -0.8::feet::, rating:general" },
+    v4_full:     { label: "V4 Full",   tags: "no text, best quality, very aesthetic, absurdres" },
+    v4_curated:  { label: "V4 Cur",    tags: "rating:general, amazing quality, very aesthetic, absurdres" },
+    v3:          { label: "V3",        tags: "best quality, amazing quality, very aesthetic, absurdres" },
   };
 
   // ============================================
@@ -1305,6 +1382,57 @@
             border-bottom: 1px solid var(--ekp-border);
         }
 
+        /* ============ TOOLS & STYLES SECTION ============ */
+        .nai-ext-tool-subtabs {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .nai-ext-tool-subtab {
+            padding: 3px 7px;
+            font-size: 10px;
+            font-family: var(--ekp-font-mono);
+            background: var(--ekp-bg-input);
+            border: 1px solid var(--ekp-border);
+            border-radius: var(--ekp-radius-sm);
+            color: var(--ekp-fg-muted);
+            cursor: pointer;
+            transition: all var(--ekp-duration-fast) var(--ekp-easing);
+        }
+        .nai-ext-tool-subtab:hover {
+            color: var(--ekp-fg-primary);
+            border-color: var(--ekp-border-strong);
+        }
+        .nai-ext-tool-subtab.active {
+            background: var(--ekp-bg-elevated);
+            color: var(--ekp-accent);
+            border-color: var(--ekp-accent);
+        }
+        .nai-ext-chips-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+        .nai-ext-chip-btn {
+            padding: 3px 7px;
+            font-size: 10px;
+            font-family: var(--ekp-font-mono);
+            background: var(--ekp-bg-surface);
+            border: 1px solid var(--ekp-border);
+            border-radius: var(--ekp-radius-sm);
+            color: var(--ekp-fg-muted);
+            cursor: pointer;
+            text-align: left;
+            transition: all var(--ekp-duration-fast) var(--ekp-easing);
+        }
+        .nai-ext-chip-btn:hover {
+            background: var(--ekp-bg-hover);
+            border-color: var(--ekp-accent);
+            color: var(--ekp-fg-primary);
+        }
+
         /* ============ RESPONSIVE ============ */
         @media (max-height: 800px) {
             #nai-ext-panel {
@@ -1928,6 +2056,7 @@
     selectedPlaceholders: {}, // { artist: [0, 1], character: [0] }
     placeholderRenderLimit: {}, // { artist: 200 }
     currentPlaceholderTab: "artist",
+    currentToolTab: "styles",
     currentCategoryFilter: "all",
     // Template search state
     templateSearchQuery: "",
@@ -1949,7 +2078,7 @@
       panelMinimized: false,
       freeSafeMode: false,
       randomizerEnabled: false,
-      currentModel: "v45_full",
+      currentModel: "v5_full",
       opusPlan: false,
       preciseRefCount: 0,
       vibeCount: 0,
@@ -2051,11 +2180,11 @@
   }
 
   function modelKeyToSchemaValue(modelKey) {
-    return MODEL_STORAGE_KEY_MAP[modelKey] || "v4-5-full";
+    return MODEL_STORAGE_KEY_MAP[modelKey] || "v5-full";
   }
 
   function schemaValueToModelKey(modelValue) {
-    return MODEL_UI_KEY_MAP[modelValue] || "v45_full";
+    return MODEL_UI_KEY_MAP[modelValue] || "v5_full";
   }
 
   function ensureCategoryMeta(label, options = {}) {
@@ -2078,6 +2207,10 @@
       state.categories.push(normalizedLabel);
     }
     return meta;
+  }
+
+  function formatCategoryName(label) {
+    return humanizeToken(label);
   }
 
   function getCategoryLabelById(categoryId) {
@@ -2580,9 +2713,11 @@
         retryMaxAttempts: 0,
       },
       model: {
-        preferred: "v4-5-full",
+        preferred: "v5-full",
         autoApplyQualityTags: false,
         qualityTagsByModel: {
+          "v5-full": QUALITY_TAG_PRESETS.v5_full.tags,
+          "v5-curated": QUALITY_TAG_PRESETS.v5_curated.tags,
           "v4-5-full": QUALITY_TAG_PRESETS.v45_full.tags,
           "v4-5-curated": QUALITY_TAG_PRESETS.v45_curated.tags,
           "v4-full": QUALITY_TAG_PRESETS.v4_full.tags,
@@ -2617,7 +2752,7 @@
       ? legacySettings.delayBetweenGenerations
       : CONFIG.DEFAULT_DELAY;
     settingsDoc.model.preferred = modelKeyToSchemaValue(
-      legacySettings.currentModel || "v45_full",
+      legacySettings.currentModel || "v5_full",
     );
     settingsDoc.anlas.opusFreePlan = !!legacySettings.opusPlan;
     settingsDoc.anlas.preciseRefCount = Number.isFinite(legacySettings.preciseRefCount)
@@ -3529,6 +3664,18 @@
               </div>
 
                 <div class="nai-ext-help-section">
+                    <div class="nai-ext-help-title">NovelAI Diffusion V5 (V5 Full / Curated)</div>
+                    <div class="nai-ext-help-row"><span class="nai-ext-help-syntax">high complexity</span><span>Primary V5 quality lever (also: ultra / medium / low)</span></div>
+                    <div class="nai-ext-help-row"><span class="nai-ext-help-syntax">transparent background</span><span>Native alpha transparency cutout (boost: 2.1::...::)</span></div>
+                    <div class="nai-ext-help-row"><span class="nai-ext-help-syntax">"Quoted text"</span><span>Auto-builds in-image Text block (English, 日本語, 中文)</span></div>
+                    <div class="nai-ext-help-row"><span class="nai-ext-help-syntax">visual novel sprite</span><span>VN production styles: vn bg, cg, chibi, art</span></div>
+                    <div class="nai-ext-help-row"><span class="nai-ext-help-syntax">depthness</span><span>Deep contrast &amp; shading; also meta:novel era / meta:golden era</span></div>
+                    <div class="nai-ext-help-row"><span class="nai-ext-help-syntax">Comic Pages</span><span>Base carries panel layout; character prompts carry dialogue</span></div>
+                    <code class="nai-ext-help-code">1girl, high complexity, visual novel sprite, 2.1::transparent background::</code>
+                    <p class="nai-ext-help-note">Tokens: V5 Full = 1471 (~750 chars text), V5 Curated = 703 (~374 chars text). Opus generates via rechargeable battery (≤28 steps).</p>
+                </div>
+
+                <div class="nai-ext-help-section">
                     <div class="nai-ext-help-title">Weight Syntax</div>
                     <div class="nai-ext-help-row"><span class="nai-ext-help-syntax">3::tag::</span><span>Numerical emphasis — equivalent to {{{tag}}} (V4+)</span></div>
                     <div class="nai-ext-help-row"><span class="nai-ext-help-syntax">-1::tag::</span><span>Negative emphasis — suppresses the tag (V4.5 only)</span></div>
@@ -3652,6 +3799,22 @@
                     </div>
                 </div>
 
+                <!-- Tools & Styles Section -->
+                <div class="nai-ext-section collapsed" id="nai-ext-tools-section">
+                    <div class="nai-ext-section-header collapsible">
+                        TOOLS &amp; STYLES
+                    </div>
+                    <div class="nai-ext-section-content">
+                        <div class="nai-ext-tool-subtabs" id="nai-ext-tool-subtabs">
+                            <button class="nai-ext-tool-subtab active" data-tool-tab="styles">Styles</button>
+                            <button class="nai-ext-tool-subtab" data-tool-tab="modifiers">Modifiers</button>
+                            <button class="nai-ext-tool-subtab" data-tool-tab="refSheets">Ref Sheets</button>
+                            <button class="nai-ext-tool-subtab" data-tool-tab="interactions">Interactions</button>
+                        </div>
+                        <div id="nai-ext-tools-content"></div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- Fixed Footer: Apply + Queue + Settings -->
@@ -3730,6 +3893,8 @@
                     <div class="nai-ext-footer-panel" id="nai-ext-quality-panel">
                         <div style="font-size:10px;color:#666;font-weight:600;margin-bottom:5px;">Model Quality Tags</div>
                         <div id="nai-ext-model-tabs" style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:6px;">
+                            <button class="nai-ext-model-btn" data-model="v5_full">V5 Full</button>
+                            <button class="nai-ext-model-btn" data-model="v5_curated">V5 Cur</button>
                             <button class="nai-ext-model-btn" data-model="v45_full">V4.5 Full</button>
                             <button class="nai-ext-model-btn" data-model="v45_curated">V4.5 Cur</button>
                             <button class="nai-ext-model-btn" data-model="v4_full">V4 Full</button>
@@ -3741,8 +3906,8 @@
                     </div>
                     <div class="nai-ext-footer-bar" id="nai-ext-quality-bar">
                         <span style="flex-shrink:0;color:var(--ekp-accent);display:inline-flex;align-items:center;"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
-                        <span id="nai-ext-quality-model-label" style="font-size:10px;color:var(--ekp-fg-muted);flex:1;">V4.5 Full</span>
-                        <span id="nai-ext-token-count" class="ok" title="Approximate T5 token count of current NAI prompt (~512 limit for V4+)">~0/512</span>
+                        <span id="nai-ext-quality-model-label" style="font-size:10px;color:var(--ekp-fg-muted);flex:1;">V5 Full</span>
+                        <span id="nai-ext-token-count" class="ok" title="Approximate T5 token count (~1471 limit for V5 Full, ~703 for V5 Curated, ~512 for V4+)">~0/1471</span>
                         <button class="nai-ext-footer-toggle" id="nai-ext-quality-toggle" title="Quality tags &amp; token counter"></button>
                     </div>
                 </div>
@@ -3754,8 +3919,8 @@
 
                         <!-- Opus plan toggle -->
                         <div class="nai-ext-anlas-row" style="margin-bottom:7px;">
-                            <label title="Opus plan: V4.5 Full costs 0 Anlas base">Opus Plan</label>
-                            <button class="nai-ext-opus-toggle" id="nai-ext-opus-toggle" title="Toggle Opus plan (V4.5 Full = 0 Anlas base)">OFF</button>
+                            <label title="Opus plan: V5 draws from rechargeable allowance battery, V4.5 Full costs 0 Anlas base">Opus Plan</label>
+                            <button class="nai-ext-opus-toggle" id="nai-ext-opus-toggle" title="Toggle Opus plan (V5 battery allowance / V4.5 Full free base)">OFF</button>
                         </div>
 
                         <!-- Precise Reference counter -->
@@ -4378,7 +4543,77 @@
     container.innerHTML = html;
   }
 
+  // ============================================
+  // TOOLS & STYLES SECTION RENDERER
+  // ============================================
+  function renderToolsSection(tab) {
+    const activeTab = tab || state.currentToolTab || "styles";
+    state.currentToolTab = activeTab;
 
+    document.querySelectorAll("#nai-ext-tool-subtabs .nai-ext-tool-subtab").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.toolTab === activeTab);
+    });
+
+    const contentEl = document.getElementById("nai-ext-tools-content");
+    if (!contentEl) return;
+
+    let html = "";
+
+    if (activeTab === "styles") {
+      Object.entries(STYLE_PRESETS).forEach(([key, grp]) => {
+        html += `<div class="nai-ext-tag-group-header">${escapeHtml(grp.label)}</div>`;
+        html += `<div class="nai-ext-chips-grid">`;
+        grp.items.forEach((item) => {
+          html += `<button class="nai-ext-chip-btn" data-insert-tag="${escapeHtml(item.tag)}" title="${escapeHtml(item.tag)}">${escapeHtml(item.label)}</button>`;
+        });
+        html += `</div>`;
+      });
+    } else if (activeTab === "modifiers") {
+      // Datasets
+      html += `<div class="nai-ext-tag-group-header">${escapeHtml(MODIFIER_PRESETS.datasets.label)}</div>`;
+      html += `<div class="nai-ext-chips-grid">`;
+      MODIFIER_PRESETS.datasets.items.forEach((item) => {
+        html += `<button class="nai-ext-chip-btn" data-insert-tag="${escapeHtml(item.tag)}" title="${escapeHtml(item.title || item.tag)}">${escapeHtml(item.label)}</button>`;
+      });
+      html += `</div>`;
+
+      // Ratings
+      html += `<div class="nai-ext-tag-group-header">${escapeHtml(MODIFIER_PRESETS.ratings.label)}</div>`;
+      html += `<div class="nai-ext-chips-grid">`;
+      MODIFIER_PRESETS.ratings.items.forEach((item) => {
+        html += `<button class="nai-ext-chip-btn" data-insert-tag="${escapeHtml(item.tag)}" title="${escapeHtml(item.tag)}">${escapeHtml(item.label)}</button>`;
+      });
+      html += `</div>`;
+
+      // V4.5 Suppressions
+      html += `<div class="nai-ext-tag-group-header">${escapeHtml(MODIFIER_PRESETS.v45Suppression.label)}</div>`;
+      html += `<div class="nai-ext-chips-grid">`;
+      MODIFIER_PRESETS.v45Suppression.items.forEach((item) => {
+        html += `<button class="nai-ext-chip-btn" data-insert-tag="${escapeHtml(item.tag)}" title="${escapeHtml(item.title || item.tag)}">${escapeHtml(item.label)}</button>`;
+      });
+      html += `</div>`;
+    } else if (activeTab === "refSheets") {
+      html += `<div class="nai-ext-tag-group-header">${escapeHtml(MODIFIER_PRESETS.refSheets.label)}</div>`;
+      html += `<div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">`;
+      MODIFIER_PRESETS.refSheets.items.forEach((item) => {
+        html += `<button class="nai-ext-btn secondary" data-insert-tag="${escapeHtml(item.tags)}" style="text-align:left;font-size:10px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;" title="${escapeHtml(item.title)}">
+          <span style="font-weight:600;color:var(--ekp-accent);">${escapeHtml(item.label)}</span>
+          <span style="font-size:9px;color:var(--ekp-fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.tags)}</span>
+        </button>`;
+      });
+      html += `</div>`;
+    } else if (activeTab === "interactions") {
+      html += `<div class="nai-ext-tag-group-header">${escapeHtml(MODIFIER_PRESETS.interactions.label)}</div>`;
+      html += `<div class="nai-ext-chips-grid">`;
+      MODIFIER_PRESETS.interactions.items.forEach((item) => {
+        html += `<button class="nai-ext-chip-btn" data-insert-tag="${escapeHtml(item.tag)}" title="${escapeHtml(item.tag)}">${escapeHtml(item.label)}</button>`;
+      });
+      html += `</div>`;
+      html += `<div style="font-size:9.5px;color:var(--ekp-fg-subtle);margin-top:6px;line-height:1.4;">Insert action tags for multi-character slots (<code>base | char1 | char2</code>). Example: <code>source#hugging, target#hugging</code></div>`;
+    }
+
+    contentEl.innerHTML = html;
+  }
 
   function updateWeightEditor() {
     const editor = document.getElementById("nai-ext-weight-editor");
@@ -5858,6 +6093,31 @@
         }
       });
 
+    // Tools & Styles Section
+    document
+      .getElementById("nai-ext-tool-subtabs")
+      ?.addEventListener("click", (e) => {
+        const btn = e.target.closest(".nai-ext-tool-subtab");
+        if (!btn) return;
+        renderToolsSection(btn.dataset.toolTab);
+      });
+
+    document
+      .getElementById("nai-ext-tools-content")
+      ?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-insert-tag]");
+        if (!btn) return;
+        const tag = btn.dataset.insertTag;
+        if (tag) {
+          insertTag(tag);
+          const originalBorder = btn.style.borderColor;
+          btn.style.borderColor = "var(--ekp-accent)";
+          setTimeout(() => {
+            btn.style.borderColor = originalBorder;
+          }, 250);
+        }
+      });
+
     // Apply prompt button
     document
       .getElementById("nai-ext-apply-prompt")
@@ -6080,8 +6340,8 @@
 
     // Insert quality tags button
     document.getElementById("nai-ext-insert-quality-tags")?.addEventListener("click", () => {
-      const model = state.settings.currentModel || "v45_full";
-      const preset = QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v45_full;
+      const model = state.settings.currentModel || "v5_full";
+      const preset = QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v5_full;
       const current = NovelAI.getCurrentPrompt();
       const newPrompt = current ? `${current}, ${preset.tags}` : preset.tags;
       NovelAI.setPrompt(newPrompt);
@@ -6188,20 +6448,26 @@
     } catch (e) { /* fallback: polling only */ }
   }
 
+  function updateTokenCounter() {
+    const editor = NovelAI.getPromptEditor();
+    const el = document.getElementById("nai-ext-token-count");
+    if (!el) return;
+    const text = (editor ? editor.innerText : "").trim();
+    const count = estimateT5Tokens(text);
+    const model = state.settings.currentModel || "v5_full";
+    const limits = MODEL_TOKEN_LIMITS[model] || MODEL_TOKEN_LIMITS.v5_full;
+    const preset = QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v5_full;
+    el.textContent = `~${count}/${limits.max}`;
+    el.className = count > limits.over ? "over" : count > limits.warn ? "warn" : "ok";
+    el.title = `Approximate T5 token count (~${limits.max} limit for ${preset.label})`;
+  }
+
   function initTokenCounter() {
     const editor = NovelAI.getPromptEditor();
     if (!editor) return;
 
-    function refresh() {
-      const count = estimateT5Tokens((editor.innerText || "").trim());
-      const el = document.getElementById("nai-ext-token-count");
-      if (!el) return;
-      el.textContent = `~${count}/512`;
-      el.className = count > 480 ? "over" : count > 400 ? "warn" : "ok";
-    }
-
-    refresh();
-    new MutationObserver(refresh).observe(editor, {
+    updateTokenCounter();
+    new MutationObserver(updateTokenCounter).observe(editor, {
       childList: true,
       subtree: true,
       characterData: true,
@@ -6209,8 +6475,8 @@
   }
 
   function updateQualityTagsUI() {
-    const model = (state.settings.currentModel) || "v45_full";
-    const preset = QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v45_full;
+    const model = (state.settings.currentModel) || "v5_full";
+    const preset = QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v5_full;
 
     const label = document.getElementById("nai-ext-quality-model-label");
     if (label) label.textContent = preset.label;
@@ -6221,25 +6487,28 @@
     document.querySelectorAll(".nai-ext-model-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.model === model);
     });
+
+    updateTokenCounter();
   }
 
   function calculateAnlas() {
     const s = state.settings;
-    const model = s.currentModel || "v45_full";
+    const model = s.currentModel || "v5_full";
     const opus = !!s.opusPlan;
     const refs = Math.max(0, s.preciseRefCount || 0);
     const vibes = Math.max(0, s.vibeCount || 0);
+    const isV5 = model === "v5_full" || model === "v5_curated";
 
     // Base cost
     let base = 0;
-    if (model === "v45_full" && opus) {
+    let opusBattery = false;
+    if (isV5 && opus) {
+      base = 0; // Opus plan: V5 draws from rechargeable allowance battery
+      opusBattery = true;
+    } else if (model === "v45_full" && opus) {
       base = 0; // Opus plan: V4.5 Full is free
-    } else if (model === "v45_full") {
-      base = 5; // Non-Opus V4.5 Full approximate
-    } else if (model === "v45_curated") {
-      base = 5;
-    } else if (model === "v4_full" || model === "v4_curated") {
-      base = 5;
+    } else if (isV5 || model === "v45_full" || model === "v45_curated" || model === "v4_full" || model === "v4_curated") {
+      base = 5; // Standard non-Opus base approximate
     } else {
       base = 4; // V3 approximate
     }
@@ -6249,12 +6518,12 @@
     const vibeCost = vibes > 4 ? (vibes - 4) * 2 : 0;
     const total = base + refCost + vibeCost;
 
-    return { base, refCost, vibeCost, total, refs, vibes, opus, model };
+    return { base, refCost, vibeCost, total, refs, vibes, opus, model, isV5, opusBattery };
   }
 
   function updateAnlasUI() {
     const s = state.settings;
-    const { base, refCost, vibeCost, total, refs, vibes, opus } = calculateAnlas();
+    const { base, refCost, vibeCost, total, refs, vibes, opus, isV5, opusBattery } = calculateAnlas();
 
     // Counters
     const refCountEl = document.getElementById("nai-ext-ref-count");
@@ -6272,25 +6541,38 @@
     // Badge in bar
     const costEl = document.getElementById("nai-ext-anlas-cost");
     if (costEl) {
-      costEl.textContent = `${total} Anlas`;
-      costEl.className = total === 0 ? "free" : total <= 10 ? "cheap" : "costly";
-      costEl.title = `~${total} Anlas/image`;
+      if (opusBattery) {
+        costEl.textContent = total === 0 ? "0* Anlas" : `${total}* Anlas`;
+        costEl.className = "free";
+        costEl.title = `Opus rechargeable battery allowance (≤28 steps). Total added: ${total} Anlas`;
+      } else {
+        costEl.textContent = `${total} Anlas`;
+        costEl.className = total === 0 ? "free" : total <= 10 ? "cheap" : "costly";
+        costEl.title = `~${total} Anlas/image`;
+      }
     }
 
     // Bar label
     const barLabel = document.getElementById("nai-ext-anlas-bar-label");
-    if (barLabel) barLabel.textContent = opus ? "Anlas/img (Opus)" : "Anlas/img";
+    if (barLabel) barLabel.textContent = opus ? (isV5 ? "Anlas/img (Opus Batt)" : "Anlas/img (Opus)") : "Anlas/img";
 
     // Breakdown panel
     const breakdown = document.getElementById("nai-ext-anlas-breakdown");
     if (breakdown) {
       const lines = [];
-      lines.push(`Base:     ${base} Anlas${base === 0 ? " (Opus free!)" : ""}`);
+      if (opusBattery) {
+        lines.push(`Base:     0 Anlas (Opus battery allowance)`);
+      } else {
+        lines.push(`Base:     ${base} Anlas${base === 0 ? " (Opus free!)" : ""}`);
+      }
       if (refCost > 0) lines.push(`Ref ×${refs}:  +${refCost} Anlas`);
       if (vibes > 0) {
         const freeVibes = Math.min(vibes, 4);
         const paidVibes = Math.max(0, vibes - 4);
         lines.push(`Vibe ×${vibes}: ${freeVibes} free${paidVibes > 0 ? `, ${paidVibes} paid +${vibeCost}` : ""}`);
+      }
+      if (isV5 && (refs > 0 || vibes > 0)) {
+        lines.push(`⚠ Precise Ref/Vibe not yet on V5`);
       }
       lines.push(`──────────────`);
       lines.push(`Total:    ${total} Anlas`);
@@ -6953,6 +7235,7 @@
         renderNegativeTemplates();
         renderPlaceholderTabs();
         renderPlaceholders();
+        renderToolsSection();
         renderQueue();
         updateButtonStates();
         updateQueueStatus();

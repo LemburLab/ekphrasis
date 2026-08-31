@@ -1,4 +1,29 @@
-# Todo — Ekphrasis v4.1.0+
+# Todo — Ekphrasis v4.3.0+
+
+## ✅ Tools & Styles Toolkit (V4.5 & V5) — DONE (v4.3.0)
+
+| Component | Status |
+|---|---|
+| Art Style Presets UI (`STYLE_PRESETS` with Movements, Traditional, Digital) | ✅ |
+| Dataset & Content Rating Quick Toggles (`background dataset`, `fur dataset`, ratings) | ✅ |
+| V4.5 Character Reference Sheet Generator (Turnaround, Expression Sheet, Costume) | ✅ |
+| Multi-Character Action Tag Inserters (`source#action`, `target#action`, `mutual#action`) | ✅ |
+| V4.5 Negative Weight Suppression Modifiers (`-0.8::feet::`, `-1::extra limbs::`) | ✅ |
+
+---
+
+## ✅ NovelAI Diffusion V5 Format Support — DONE (v4.2.0)
+
+| Component | Status |
+|---|---|
+| NovelAI Diffusion V5 Full & Curated model configurations | ✅ |
+| V5 Quality Presets (`high complexity, very aesthetic, masterpiece, absurdres`) | ✅ |
+| Dynamic Model-Aware Token Counter (`~N/1471` on V5 Full, `~N/703` on V5 Curated) | ✅ |
+| V5 Opus rechargeable allowance battery cost calculator + Ref/Vibe warning | ✅ |
+| NovelAI V5 in-panel prompting guide in Help modal (complexity, alpha, text quoting) | ✅ |
+| Expanded multi-character guidance up to 22 character slots | ✅ |
+
+---
 
 ## ✅ ETA UX Improvement — DONE (v4.0.3)
 

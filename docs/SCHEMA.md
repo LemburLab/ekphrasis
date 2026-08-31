@@ -146,11 +146,13 @@ Studio's export button produces the same `library.json` shape Core reads. There 
     "retryMaxAttempts": 0
   },
   "model": {
-    "preferred": "v4-5-full",
+    "preferred": "v5-full",
     "autoApplyQualityTags": true,
     "qualityTagsByModel": {
-      "v4-5-full":    "masterpiece, very aesthetic, no text",
-      "v4-5-curated": "masterpiece, no text, -0.8::feet::, rating:general",
+      "v5-full":      "high complexity, very aesthetic, masterpiece, absurdres",
+      "v5-curated":   "high complexity, masterpiece, rating:general",
+      "v4-5-full":    "location, very aesthetic, masterpiece, no text",
+      "v4-5-curated": "location, masterpiece, no text, -0.8::feet::, rating:general",
       "v4-full":      "no text, best quality, very aesthetic, absurdres",
       "v4-curated":   "amazing quality, very aesthetic, absurdres",
       "v3":           "best quality, amazing quality, very aesthetic, absurdres"

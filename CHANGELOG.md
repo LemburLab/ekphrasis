@@ -4,6 +4,26 @@
 > Since there is no git history, versions prior to 3.2.0 were reconstructed
 > from evidence in the code (migration code, storage key suffixes, comments).
 
+## [4.3.0] — August 2026
+
+### Added
+- **Tools & Styles Toolkit Section** — New collapsible studio section with 4 dedicated sub-tabs:
+  - **Styles**: Art Movements (`art nouveau`, `ukiyo-e`, `impressionism`, `surrealism`, `cyberpunk`, `retro 90s`), Traditional Media (`watercolor`, `oil painting`, `ink drawing`, `graphite sketch`, `pastel`, `gouache`), and Digital Media (`painterly`, `lineart`, `vector style`, `cel shaded`, `flat color`, `chibi`).
+  - **Modifiers**: Dataset switches (`background dataset` for V4.5 pure scenery, `fur dataset`), Content Rating tags (`rating:general`, `sensitive`, `questionable`, `explicit`), and V4.5 negative suppression modifiers (`-0.8::feet::`, `-1::extra limbs::`, `-1::bad anatomy::`, `-1::monochrome::`).
+  - **Reference Sheets**: Quick generation prompts for V4.5 Precise Reference consistency workflows (**Turnaround Sheet**, **Expression Sheet**, **Costume Concept**).
+  - **Interactions**: Multi-character action tag inserters for V4/V4.5 syntax (`mutual#holding hands`, `source#hugging, target#hugging`, `mutual#looking at each other`).
+
+---
+
+## [4.2.0] — August 2026
+
+### Added
+- **NovelAI Diffusion V5 Full & Curated support** — Added official `v5-full` and `v5-curated` model configurations, model selector buttons (`V5 Full`, `V5 Cur`), and quality tag presets (`high complexity, very aesthetic, masterpiece, absurdres`).
+- **Dynamic Model-Aware Token Counter** — Token count denominator dynamically adapts to active model: 1,471 tokens for V5 Full, 703 tokens for V5 Curated, and 505/512 tokens for V4.5/V4/V3, with model-adjusted threshold coloring.
+- **NovelAI V5 Anlas & Opus Allowance Calculator** — Updated cost estimation to support Opus rechargeable allowance battery rules on V5 and added compatibility notices for Precise Reference & Vibe Transfer.
+- **NovelAI V5 Prompting Guide in Help Modal** — Added dedicated in-panel guide covering V5 complexity scale (`high complexity`), alpha transparency (`transparent background`, `2.1::...::` boost), in-image text quoting (`"..."`), multi-panel comic prompting, and token budgets.
+- **Expanded Multi-Character Support** — Updated support for up to 22 character slots with Free-Canvas Character Positioning division of labor.
+
 ---
 
 ## [4.0.2] — May 2026

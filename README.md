@@ -4,7 +4,7 @@
 
 A Tampermonkey userscript that adds a prompt studio panel to [NovelAI](https://novelai.net/image). Manage templates, placeholders, composition presets, and batch queues — all without leaving the page.
 
-**Current version:** 4.0.2
+**Current version:** 4.3.0
 
 ---
 
@@ -28,21 +28,33 @@ Define named placeholder types (e.g. `artist`, `character`, `style`) and fill th
 
 Multiple values can be selected to generate all combinations via the queue.
 
+### Tools & Styles (NovelAI V4.5 & V5 Toolkit)
+The collapsible **Tools & Styles** section provides fast one-click tag insertion across 4 dedicated workflows:
+- **Styles**: Art Movements (`art nouveau`, `ukiyo-e`, `surrealism`), Traditional (`watercolor`, `oil painting`, `ink drawing`), and Digital (`lineart`, `painterly`, `vector`).
+- **Modifiers**: Dataset switches (`background dataset` for pure scenery, `fur dataset`), Rating tags (`rating:general`, `sensitive`, `questionable`, `explicit`), and V4.5 negative suppression modifiers (`-0.8::feet::`, `-1::extra limbs::`, `-1::bad anatomy::`).
+- **Ref Sheets**: Instant reference prompts for V4.5 *Precise Reference* workflows (**Turnaround Sheet**, **Expression Sheet**, and **Costume Concept**).
+- **Interactions**: Multi-character action tag inserters (`mutual#holding hands`, `source#hugging, target#hugging`, `mutual#looking at each other`).
+
 ### Negative Templates
 Create and manage a separate library of negative prompts. Link each positive template to a specific negative template via the Edit modal — the positive template will show a red **N** badge. Use the **Pos+Neg** button to apply both at once. Links are stored by stable template ID, so deleting a negative template does not break unrelated references.
 
 ### Quality Tags
-The **Quality Tags** footer strip lets you choose a model preset (V4.5 Full, V4.5 Curated, V4 Full, V4 Curated, V3) and click **+ Insert Quality Tags** to append the appropriate tags directly to the NovelAI prompt.
+The **Quality Tags** footer strip lets you choose a model preset (**V5 Full**, **V5 Curated**, V4.5 Full, V4.5 Curated, V4 Full, V4 Curated, V3) and click **+ Insert Quality Tags** to append the appropriate tags directly to the NovelAI prompt.
 
-### T5 Token Counter
-A `~N/512` badge in the Quality strip footer bar shows a real-time estimate of T5 tokens for the current prompt. Color coding: green ≤ 400, yellow 401–480, red > 480.
+### Dynamic Token Counter
+A model-aware token badge in the Quality strip footer bar shows a real-time estimate of tokens for the current prompt. Limits automatically adjust per active model:
+- **V5 Full:** `~N/1471` (In-image text up to ~750 characters)
+- **V5 Curated:** `~N/703` (In-image text up to ~374 characters)
+- **V4.5 / V4 / V3:** `~N/505` or `~N/512`
+
+Color coding adapts dynamically: green (safe), yellow (approaching limit), red (overflow).
 
 ### Anlas Calculator
 The **Anlas** footer strip estimates the Anlas cost per generation:
-- **Opus Plan** toggle — sets V4.5 Full base cost to 0 Anlas when active
-- **Precise Ref** spinner — each reference image adds +5 Anlas
-- **Vibe Transfer** spinner — the first 4 are free; each additional one adds +2 Anlas
-- Live `N Anlas` badge in the footer bar (green / yellow / red)
+- **Opus Plan** toggle — V5 standard generations (≤28 steps) draw from the rechargeable allowance battery; V4.5 Full base cost is 0 Anlas
+- **Precise Ref** spinner — each reference image adds +5 Anlas (V4.5)
+- **Vibe Transfer** spinner — the first 4 are free; each additional one adds +2 Anlas (V4.5)
+- Live `N Anlas` badge in the footer bar (green / yellow / red) with Opus rechargeable battery indicators
 
 Anlas factors (Vibe Transfer count, Precise Reference count, Opus Plan status) are also auto-detected from the live NovelAI DOM via polling and MutationObserver.
 
@@ -69,9 +81,9 @@ Queue state (pending / running / done / failed) is persisted and resumable acros
 
 | Syntax | Effect |
 |---|---|
-| `1.5::tag::` | V4.5 — stronger emphasis |
-| `0.8::tag::` | V4.5 — weaker emphasis |
-| `-0.5::tag::` | V4.5 — suppress |
+| `2.1::tag::` | V5 / V4.5 — stronger numerical emphasis |
+| `0.5::tag::` | V5 / V4.5 — weaker numerical emphasis |
+| `-1::tag::` | V5 / V4.5 — suppress / negative emphasis |
 | `{tag}` | Legacy boost (×1.05 per brace pair) |
 | `[tag]` | Legacy weaken (÷1.05 per bracket pair) |
 
@@ -84,7 +96,7 @@ Use `||opt1|opt2|opt3||` in a template. At queue time, Ekphrasis expands every v
 ```
 
 ### Help Modal
-Press **?** in the panel header to open an in-panel reference for weight syntax, randomizer syntax, and placeholder substitution rules.
+Press **?** in the panel header to open an in-panel reference for NovelAI V5 prompting, weight syntax, randomizer syntax, and placeholder substitution rules.
 
 ---
 
@@ -106,6 +118,11 @@ Legacy `nai_ext_*` keys are automatically migrated on first run and left in plac
 
 | Tag | Description | Model |
 |---|---|---|
+| `high complexity` / `ultra complexity` | Complexity scale (primary style/quality lever) | V5+ |
+| `transparent background` / `alpha transparency` | Native 32-channel alpha channel transparency | V5+ |
+| `visual novel sprite` / `visual novel cg` | Visual novel asset production styles | V5+ |
+| `depthness` | Deep contrast and shading | V5+ |
+| `meta:novel era` / `meta:golden era` | Era-specific style | V5+ |
 | `fur dataset` | Furry art mode | V4+ |
 | `background dataset` | No-character mode | V4.5+ |
 | `rating:general` | Content rating | V4+ |
@@ -115,6 +132,8 @@ Legacy `nai_ext_*` keys are automatically migrated on first run and left in plac
 
 | Model | Quality Tags |
 |---|---|
+| V5 Full | `high complexity, very aesthetic, masterpiece, absurdres` |
+| V5 Curated | `high complexity, masterpiece, rating:general` |
 | V4.5 Full | `location, very aesthetic, masterpiece, no text` |
 | V4.5 Curated | `location, masterpiece, no text, -0.8::feet::, rating:general` |
 | V4 Full | `no text, best quality, very aesthetic, absurdres` |
@@ -125,9 +144,10 @@ Legacy `nai_ext_*` keys are automatically migrated on first run and left in plac
 
 | Feature | Cost |
 |---|---|
-| Vibe Transfer (5th and beyond) | +2 Anlas per vibe per image |
-| Precise Reference | +5 Anlas per reference per image |
+| V5 standard generation on Opus plan | **0\* Anlas** (rechargeable allowance battery) |
 | V4.5 Full on Opus plan | **0 Anlas** base cost |
+| Vibe Transfer (5th and beyond) | +2 Anlas per vibe per image (V4.5) |
+| Precise Reference | +5 Anlas per reference per image (V4.5) |
 
 ---
 
