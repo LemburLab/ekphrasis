@@ -12,9 +12,7 @@
 // @run-at       document-idle
 // ==/UserScript==
 
-(function () {
-  "use strict";
-
+(() => {
   // ============================================
   // CONFIGURATION
   // ============================================
@@ -67,13 +65,13 @@
   );
 
   const MODEL_TOKEN_LIMITS = {
-    v5_full:    { max: 1471, warn: 1200, over: 1400, textMax: 750 },
-    v5_curated: { max: 703,  warn: 550,  over: 670,  textMax: 374 },
-    v45_full:   { max: 505,  warn: 400,  over: 480,  textMax: 118 },
-    v45_curated:{ max: 505,  warn: 400,  over: 480,  textMax: 118 },
-    v4_full:    { max: 512,  warn: 400,  over: 480,  textMax: null },
-    v4_curated: { max: 512,  warn: 400,  over: 480,  textMax: null },
-    v3:         { max: 512,  warn: 400,  over: 480,  textMax: null },
+    v5_full: { max: 1471, warn: 1200, over: 1400, textMax: 750 },
+    v5_curated: { max: 703, warn: 550, over: 670, textMax: 374 },
+    v45_full: { max: 505, warn: 400, over: 480, textMax: 118 },
+    v45_curated: { max: 505, warn: 400, over: 480, textMax: 118 },
+    v4_full: { max: 512, warn: 400, over: 480, textMax: null },
+    v4_curated: { max: 512, warn: 400, over: 480, textMax: null },
+    v3: { max: 512, warn: 400, over: 480, textMax: null },
   };
 
   const PANEL_ICONS = Object.freeze({
@@ -135,8 +133,16 @@
     datasets: {
       label: "Datasets (V4.5+)",
       items: [
-        { label: "BG Dataset (Scenery)", tag: "background dataset", title: "V4.5 pure scenery mode without characters" },
-        { label: "Fur Dataset", tag: "fur dataset", title: "V4+ furry art mode" },
+        {
+          label: "BG Dataset (Scenery)",
+          tag: "background dataset",
+          title: "V4.5 pure scenery mode without characters",
+        },
+        {
+          label: "Fur Dataset",
+          tag: "fur dataset",
+          title: "V4+ furry art mode",
+        },
       ],
     },
     ratings: {
@@ -151,18 +157,46 @@
     refSheets: {
       label: "Reference Sheets (V4.5 Consistency)",
       items: [
-        { label: "Turnaround Sheet", tags: "character sheet, turnaround, multiple views, full body, neutral pose, simple background, white background", title: "Generate multi-view character reference sheet" },
-        { label: "Expression Sheet", tags: "expression sheet, facial expression study, multiple views, headshot, close-up, simple background", title: "Generate facial expression variations" },
-        { label: "Costume Concept", tags: "costume design sheet, clothing details, accessories breakdown, full body, simple background", title: "Generate clothing/costume details" },
+        {
+          label: "Turnaround Sheet",
+          tags: "character sheet, turnaround, multiple views, full body, neutral pose, simple background, white background",
+          title: "Generate multi-view character reference sheet",
+        },
+        {
+          label: "Expression Sheet",
+          tags: "expression sheet, facial expression study, multiple views, headshot, close-up, simple background",
+          title: "Generate facial expression variations",
+        },
+        {
+          label: "Costume Concept",
+          tags: "costume design sheet, clothing details, accessories breakdown, full body, simple background",
+          title: "Generate clothing/costume details",
+        },
       ],
     },
     v45Suppression: {
       label: "V4.5 Negative Modifiers",
       items: [
-        { label: "-0.8::feet::", tag: "-0.8::feet::", title: "Reduce foot focus artifact in V4.5" },
-        { label: "-1::extra limbs::", tag: "-1::extra limbs::", title: "Suppress duplicate limbs" },
-        { label: "-1::bad anatomy::", tag: "-1::bad anatomy::", title: "Suppress distorted anatomy" },
-        { label: "-1::monochrome::", tag: "-1::monochrome::", title: "Enforce color in character" },
+        {
+          label: "-0.8::feet::",
+          tag: "-0.8::feet::",
+          title: "Reduce foot focus artifact in V4.5",
+        },
+        {
+          label: "-1::extra limbs::",
+          tag: "-1::extra limbs::",
+          title: "Suppress duplicate limbs",
+        },
+        {
+          label: "-1::bad anatomy::",
+          tag: "-1::bad anatomy::",
+          title: "Suppress distorted anatomy",
+        },
+        {
+          label: "-1::monochrome::",
+          tag: "-1::monochrome::",
+          title: "Enforce color in character",
+        },
       ],
     },
     interactions: {
@@ -181,13 +215,34 @@
   // QUALITY TAG PRESETS (model-aware)
   // ============================================
   const QUALITY_TAG_PRESETS = {
-    v5_full:     { label: "V5 Full",   tags: "high complexity, very aesthetic, masterpiece, absurdres" },
-    v5_curated:  { label: "V5 Cur",    tags: "high complexity, masterpiece, rating:general" },
-    v45_full:    { label: "V4.5 Full", tags: "location, very aesthetic, masterpiece, no text" },
-    v45_curated: { label: "V4.5 Cur",  tags: "location, masterpiece, no text, -0.8::feet::, rating:general" },
-    v4_full:     { label: "V4 Full",   tags: "no text, best quality, very aesthetic, absurdres" },
-    v4_curated:  { label: "V4 Cur",    tags: "rating:general, amazing quality, very aesthetic, absurdres" },
-    v3:          { label: "V3",        tags: "best quality, amazing quality, very aesthetic, absurdres" },
+    v5_full: {
+      label: "V5 Full",
+      tags: "high complexity, very aesthetic, masterpiece, absurdres",
+    },
+    v5_curated: {
+      label: "V5 Cur",
+      tags: "high complexity, masterpiece, rating:general",
+    },
+    v45_full: {
+      label: "V4.5 Full",
+      tags: "location, very aesthetic, masterpiece, no text",
+    },
+    v45_curated: {
+      label: "V4.5 Cur",
+      tags: "location, masterpiece, no text, -0.8::feet::, rating:general",
+    },
+    v4_full: {
+      label: "V4 Full",
+      tags: "no text, best quality, very aesthetic, absurdres",
+    },
+    v4_curated: {
+      label: "V4 Cur",
+      tags: "rating:general, amazing quality, very aesthetic, absurdres",
+    },
+    v3: {
+      label: "V3",
+      tags: "best quality, amazing quality, very aesthetic, absurdres",
+    },
   };
 
   // ============================================
@@ -2009,7 +2064,7 @@
   // ============================================
   // STATE
   // ============================================
-  let state = {
+  const state = {
     // Positive templates backed by library.json
     templates: [],
     // Negative templates backed by library.json
@@ -2082,7 +2137,7 @@
       try {
         if (typeof GM_getValue !== "undefined") {
           const val = GM_getValue(key, null);
-          return val !== null ? val : defaultValue;
+          return val === null ? defaultValue : val;
         }
         const item = localStorage.getItem(key);
         return item ? JSON.parse(item) : defaultValue;
@@ -2094,10 +2149,10 @@
 
     set(key, value) {
       try {
-        if (typeof GM_setValue !== "undefined") {
-          GM_setValue(key, value);
-        } else {
+        if (typeof GM_setValue === "undefined") {
           localStorage.setItem(key, JSON.stringify(value));
+        } else {
+          GM_setValue(key, value);
         }
       } catch (e) {
         console.error("Storage.set error:", e);
@@ -2158,7 +2213,9 @@
   }
 
   function ensureCategoryMeta(label, options = {}) {
-    const normalizedLabel = String(label || "general").trim().toLowerCase();
+    const normalizedLabel = String(label || "general")
+      .trim()
+      .toLowerCase();
     const existing = state.categoryMeta[normalizedLabel];
     if (existing) {
       if (options.color && !existing.color) existing.color = options.color;
@@ -2192,7 +2249,9 @@
   }
 
   function ensurePlaceholderBucket(shortName, options = {}) {
-    const key = String(shortName || "").trim().toLowerCase();
+    const key = String(shortName || "")
+      .trim()
+      .toLowerCase();
     if (!key) return null;
 
     let bucket = state.placeholders[key];
@@ -2206,13 +2265,19 @@
     bucket.shortName = key;
     bucket.label = options.label || bucket.label || humanizeToken(key);
     bucket.createdAt = bucket.createdAt || createdAt;
-    bucket.updatedAt = options.updatedAt || bucket.updatedAt || bucket.createdAt;
+    bucket.updatedAt =
+      options.updatedAt || bucket.updatedAt || bucket.createdAt;
     return bucket;
   }
 
   function ensureDefaultPlaceholderBuckets() {
-    CONFIG.DEFAULT_PLACEHOLDERS.forEach((type) => ensurePlaceholderBucket(type));
-    if (!state.currentPlaceholderTab || !state.placeholders[state.currentPlaceholderTab]) {
+    CONFIG.DEFAULT_PLACEHOLDERS.forEach((type) =>
+      ensurePlaceholderBucket(type),
+    );
+    if (
+      !state.currentPlaceholderTab ||
+      !state.placeholders[state.currentPlaceholderTab]
+    ) {
       state.currentPlaceholderTab =
         Object.keys(state.placeholders)[0] || CONFIG.DEFAULT_PLACEHOLDERS[0];
     }
@@ -2237,14 +2302,23 @@
   }
 
   function findNegativeTemplateById(templateId) {
-    return state.negativeTemplates.find((template) => template.id === templateId) || null;
+    return (
+      state.negativeTemplates.find((template) => template.id === templateId) ||
+      null
+    );
   }
 
   function findNegativeTemplateIndexById(templateId) {
-    return state.negativeTemplates.findIndex((template) => template.id === templateId);
+    return state.negativeTemplates.findIndex(
+      (template) => template.id === templateId,
+    );
   }
 
-  function normalizeTemplateRecord(template, type = "positive", legacyNegativeIdMap = null) {
+  function normalizeTemplateRecord(
+    template,
+    type = "positive",
+    legacyNegativeIdMap = null,
+  ) {
     const source =
       typeof template === "object" && template !== null
         ? template
@@ -2253,13 +2327,17 @@
     const categoryLabel =
       type === "positive"
         ? String(
-            source.category || getCategoryLabelById(source.categoryId) || "general",
+            source.category ||
+              getCategoryLabelById(source.categoryId) ||
+              "general",
           )
             .trim()
             .toLowerCase() || "general"
         : "";
     const categoryMeta =
-      type === "positive" ? ensureCategoryMeta(categoryLabel || "general") : null;
+      type === "positive"
+        ? ensureCategoryMeta(categoryLabel || "general")
+        : null;
     const linkedNegativeId =
       type === "positive"
         ? source.linkedNegativeId ||
@@ -2293,7 +2371,8 @@
       name: record.name,
       content: record.content,
       categoryId: type === "positive" ? record.categoryId : null,
-      linkedNegativeId: type === "positive" ? getTemplateLinkedNegativeId(record) : null,
+      linkedNegativeId:
+        type === "positive" ? getTemplateLinkedNegativeId(record) : null,
       tags: Array.isArray(record.tags) ? [...record.tags] : [],
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
@@ -2303,8 +2382,12 @@
   function buildLibraryDocument() {
     const exportedAt = nowIso();
     const templates = [
-      ...state.templates.map((template) => serializeTemplateRecord(template, "positive")),
-      ...state.negativeTemplates.map((template) => serializeTemplateRecord(template, "negative")),
+      ...state.templates.map((template) =>
+        serializeTemplateRecord(template, "positive"),
+      ),
+      ...state.negativeTemplates.map((template) =>
+        serializeTemplateRecord(template, "negative"),
+      ),
     ];
     const placeholders = {};
 
@@ -2382,7 +2465,9 @@
 
     Object.values(placeholders).forEach((placeholder) => {
       if (!placeholder || typeof placeholder !== "object") return;
-      const shortName = String(placeholder.shortName || "").trim().toLowerCase();
+      const shortName = String(placeholder.shortName || "")
+        .trim()
+        .toLowerCase();
       if (!shortName) return;
       const bucket = ensurePlaceholderBucket(shortName, placeholder);
       bucket.splice(
@@ -2393,7 +2478,8 @@
           : []),
       );
       bucket.createdAt = placeholder.createdAt || bucket.createdAt || nowIso();
-      bucket.updatedAt = placeholder.updatedAt || bucket.updatedAt || bucket.createdAt;
+      bucket.updatedAt =
+        placeholder.updatedAt || bucket.updatedAt || bucket.createdAt;
     });
 
     ensureDefaultPlaceholderBuckets();
@@ -2405,8 +2491,12 @@
     const categoryByLabel = new Map();
 
     const ensureLocalCategory = (label, options = {}) => {
-      const normalizedLabel = String(label || "general").trim().toLowerCase() || "general";
-      if (categoryByLabel.has(normalizedLabel)) return categoryByLabel.get(normalizedLabel);
+      const normalizedLabel =
+        String(label || "general")
+          .trim()
+          .toLowerCase() || "general";
+      if (categoryByLabel.has(normalizedLabel))
+        return categoryByLabel.get(normalizedLabel);
       const category = {
         id: options.id || createEntityId("cat"),
         label: normalizedLabel,
@@ -2429,9 +2519,8 @@
       ensureLocalCategory(category?.label, category || {});
     });
 
-    const negativeTemplates = (Array.isArray(parts.negativeTemplates)
-      ? parts.negativeTemplates
-      : []
+    const negativeTemplates = (
+      Array.isArray(parts.negativeTemplates) ? parts.negativeTemplates : []
     ).map((template) => {
       const source =
         typeof template === "object" && template !== null
@@ -2458,36 +2547,36 @@
       negativeTemplates.map((template, index) => [index, template.id]),
     );
 
-    const positiveTemplates = (Array.isArray(parts.templates) ? parts.templates : []).map(
-      (template) => {
-        const source =
-          typeof template === "object" && template !== null
-            ? template
-            : { content: String(template || "") };
-        const category = ensureLocalCategory(
-          source.category || getCategoryLabelById(source.categoryId) || "general",
-        );
-        const createdAt = source.createdAt || exportedAt;
-        return {
-          id: source.id || createEntityId("tpl"),
-          type: "positive",
-          name: typeof source.name === "string" ? source.name : "",
-          content:
-            typeof source.content === "string"
-              ? source.content
-              : String(source.content || ""),
-          categoryId: source.categoryId || category.id,
-          linkedNegativeId:
-            source.linkedNegativeId ||
-            (Number.isInteger(source.negativeId)
-              ? negativeIdMap.get(source.negativeId) || null
-              : null),
-          tags: Array.isArray(source.tags) ? [...source.tags] : [],
-          createdAt,
-          updatedAt: source.updatedAt || createdAt,
-        };
-      },
-    );
+    const positiveTemplates = (
+      Array.isArray(parts.templates) ? parts.templates : []
+    ).map((template) => {
+      const source =
+        typeof template === "object" && template !== null
+          ? template
+          : { content: String(template || "") };
+      const category = ensureLocalCategory(
+        source.category || getCategoryLabelById(source.categoryId) || "general",
+      );
+      const createdAt = source.createdAt || exportedAt;
+      return {
+        id: source.id || createEntityId("tpl"),
+        type: "positive",
+        name: typeof source.name === "string" ? source.name : "",
+        content:
+          typeof source.content === "string"
+            ? source.content
+            : String(source.content || ""),
+        categoryId: source.categoryId || category.id,
+        linkedNegativeId:
+          source.linkedNegativeId ||
+          (Number.isInteger(source.negativeId)
+            ? negativeIdMap.get(source.negativeId) || null
+            : null),
+        tags: Array.isArray(source.tags) ? [...source.tags] : [],
+        createdAt,
+        updatedAt: source.updatedAt || createdAt,
+      };
+    });
 
     const placeholders = {};
     const placeholderValues =
@@ -2511,7 +2600,9 @@
 
       if (!value || typeof value !== "object") return;
       const id = value.id || createEntityId("ph");
-      const shortName = String(value.shortName || key).trim().toLowerCase();
+      const shortName = String(value.shortName || key)
+        .trim()
+        .toLowerCase();
       placeholders[id] = {
         id,
         shortName,
@@ -2558,7 +2649,10 @@
 
     const registerCategory = (category) => {
       if (!category) return;
-      const normalizedLabel = String(category.label || "general").trim().toLowerCase() || "general";
+      const normalizedLabel =
+        String(category.label || "general")
+          .trim()
+          .toLowerCase() || "general";
       const existing = categoryByLabel.get(normalizedLabel);
       if (existing) {
         if (category.id) categoryRemap.set(category.id, existing.id);
@@ -2576,38 +2670,51 @@
       return registered;
     };
 
-    [...(currentDoc.categories || []), ...(incomingDoc.categories || [])].forEach(registerCategory);
+    [
+      ...(currentDoc.categories || []),
+      ...(incomingDoc.categories || []),
+    ].forEach(registerCategory);
     getDefaultCategoryLabels().forEach((label) => registerCategory({ label }));
 
     const templatesById = new Map();
-    [...(currentDoc.templates || []), ...(incomingDoc.templates || [])].forEach((template) => {
-      if (!template || typeof template !== "object") return;
-      const normalized = { ...template };
-      if (normalized.type !== "negative") {
-        normalized.categoryId =
-          categoryRemap.get(normalized.categoryId) || normalized.categoryId || registerCategory({ label: "general" }).id;
-      } else {
-        normalized.categoryId = null;
-        normalized.linkedNegativeId = null;
-      }
+    [...(currentDoc.templates || []), ...(incomingDoc.templates || [])].forEach(
+      (template) => {
+        if (!template || typeof template !== "object") return;
+        const normalized = { ...template };
+        if (normalized.type === "negative") {
+          normalized.categoryId = null;
+          normalized.linkedNegativeId = null;
+        } else {
+          normalized.categoryId =
+            categoryRemap.get(normalized.categoryId) ||
+            normalized.categoryId ||
+            registerCategory({ label: "general" }).id;
+        }
 
-      const existing = templatesById.get(normalized.id);
-      if (!existing) {
-        templatesById.set(normalized.id, normalized);
-        return;
-      }
+        const existing = templatesById.get(normalized.id);
+        if (!existing) {
+          templatesById.set(normalized.id, normalized);
+          return;
+        }
 
-      const incomingStamp = getTimestampValue(normalized.updatedAt || normalized.createdAt);
-      const existingStamp = getTimestampValue(existing.updatedAt || existing.createdAt);
-      if (incomingStamp >= existingStamp) {
-        templatesById.set(normalized.id, normalized);
-      }
-    });
+        const incomingStamp = getTimestampValue(
+          normalized.updatedAt || normalized.createdAt,
+        );
+        const existingStamp = getTimestampValue(
+          existing.updatedAt || existing.createdAt,
+        );
+        if (incomingStamp >= existingStamp) {
+          templatesById.set(normalized.id, normalized);
+        }
+      },
+    );
 
     const placeholdersByShortName = new Map();
     const registerPlaceholder = (placeholder) => {
       if (!placeholder || typeof placeholder !== "object") return;
-      const shortName = String(placeholder.shortName || "").trim().toLowerCase();
+      const shortName = String(placeholder.shortName || "")
+        .trim()
+        .toLowerCase();
       if (!shortName) return;
       const existing = placeholdersByShortName.get(shortName);
       const values = Array.from(
@@ -2624,13 +2731,18 @@
           label: placeholder.label || humanizeToken(shortName),
           values,
           createdAt: placeholder.createdAt || exportedAt,
-          updatedAt: placeholder.updatedAt || placeholder.createdAt || exportedAt,
+          updatedAt:
+            placeholder.updatedAt || placeholder.createdAt || exportedAt,
         });
         return;
       }
 
-      const incomingStamp = getTimestampValue(placeholder.updatedAt || placeholder.createdAt);
-      const existingStamp = getTimestampValue(existing.updatedAt || existing.createdAt);
+      const incomingStamp = getTimestampValue(
+        placeholder.updatedAt || placeholder.createdAt,
+      );
+      const existingStamp = getTimestampValue(
+        existing.updatedAt || existing.createdAt,
+      );
       const preferred = incomingStamp >= existingStamp ? placeholder : existing;
       placeholdersByShortName.set(shortName, {
         id: existing.id || placeholder.id || createEntityId("ph"),
@@ -2645,7 +2757,11 @@
     Object.values(currentDoc.placeholders || {}).forEach(registerPlaceholder);
     Object.values(incomingDoc.placeholders || {}).forEach(registerPlaceholder);
     CONFIG.DEFAULT_PLACEHOLDERS.forEach((shortName) => {
-      registerPlaceholder({ shortName, label: humanizeToken(shortName), values: [] });
+      registerPlaceholder({
+        shortName,
+        label: humanizeToken(shortName),
+        values: [],
+      });
     });
 
     const placeholders = {};
@@ -2718,14 +2834,18 @@
   function buildSettingsDocumentFromLegacySettings(legacySettings = {}) {
     const settingsDoc = createDefaultSettingsDocument();
     settingsDoc.ui.panelMinimized = !!legacySettings.panelMinimized;
-    settingsDoc.queue.delayMs = Number.isFinite(legacySettings.delayBetweenGenerations)
+    settingsDoc.queue.delayMs = Number.isFinite(
+      legacySettings.delayBetweenGenerations,
+    )
       ? legacySettings.delayBetweenGenerations
       : CONFIG.DEFAULT_DELAY;
     settingsDoc.model.preferred = modelKeyToSchemaValue(
       legacySettings.currentModel || "v5_full",
     );
     settingsDoc.anlas.opusFreePlan = !!legacySettings.opusPlan;
-    settingsDoc.anlas.preciseRefCount = Number.isFinite(legacySettings.preciseRefCount)
+    settingsDoc.anlas.preciseRefCount = Number.isFinite(
+      legacySettings.preciseRefCount,
+    )
       ? legacySettings.preciseRefCount
       : 0;
     settingsDoc.anlas.vibeCount = Number.isFinite(legacySettings.vibeCount)
@@ -2744,9 +2864,13 @@
     const settingsDoc = createDefaultSettingsDocument();
     settingsDoc.ui.panelMinimized = !!state.settings.panelMinimized;
     settingsDoc.queue.delayMs = state.settings.delayBetweenGenerations;
-    settingsDoc.model.preferred = modelKeyToSchemaValue(state.settings.currentModel);
+    settingsDoc.model.preferred = modelKeyToSchemaValue(
+      state.settings.currentModel,
+    );
     settingsDoc.anlas.opusFreePlan = !!state.settings.opusPlan;
-    settingsDoc.anlas.preciseRefCount = Number.isFinite(state.settings.preciseRefCount)
+    settingsDoc.anlas.preciseRefCount = Number.isFinite(
+      state.settings.preciseRefCount,
+    )
       ? state.settings.preciseRefCount
       : 0;
     settingsDoc.anlas.vibeCount = Number.isFinite(state.settings.vibeCount)
@@ -2759,9 +2883,10 @@
   }
 
   function applySettingsDocument(settingsDoc) {
-    const source = settingsDoc && typeof settingsDoc === "object"
-      ? settingsDoc
-      : createDefaultSettingsDocument();
+    const source =
+      settingsDoc && typeof settingsDoc === "object"
+        ? settingsDoc
+        : createDefaultSettingsDocument();
 
     state.settings = {
       delayBetweenGenerations: Number.isFinite(source.queue?.delayMs)
@@ -2786,15 +2911,19 @@
   }
 
   function isV4LibraryDocument(value) {
-    return !!value && value.schemaVersion === 4 && (
-      Array.isArray(value.templates) ||
-      typeof value.placeholders === "object" ||
-      Array.isArray(value.categories)
+    return (
+      !!value &&
+      value.schemaVersion === 4 &&
+      (Array.isArray(value.templates) ||
+        typeof value.placeholders === "object" ||
+        Array.isArray(value.categories))
     );
   }
 
   function isV4SettingsDocument(value) {
-    return !!value && value.schemaVersion === 4 && !!value.queue && !!value.model;
+    return (
+      !!value && value.schemaVersion === 4 && !!value.queue && !!value.model
+    );
   }
 
   function isV4SessionDocument(value) {
@@ -2802,9 +2931,10 @@
   }
 
   function normalizeQueueEntry(entry) {
-    const source = entry && typeof entry === "object"
-      ? entry
-      : { resolvedPrompt: String(entry || "") };
+    const source =
+      entry && typeof entry === "object"
+        ? entry
+        : { resolvedPrompt: String(entry || "") };
     const createdAt = source.createdAt || nowIso();
     const allowedStatuses = ["pending", "running", "done", "failed", "skipped"];
     return {
@@ -2815,12 +2945,16 @@
           ? source.resolvedPrompt
           : String(source.resolvedPrompt || ""),
       negativePrompt:
-        typeof source.negativePrompt === "string" ? source.negativePrompt : null,
+        typeof source.negativePrompt === "string"
+          ? source.negativePrompt
+          : null,
       model:
         typeof source.model === "string"
           ? source.model
           : modelKeyToSchemaValue(state.settings.currentModel),
-      status: allowedStatuses.includes(source.status) ? source.status : "pending",
+      status: allowedStatuses.includes(source.status)
+        ? source.status
+        : "pending",
       createdAt,
       startedAt: source.startedAt || null,
       completedAt: source.completedAt || null,
@@ -2829,8 +2963,12 @@
   }
 
   function createQueueEntry(resolvedPrompt, template = null) {
-    const linkedNegativeId = template ? getTemplateLinkedNegativeId(template) : null;
-    const negativeTemplate = linkedNegativeId ? findNegativeTemplateById(linkedNegativeId) : null;
+    const linkedNegativeId = template
+      ? getTemplateLinkedNegativeId(template)
+      : null;
+    const negativeTemplate = linkedNegativeId
+      ? findNegativeTemplateById(linkedNegativeId)
+      : null;
     return normalizeQueueEntry({
       resolvedPrompt,
       templateId: template?.id || null,
@@ -2982,7 +3120,10 @@
       // Separate layout: two editors visible simultaneously
       if (editors.length >= 2) return editors[1];
       // Combined/tabs layout: find by label proximity ("Undesired Content")
-      return this._findEditorNearLabel(["Undesired Content", "Negative Prompt"]);
+      return this._findEditorNearLabel([
+        "Undesired Content",
+        "Negative Prompt",
+      ]);
     },
 
     // Find a ProseMirror editor that lives inside a section labeled with one of the given labels
@@ -2994,7 +3135,9 @@
         let container = el.parentElement;
         for (let depth = 0; depth < 8; depth++) {
           if (!container) break;
-          const ed = container.querySelector('.ProseMirror[contenteditable="true"]');
+          const ed = container.querySelector(
+            '.ProseMirror[contenteditable="true"]',
+          );
           if (ed) return ed;
           container = container.parentElement;
         }
@@ -3004,13 +3147,17 @@
 
     // Find NAI's own tab button for the prompt area (positive or negative)
     _findNAIPromptTab(type) {
-      const labels = type === "negative"
-        ? ["Undesired Content", "Negative Prompt", "Negative"]
-        : ["Prompt", "Description", "Positive Prompt", "Positive"];
+      const labels =
+        type === "negative"
+          ? ["Undesired Content", "Negative Prompt", "Negative"]
+          : ["Prompt", "Description", "Positive Prompt", "Positive"];
       const tabs = document.querySelectorAll('[role="tab"]');
       for (const tab of tabs) {
         const t = tab.textContent.trim();
-        if (labels.includes(t) || labels.some((l) => t.includes(l) && t.length < l.length + 12)) {
+        if (
+          labels.includes(t) ||
+          labels.some((l) => t.includes(l) && t.length < l.length + 12)
+        ) {
           return tab;
         }
       }
@@ -3028,7 +3175,9 @@
     },
 
     getStepsInput() {
-      const numberInputs = Array.from(document.querySelectorAll('input[type="number"]'));
+      const numberInputs = Array.from(
+        document.querySelectorAll('input[type="number"]'),
+      );
       const isStepInput = (el) => {
         const attrs = [
           el.getAttribute("aria-label") || "",
@@ -3041,7 +3190,9 @@
           .toLowerCase();
 
         if (attrs.includes("step")) return true;
-        const containerText = (el.closest("div")?.textContent || "").toLowerCase();
+        const containerText = (
+          el.closest("div")?.textContent || ""
+        ).toLowerCase();
         return containerText.includes("step");
       };
 
@@ -3071,7 +3222,12 @@
       }
 
       this.setNumericInputValue(input, maxSteps);
-      return { ok: true, changed: true, previousValue: current, value: maxSteps };
+      return {
+        ok: true,
+        changed: true,
+        previousValue: current,
+        value: maxSteps,
+      };
     },
 
     getCurrentPrompt() {
@@ -3105,7 +3261,9 @@
     },
 
     setNegativePrompt(text) {
-      const editors = document.querySelectorAll('.ProseMirror[contenteditable="true"]');
+      const editors = document.querySelectorAll(
+        '.ProseMirror[contenteditable="true"]',
+      );
       let editor = editors[1] || null;
       let needsTabRestore = false;
 
@@ -3116,7 +3274,10 @@
           negTab.click();
           needsTabRestore = true;
         }
-        editor = document.querySelectorAll('.ProseMirror[contenteditable="true"]')[0] || null;
+        editor =
+          document.querySelectorAll(
+            '.ProseMirror[contenteditable="true"]',
+          )[0] || null;
       }
 
       if (!editor) {
@@ -3233,7 +3394,12 @@
 
     // Auto-detect Anlas-relevant factors from NAI's live DOM
     detectAnlasFactors() {
-      const result = { vibeCount: null, preciseRefCount: null, opusPlan: null, isFree: null };
+      const result = {
+        vibeCount: null,
+        preciseRefCount: null,
+        opusPlan: null,
+        isFree: null,
+      };
 
       // Helper: count image thumbnails near a section labeled with one of the given strings
       const countImagesNearLabel = (labels) => {
@@ -3245,7 +3411,7 @@
           for (let i = 0; i < 6; i++) {
             if (!container) break;
             const imgs = container.querySelectorAll(
-              'img[src]:not([src=""]), [class*="thumbnail"], [class*="preview-img"], [class*="reference-img"]'
+              'img[src]:not([src=""]), [class*="thumbnail"], [class*="preview-img"], [class*="reference-img"]',
             );
             if (imgs.length > 0) return imgs.length;
             container = container.parentElement;
@@ -3259,18 +3425,28 @@
       result.vibeCount = countImagesNearLabel(["Vibe Transfer"]) ?? 0;
 
       // --- Precise Reference count ---
-      result.preciseRefCount = countImagesNearLabel(["Reference Image", "Precise Reference", "Reference Images"]) ?? 0;
+      result.preciseRefCount =
+        countImagesNearLabel([
+          "Reference Image",
+          "Precise Reference",
+          "Reference Images",
+        ]) ?? 0;
 
       // --- Opus plan ---
       try {
         const planEls = document.querySelectorAll(
-          '[class*="plan"], [class*="tier"], [class*="badge"], [class*="subscription"], header, nav'
+          '[class*="plan"], [class*="tier"], [class*="badge"], [class*="subscription"], header, nav',
         );
         for (const el of planEls) {
-          if (el.textContent.includes("Opus")) { result.opusPlan = true; break; }
+          if (el.textContent.includes("Opus")) {
+            result.opusPlan = true;
+            break;
+          }
         }
         if (result.opusPlan === null) result.opusPlan = false;
-      } catch (e) { result.opusPlan = false; }
+      } catch (e) {
+        result.opusPlan = false;
+      }
 
       // --- Free generation detection (NAI's own cost indicator) ---
       try {
@@ -3278,17 +3454,24 @@
         if (genBtn) {
           let container = genBtn.parentElement;
           for (let i = 0; i < 4 && container; i++) {
-            const costEls = container.querySelectorAll('[class*="anlas"], [class*="cost"]');
+            const costEls = container.querySelectorAll(
+              '[class*="anlas"], [class*="cost"]',
+            );
             for (const el of costEls) {
               const t = el.textContent.trim();
-              if (t === "0" || t.toLowerCase() === "free") { result.isFree = true; break; }
+              if (t === "0" || t.toLowerCase() === "free") {
+                result.isFree = true;
+                break;
+              }
             }
             if (result.isFree) break;
             container = container.parentElement;
           }
         }
         if (result.isFree === null) result.isFree = false;
-      } catch (e) { result.isFree = false; }
+      } catch (e) {
+        result.isFree = false;
+      }
 
       return result;
     },
@@ -3343,11 +3526,11 @@
     // Parse legacy bracket format: {tag}, {{tag}}, [tag]
     parseLegacy(text) {
       const weights = [];
-      const regex = /(\{+[^}]+\}+|\[+[^\[]+\]+)/g;
+      const regex = /(\{+[^}]+\}+|\[+[^[]+\]+)/g;
       let match;
       while ((match = regex.exec(text)) !== null) {
         const full = match[0];
-        const tagMatch = full.match(/[\{\[](.+)[\}\]]/);
+        const tagMatch = full.match(/[{[](.+)[}\]]/);
         if (tagMatch) {
           const tag = tagMatch[1];
           const weight = this.bracketToNumerical(full);
@@ -3379,9 +3562,9 @@
       const totalOpen = openCount - closeCount;
 
       if (totalOpen > 0) {
-        return Math.pow(CONFIG.WEIGHT_MULTIPLIER, totalOpen);
+        return CONFIG.WEIGHT_MULTIPLIER ** totalOpen;
       } else if (totalOpen < 0) {
-        return Math.pow(1 / CONFIG.WEIGHT_MULTIPLIER, Math.abs(totalOpen));
+        return (1 / CONFIG.WEIGHT_MULTIPLIER) ** Math.abs(totalOpen);
       }
       return 1;
     },
@@ -3446,8 +3629,8 @@
       for (const option of first.options) {
         variations.push(
           text.substring(0, first.index) +
-          option +
-          text.substring(first.index + first.full.length),
+            option +
+            text.substring(first.index + first.full.length),
         );
       }
 
@@ -3472,8 +3655,8 @@
               for (const option of options) {
                 newVariations.push(
                   varText.substring(0, match.index) +
-                  option +
-                  varText.substring(match.index + match[0].length),
+                    option +
+                    varText.substring(match.index + match[0].length),
                 );
               }
               break;
@@ -3512,7 +3695,10 @@
       for (let i = randomizers.length - 1; i >= 0; i--) {
         const r = randomizers[i];
         const picked = r.options[Math.floor(Math.random() * r.options.length)];
-        result = result.substring(0, r.index) + picked + result.substring(r.index + r.full.length);
+        result =
+          result.substring(0, r.index) +
+          picked +
+          result.substring(r.index + r.full.length);
       }
       return result;
     },
@@ -4050,7 +4236,10 @@
       filtered = filtered.filter((t) => {
         const name = (typeof t === "object" ? t.name : "") || "";
         const content = (typeof t === "object" ? t.content : t) || "";
-        return name.toLowerCase().includes(tSearch) || content.toLowerCase().includes(tSearch);
+        return (
+          name.toLowerCase().includes(tSearch) ||
+          content.toLowerCase().includes(tSearch)
+        );
       });
     }
 
@@ -4067,7 +4256,9 @@
         const name = typeof template === "object" ? template.name : "";
         const category = typeof template === "object" ? template.category : "";
         const linkedNegativeId = getTemplateLinkedNegativeId(template);
-        const hasValidNeg = !!(linkedNegativeId && findNegativeTemplateById(linkedNegativeId));
+        const hasValidNeg = !!(
+          linkedNegativeId && findNegativeTemplateById(linkedNegativeId)
+        );
         const catBadge = category
           ? `<span class="nai-ext-template-category">${escapeHtml(category)}</span>`
           : "";
@@ -4148,11 +4339,16 @@
     const currentNegId = getTemplateLinkedNegativeId(template);
 
     // Build negative template options
-    const negOptions = state.negativeTemplates.map((nt) => {
-      const label = typeof nt === "object" ? (nt.name || nt.content.substring(0, 30)) : nt.substring(0, 30);
-      const selected = currentNegId === nt.id ? " selected" : "";
-      return `<option value="${nt.id}"${selected}>${escapeHtml(label)}${label.length >= 30 ? "…" : ""}</option>`;
-    }).join("");
+    const negOptions = state.negativeTemplates
+      .map((nt) => {
+        const label =
+          typeof nt === "object"
+            ? nt.name || nt.content.substring(0, 30)
+            : nt.substring(0, 30);
+        const selected = currentNegId === nt.id ? " selected" : "";
+        return `<option value="${nt.id}"${selected}>${escapeHtml(label)}${label.length >= 30 ? "…" : ""}</option>`;
+      })
+      .join("");
 
     const modalId = "nai-ext-edit-template-modal";
     let modal = document.getElementById(modalId);
@@ -4179,7 +4375,7 @@
           <option value=""${currentNegId === undefined ? " selected" : ""}>(none)</option>
           ${negOptions}
         </select>
-        ${state.negativeTemplates.length === 0 ? '<div style="font-size:10px;color:var(--ekp-fg-subtle);margin-top:-10px;margin-bottom:10px;">No negative templates yet — create some in the Negative tab first.</div>' : ''}
+        ${state.negativeTemplates.length === 0 ? '<div style="font-size:10px;color:var(--ekp-fg-subtle);margin-top:-10px;margin-bottom:10px;">No negative templates yet — create some in the Negative tab first.</div>' : ""}
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button id="nai-ext-edit-tpl-cancel" style="padding:6px 14px;border:1px solid var(--ekp-border);border-radius:3px;background:var(--ekp-bg-elevated);color:var(--ekp-fg-primary);cursor:pointer;font-size:12px;font-family:var(--ekp-font-mono);">Cancel</button>
           <button id="nai-ext-edit-tpl-save" style="padding:6px 14px;border:none;border-radius:3px;background:var(--ekp-accent);color:var(--ekp-accent-fg);cursor:pointer;font-size:12px;font-family:var(--ekp-font-mono);">Save</button>
@@ -4188,39 +4384,49 @@
     `;
     document.body.appendChild(modal);
 
-    document.getElementById("nai-ext-edit-tpl-cancel").addEventListener("click", () => modal.remove());
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.remove(); });
-    document.getElementById("nai-ext-edit-tpl-save").addEventListener("click", () => {
-      const newName = document.getElementById("nai-ext-edit-tpl-name").value.trim();
-      const newText = document.getElementById("nai-ext-edit-tpl-content").value.trim();
-      const negSel = document.getElementById("nai-ext-edit-tpl-neg").value;
-      if (!newText) return;
-
-      const linkedNegativeId = negSel || null;
-
-      if (typeof template === "object") {
-        state.templates[index].content = newText;
-        state.templates[index].name = newName;
-        state.templates[index].updatedAt = nowIso();
-        setTemplateLinkedNegativeId(state.templates[index], linkedNegativeId);
-      } else {
-        const categoryMeta = ensureCategoryMeta("general");
-        state.templates[index] = normalizeTemplateRecord(
-          {
-            content: newText,
-            name: newName,
-            category: "general",
-            categoryId: categoryMeta.id,
-            linkedNegativeId,
-          },
-          "positive",
-        );
-      }
-      saveTemplates();
-      renderTemplates();
-      updatePreview();
-      modal.remove();
+    document
+      .getElementById("nai-ext-edit-tpl-cancel")
+      .addEventListener("click", () => modal.remove());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.remove();
     });
+    document
+      .getElementById("nai-ext-edit-tpl-save")
+      .addEventListener("click", () => {
+        const newName = document
+          .getElementById("nai-ext-edit-tpl-name")
+          .value.trim();
+        const newText = document
+          .getElementById("nai-ext-edit-tpl-content")
+          .value.trim();
+        const negSel = document.getElementById("nai-ext-edit-tpl-neg").value;
+        if (!newText) return;
+
+        const linkedNegativeId = negSel || null;
+
+        if (typeof template === "object") {
+          state.templates[index].content = newText;
+          state.templates[index].name = newName;
+          state.templates[index].updatedAt = nowIso();
+          setTemplateLinkedNegativeId(state.templates[index], linkedNegativeId);
+        } else {
+          const categoryMeta = ensureCategoryMeta("general");
+          state.templates[index] = normalizeTemplateRecord(
+            {
+              content: newText,
+              name: newName,
+              category: "general",
+              categoryId: categoryMeta.id,
+              linkedNegativeId,
+            },
+            "positive",
+          );
+        }
+        saveTemplates();
+        renderTemplates();
+        updatePreview();
+        modal.remove();
+      });
     document.getElementById("nai-ext-edit-tpl-name").focus();
   }
 
@@ -4229,21 +4435,29 @@
     if (!list) return;
 
     if (state.negativeTemplates.length === 0) {
-      list.innerHTML = '<div class="nai-ext-empty">No negative templates saved</div>';
+      list.innerHTML =
+        '<div class="nai-ext-empty">No negative templates saved</div>';
       return;
     }
 
-    list.innerHTML = state.negativeTemplates.map((nt, i) => {
-      const text = typeof nt === "object" ? nt.content : nt;
-      const name = typeof nt === "object" ? nt.name || "" : "";
-      const display = name || text;
-      const sub = name ? `<div style="font-size:10px;color:var(--ekp-fg-subtle);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(text.substring(0, 50))}${text.length > 50 ? "…" : ""}</div>` : "";
-      // Count how many positive templates link to this negative
-      const linkCount = state.templates.filter(
-        (t) => typeof t === "object" && getTemplateLinkedNegativeId(t) === nt.id,
-      ).length;
-      const badge = linkCount > 0 ? `<span title="${linkCount} template(s) linked" style="font-size:10px;background:var(--ekp-bg-active);color:var(--ekp-fg-muted);padding:1px 5px;border-radius:9999px;margin-right:4px;">×${linkCount}</span>` : "";
-      return `
+    list.innerHTML = state.negativeTemplates
+      .map((nt, i) => {
+        const text = typeof nt === "object" ? nt.content : nt;
+        const name = typeof nt === "object" ? nt.name || "" : "";
+        const display = name || text;
+        const sub = name
+          ? `<div style="font-size:10px;color:var(--ekp-fg-subtle);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(text.substring(0, 50))}${text.length > 50 ? "…" : ""}</div>`
+          : "";
+        // Count how many positive templates link to this negative
+        const linkCount = state.templates.filter(
+          (t) =>
+            typeof t === "object" && getTemplateLinkedNegativeId(t) === nt.id,
+        ).length;
+        const badge =
+          linkCount > 0
+            ? `<span title="${linkCount} template(s) linked" style="font-size:10px;background:var(--ekp-bg-active);color:var(--ekp-fg-muted);padding:1px 5px;border-radius:9999px;margin-right:4px;">×${linkCount}</span>`
+            : "";
+        return `
         <div class="nai-ext-neg-template-item" data-neg-index="${i}">
           <div style="flex:1;overflow:hidden;">
             <div class="nai-ext-neg-template-text" title="${escapeHtml(text)}">${escapeHtml(display)}</div>
@@ -4256,7 +4470,8 @@
           </div>
         </div>
       `;
-    }).join("");
+      })
+      .join("");
 
     list.querySelectorAll(".nai-ext-template-btn.edit").forEach((btn) => {
       btn.addEventListener("click", (e) => {
@@ -4287,7 +4502,12 @@
         e.stopPropagation();
         const i = parseInt(btn.dataset.negIndex);
         const linkedTemplateId = state.negativeTemplates[i]?.id;
-        if (!confirm("Delete this negative template?\n\nAll linked positive templates will lose their negative link.")) return;
+        if (
+          !confirm(
+            "Delete this negative template?\n\nAll linked positive templates will lose their negative link.",
+          )
+        )
+          return;
 
         state.templates.forEach((t, ti) => {
           if (typeof t !== "object") return;
@@ -4371,7 +4591,10 @@
         }
         const values = state.placeholders[oldName];
         const selected = state.selectedPlaceholders[oldName];
-        const placeholderRegex = new RegExp(`\\{${escapeRegex(oldName)}\\}`, "gi");
+        const placeholderRegex = new RegExp(
+          `\\{${escapeRegex(oldName)}\\}`,
+          "gi",
+        );
         delete state.placeholders[oldName];
         delete state.selectedPlaceholders[oldName];
         state.placeholders[trimmed] = values;
@@ -4383,7 +4606,10 @@
         }
         state.templates.forEach((template) => {
           if (typeof template !== "object" || !template.content) return;
-          const nextContent = template.content.replace(placeholderRegex, `{${trimmed}}`);
+          const nextContent = template.content.replace(
+            placeholderRegex,
+            `{${trimmed}}`,
+          );
           if (nextContent === template.content) return;
           template.content = nextContent;
           template.updatedAt = nowIso();
@@ -4511,9 +4737,11 @@
     const activeTab = tab || state.currentToolTab || "styles";
     state.currentToolTab = activeTab;
 
-    document.querySelectorAll("#nai-ext-tool-subtabs .nai-ext-tool-subtab").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.toolTab === activeTab);
-    });
+    document
+      .querySelectorAll("#nai-ext-tool-subtabs .nai-ext-tool-subtab")
+      .forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.toolTab === activeTab);
+      });
 
     const contentEl = document.getElementById("nai-ext-tools-content");
     if (!contentEl) return;
@@ -4669,7 +4897,13 @@
     } else {
       // Legacy fallback for bracket notation
       const regex = new RegExp(
-        "\\{[^{}]*" + escapeRegex(tag) + "[^{}]*\\}|\\[[^\\[\\]]*" + escapeRegex(tag) + "[^\\[\\]]*\\]|-?\\d+\\.?\\d*::" + escapeRegex(tag) + "::",
+        "\\{[^{}]*" +
+          escapeRegex(tag) +
+          "[^{}]*\\}|\\[[^\\[\\]]*" +
+          escapeRegex(tag) +
+          "[^\\[\\]]*\\]|-?\\d+\\.?\\d*::" +
+          escapeRegex(tag) +
+          "::",
       );
       template.content = template.content.replace(regex, weightedTag);
     }
@@ -4737,18 +4971,22 @@
       progressLabel.textContent = `${completed}/${total}`;
       progressPercent.textContent = `${percent}%`;
       progressFill.style.width = `${percent}%`;
-      progress.title = etaMs !== null
-        ? `Queue progress: ${completed} of ${total} completed (${percent}%). Est. finish around ${formatClockTime(Date.now() + etaMs)}.`
-        : `Queue progress: ${completed} of ${total} completed (${percent}%). Finish time still calibrating.`;
-      progressLabel.title = etaMs !== null
-        ? `Completed ${completed} of ${total} queued prompts. ETA ${formatDurationCompact(etaMs)}.`
-        : `Completed ${completed} of ${total} queued prompts.`;
-      progressPercent.title = etaMs !== null
-        ? `Queue progress is ${percent}%. Est. finish around ${formatClockTime(Date.now() + etaMs)}.`
-        : `Queue progress is ${percent}%.`;
-      progressFill.title = etaMs !== null
-        ? `Queue progress bar at ${percent}%. Est. finish around ${formatClockTime(Date.now() + etaMs)}.`
-        : `Queue progress bar at ${percent}%.`;
+      progress.title =
+        etaMs === null
+          ? `Queue progress: ${completed} of ${total} completed (${percent}%). Finish time still calibrating.`
+          : `Queue progress: ${completed} of ${total} completed (${percent}%). Est. finish around ${formatClockTime(Date.now() + etaMs)}.`;
+      progressLabel.title =
+        etaMs === null
+          ? `Completed ${completed} of ${total} queued prompts.`
+          : `Completed ${completed} of ${total} queued prompts. ETA ${formatDurationCompact(etaMs)}.`;
+      progressPercent.title =
+        etaMs === null
+          ? `Queue progress is ${percent}%.`
+          : `Queue progress is ${percent}%. Est. finish around ${formatClockTime(Date.now() + etaMs)}.`;
+      progressFill.title =
+        etaMs === null
+          ? `Queue progress bar at ${percent}%.`
+          : `Queue progress bar at ${percent}%. Est. finish around ${formatClockTime(Date.now() + etaMs)}.`;
     }
 
     list.querySelectorAll(".nai-ext-queue-remove").forEach((btn) => {
@@ -4948,11 +5186,20 @@
     };
   }
 
-  function setQueueTimingHTML(meta, primaryText, primaryClass, secondaryText, titleText) {
-    const cls = "nai-ext-eta-primary" + (primaryClass ? " " + primaryClass : "");
+  function setQueueTimingHTML(
+    meta,
+    primaryText,
+    primaryClass,
+    secondaryText,
+    titleText,
+  ) {
+    const cls =
+      "nai-ext-eta-primary" + (primaryClass ? " " + primaryClass : "");
     meta.innerHTML =
       `<span class="${cls}">${primaryText}</span>` +
-      (secondaryText ? `<span class="nai-ext-eta-secondary">${secondaryText}</span>` : "");
+      (secondaryText
+        ? `<span class="nai-ext-eta-secondary">${secondaryText}</span>`
+        : "");
     meta.title = titleText || "";
   }
 
@@ -4961,16 +5208,30 @@
     if (!meta) return;
 
     const now = Date.now();
-    const { remaining, elapsedMs, averageCycleMs, etaMs } = getQueueTimingEstimate(now);
+    const { remaining, elapsedMs, averageCycleMs, etaMs } =
+      getQueueTimingEstimate(now);
 
     if (state.queue.length === 0) {
-      setQueueTimingHTML(meta, "—", "calibrating", null,
-        "Queue kosong, belum ada estimasi batch.");
+      setQueueTimingHTML(
+        meta,
+        "—",
+        "calibrating",
+        null,
+        "Queue kosong, belum ada estimasi batch.",
+      );
       return;
     }
 
     if (state.isQueuePaused) {
-      if (etaMs !== null) {
+      if (etaMs === null) {
+        setQueueTimingHTML(
+          meta,
+          "⏸ paused",
+          "calibrating",
+          `elapsed ${formatDurationCompact(elapsedMs)}`,
+          `Queue paused. Elapsed ${formatDurationCompact(elapsedMs)}. ETA masih dikalibrasi.`,
+        );
+      } else {
         const etaClock = formatClockTime(now + etaMs);
         setQueueTimingHTML(
           meta,
@@ -4979,29 +5240,34 @@
           `${formatEtaLabelCompact(etaMs)} · ${remaining} sisa`,
           `Queue paused. Elapsed ${formatDurationCompact(elapsedMs)}. Sisa ${remaining} item, estimasi ${formatDurationCompact(etaMs)}. Perkiraan selesai ${etaClock}.`,
         );
-      } else {
-        setQueueTimingHTML(meta, "⏸ paused", "calibrating",
-          `elapsed ${formatDurationCompact(elapsedMs)}`,
-          `Queue paused. Elapsed ${formatDurationCompact(elapsedMs)}. ETA masih dikalibrasi.`);
       }
       return;
     }
 
     if (state.isQueueRunning) {
-      if (etaMs !== null) {
+      if (etaMs === null) {
+        setQueueTimingHTML(
+          meta,
+          "↻ kalibrasi…",
+          "calibrating",
+          `elapsed ${formatDurationCompact(elapsedMs)}`,
+          `Elapsed ${formatDurationCompact(elapsedMs)}. ETA masih dikalibrasi dari item yang sedang berjalan.`,
+        );
+      } else {
         const etaClock = formatClockTime(now + etaMs);
-        const avgLabel = averageCycleMs !== null ? formatDurationCompact(averageCycleMs) + "/item" : null;
+        const avgLabel =
+          averageCycleMs === null
+            ? null
+            : formatDurationCompact(averageCycleMs) + "/item";
         setQueueTimingHTML(
           meta,
           `selesai ~${etaClock}`,
           null,
-          [formatEtaLabelCompact(etaMs), avgLabel, `${remaining} sisa`].filter(Boolean).join(" · "),
-          `Elapsed ${formatDurationCompact(elapsedMs)}. Avg/item ${averageCycleMs !== null ? formatDurationCompact(averageCycleMs) : "??"}. Sisa ${remaining} item. Perkiraan selesai ${etaClock}.`,
+          [formatEtaLabelCompact(etaMs), avgLabel, `${remaining} sisa`]
+            .filter(Boolean)
+            .join(" · "),
+          `Elapsed ${formatDurationCompact(elapsedMs)}. Avg/item ${averageCycleMs === null ? "??" : formatDurationCompact(averageCycleMs)}. Sisa ${remaining} item. Perkiraan selesai ${etaClock}.`,
         );
-      } else {
-        setQueueTimingHTML(meta, "↻ kalibrasi…", "calibrating",
-          `elapsed ${formatDurationCompact(elapsedMs)}`,
-          `Elapsed ${formatDurationCompact(elapsedMs)}. ETA masih dikalibrasi dari item yang sedang berjalan.`);
       }
       return;
     }
@@ -5012,13 +5278,23 @@
         `✓ selesai`,
         null,
         elapsedMs > 0 ? `total ${formatDurationCompact(elapsedMs)}` : null,
-        elapsedMs > 0 ? `Batch selesai dalam ${formatDurationCompact(elapsedMs)}.` : "Batch selesai.",
+        elapsedMs > 0
+          ? `Batch selesai dalam ${formatDurationCompact(elapsedMs)}.`
+          : "Batch selesai.",
       );
       return;
     }
 
     // Ready (queue has items, not running)
-    if (etaMs !== null) {
+    if (etaMs === null) {
+      setQueueTimingHTML(
+        meta,
+        "ready",
+        "calibrating",
+        `${remaining} item`,
+        "Estimasi batch akan muncul setelah item pertama selesai.",
+      );
+    } else {
       const etaClock = formatClockTime(now + etaMs);
       setQueueTimingHTML(
         meta,
@@ -5027,10 +5303,6 @@
         `${formatEtaLabelCompact(etaMs)} · ${remaining} item`,
         `Queue siap jalan. Sisa ${remaining} item, estimasi ${formatDurationCompact(etaMs)}. Perkiraan selesai ${etaClock}.`,
       );
-    } else {
-      setQueueTimingHTML(meta, "ready", "calibrating",
-        `${remaining} item`,
-        "Estimasi batch akan muncul setelah item pertama selesai.");
     }
   }
 
@@ -5083,7 +5355,8 @@
     if (!preview) return;
 
     if (state.selectedTemplates.length === 0) {
-      const emptyMessage = "Select template(s) and placeholder values to preview";
+      const emptyMessage =
+        "Select template(s) and placeholder values to preview";
       preview.textContent = emptyMessage;
       preview.title = emptyMessage;
       preview.style.color = "#999";
@@ -5091,7 +5364,9 @@
         previewNeg.style.display = "none";
         previewNeg.title = "";
       }
-      const footerPreviewText = document.getElementById("nai-ext-footer-preview-text");
+      const footerPreviewText = document.getElementById(
+        "nai-ext-footer-preview-text",
+      );
       if (footerPreviewText) {
         footerPreviewText.textContent = "No template selected";
         footerPreviewText.title = emptyMessage;
@@ -5105,17 +5380,20 @@
 
     // Get selected negative template if any
     const linkedNegativeId = getTemplateLinkedNegativeId(template);
-    const negTemplate = linkedNegativeId ? findNegativeTemplateById(linkedNegativeId) : null;
-    const negText = negTemplate ? (typeof negTemplate === "object" ? negTemplate.content : negTemplate) : null;
+    const negTemplate = linkedNegativeId
+      ? findNegativeTemplateById(linkedNegativeId)
+      : null;
+    const negText = negTemplate
+      ? typeof negTemplate === "object"
+        ? negTemplate.content
+        : negTemplate
+      : null;
 
     const hasAnySelection = Object.keys(state.selectedPlaceholders).some(
       (key) => state.selectedPlaceholders[key]?.length > 0,
     );
 
-    if (!hasAnySelection) {
-      preview.textContent = content;
-      preview.style.color = "#666";
-    } else {
+    if (hasAnySelection) {
       let result = content;
       for (const [type, indices] of Object.entries(
         state.selectedPlaceholders,
@@ -5130,6 +5408,9 @@
       }
       preview.textContent = result;
       preview.style.color = "#16a34a";
+    } else {
+      preview.textContent = content;
+      preview.style.color = "#666";
     }
 
     if (state.selectedTemplates.length > 1) {
@@ -5150,11 +5431,15 @@
     }
 
     // Sync footer bar inline preview text
-    const footerPreviewText = document.getElementById("nai-ext-footer-preview-text");
+    const footerPreviewText = document.getElementById(
+      "nai-ext-footer-preview-text",
+    );
     if (footerPreviewText) {
-      footerPreviewText.textContent = preview.textContent || "No template selected";
+      footerPreviewText.textContent =
+        preview.textContent || "No template selected";
       footerPreviewText.title = footerPreviewText.textContent;
-      footerPreviewText.style.color = state.selectedTemplates.length === 0 ? "#888" : "#444";
+      footerPreviewText.style.color =
+        state.selectedTemplates.length === 0 ? "#888" : "#444";
     }
   }
 
@@ -5182,9 +5467,13 @@
     if (applyBtn) applyBtn.disabled = !hasAnySelection;
     // Pos+Neg: enabled when there's a selection AND the selected template has a valid negative link
     if (applyBothBtn) {
-      const firstTpl = hasTemplates ? state.templates[state.selectedTemplates[0]] : null;
+      const firstTpl = hasTemplates
+        ? state.templates[state.selectedTemplates[0]]
+        : null;
       const linkedNegativeId = getTemplateLinkedNegativeId(firstTpl);
-      const hasValidNeg = !!(linkedNegativeId && findNegativeTemplateById(linkedNegativeId));
+      const hasValidNeg = !!(
+        linkedNegativeId && findNegativeTemplateById(linkedNegativeId)
+      );
       applyBothBtn.disabled = !hasAnySelection;
       applyBothBtn.title = hasValidNeg
         ? "Apply positive + linked negative prompt"
@@ -5210,7 +5499,8 @@
       const hasFailedItems = state.failedQueueItems.length > 0;
       retryFailedBtn.style.display = hasFailedItems ? "" : "none";
       retryFailedBtn.disabled = state.isQueueRunning;
-      if (hasFailedItems) retryFailedBtn.title = `Retry ${state.failedQueueItems.length} failed item(s)`;
+      if (hasFailedItems)
+        retryFailedBtn.title = `Retry ${state.failedQueueItems.length} failed item(s)`;
     }
 
     const deleteSelectedBtn = document.getElementById(
@@ -5252,7 +5542,7 @@
 
     updateQueueStatus();
     renderQueue();
-  const cycleStartedAt = beginQueueCycle();
+    const cycleStartedAt = beginQueueCycle();
 
     syncFreeSafeSteps();
 
@@ -5295,7 +5585,7 @@
     }
 
     await delay(state.settings.delayBetweenGenerations);
-  recordQueueCycle(Date.now() - cycleStartedAt);
+    recordQueueCycle(Date.now() - cycleStartedAt);
 
     state.currentQueueIndex++;
     saveQueueState();
@@ -5369,7 +5659,9 @@
 
     const syncResult = NovelAI.enforceFreeSafeSteps(CONFIG.FREE_SAFE_MAX_STEPS);
     if (!syncResult.ok) {
-      console.warn("NAI Ext: Free-safe mode enabled but steps input was not found.");
+      console.warn(
+        "NAI Ext: Free-safe mode enabled but steps input was not found.",
+      );
     }
     return syncResult;
   }
@@ -5380,9 +5672,15 @@
 
     const enabled = !!state.settings.freeSafeMode;
     btn.textContent = enabled ? "FREE ON" : "FREE OFF";
-    btn.style.background = enabled ? "var(--ekp-success)" : "var(--ekp-bg-elevated)";
-    btn.style.color = enabled ? "var(--ekp-accent-fg)" : "var(--ekp-fg-primary)";
-    btn.style.borderColor = enabled ? "var(--ekp-success)" : "var(--ekp-border)";
+    btn.style.background = enabled
+      ? "var(--ekp-success)"
+      : "var(--ekp-bg-elevated)";
+    btn.style.color = enabled
+      ? "var(--ekp-accent-fg)"
+      : "var(--ekp-fg-primary)";
+    btn.style.borderColor = enabled
+      ? "var(--ekp-success)"
+      : "var(--ekp-border)";
     btn.title = enabled
       ? "FREE ON: force steps to 28 immediately and before Apply+/Queue runs"
       : "FREE OFF: leave the current steps value unchanged";
@@ -5394,8 +5692,12 @@
 
     const enabled = !!state.settings.randomizerEnabled;
     btn.textContent = enabled ? "RAND ON" : "RAND OFF";
-    btn.style.background = enabled ? "var(--ekp-info)" : "var(--ekp-bg-elevated)";
-    btn.style.color = enabled ? "var(--ekp-accent-fg)" : "var(--ekp-fg-primary)";
+    btn.style.background = enabled
+      ? "var(--ekp-info)"
+      : "var(--ekp-bg-elevated)";
+    btn.style.color = enabled
+      ? "var(--ekp-accent-fg)"
+      : "var(--ekp-fg-primary)";
     btn.style.borderColor = enabled ? "var(--ekp-info)" : "var(--ekp-border)";
     btn.title = enabled
       ? "RAND ON: Apply+ picks one option, Queue expands every variation"
@@ -5631,7 +5933,9 @@
     // Restore only via the □ button — no header-click restore (prevents accidental restore after drag)
 
     // Close button
-    document.getElementById("nai-ext-close")?.addEventListener("click", closePanel);
+    document
+      .getElementById("nai-ext-close")
+      ?.addEventListener("click", closePanel);
 
     // Collapsible sections
     document
@@ -5718,10 +6022,14 @@
         const tab = e.target.closest("[data-template-mode]");
         if (!tab) return;
         const mode = tab.dataset.templateMode;
-        document.querySelectorAll("#nai-ext-template-mode-tabs .nai-ext-tab").forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll("#nai-ext-template-mode-tabs .nai-ext-tab")
+          .forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
-        document.getElementById("nai-ext-positive-view").style.display = mode === "positive" ? "" : "none";
-        document.getElementById("nai-ext-negative-view").style.display = mode === "negative" ? "" : "none";
+        document.getElementById("nai-ext-positive-view").style.display =
+          mode === "positive" ? "" : "none";
+        document.getElementById("nai-ext-negative-view").style.display =
+          mode === "negative" ? "" : "none";
       });
 
     // Add negative template button
@@ -5782,17 +6090,22 @@
     document
       .getElementById("nai-ext-single-mode-btn")
       ?.addEventListener("click", () => {
-        document.getElementById("nai-ext-single-input-area").style.display = "flex";
-        document.getElementById("nai-ext-batch-input-area").style.display = "none";
-        document.getElementById("nai-ext-single-mode-btn").style.opacity = "0.7";
+        document.getElementById("nai-ext-single-input-area").style.display =
+          "flex";
+        document.getElementById("nai-ext-batch-input-area").style.display =
+          "none";
+        document.getElementById("nai-ext-single-mode-btn").style.opacity =
+          "0.7";
         document.getElementById("nai-ext-batch-mode-btn").style.opacity = "1";
       });
 
     document
       .getElementById("nai-ext-batch-mode-btn")
       ?.addEventListener("click", () => {
-        document.getElementById("nai-ext-single-input-area").style.display = "none";
-        document.getElementById("nai-ext-batch-input-area").style.display = "block";
+        document.getElementById("nai-ext-single-input-area").style.display =
+          "none";
+        document.getElementById("nai-ext-batch-input-area").style.display =
+          "block";
         document.getElementById("nai-ext-single-mode-btn").style.opacity = "1";
         document.getElementById("nai-ext-batch-mode-btn").style.opacity = "0.7";
       });
@@ -5872,7 +6185,8 @@
         if (!state.selectedPlaceholders[currentType]) {
           state.selectedPlaceholders[currentType] = [];
         }
-        const selectedIdx = state.selectedPlaceholders[currentType].indexOf(index);
+        const selectedIdx =
+          state.selectedPlaceholders[currentType].indexOf(index);
         if (selectedIdx === -1) {
           state.selectedPlaceholders[currentType].push(index);
         } else {
@@ -5930,8 +6244,6 @@
         updatePreview();
         updateButtonStates();
       });
-
-
 
     // Tools & Styles Section
     document
@@ -6074,54 +6386,66 @@
         .filter((block) => block.length > 0);
     }
 
-    document.getElementById("nai-ext-batch-import")?.addEventListener("click", () => {
-      const modal = document.getElementById("nai-ext-batch-modal");
-      const textarea = document.getElementById("nai-ext-batch-textarea");
-      const countEl = document.getElementById("nai-ext-batch-count");
-      if (!modal) return;
-      document.getElementById("nai-ext-help-modal")?.classList.remove("open");
-      textarea.value = "";
-      countEl.textContent = "0 prompts detected";
-      document.getElementById("nai-ext-batch-confirm").disabled = true;
-      modal.classList.add("open");
-      textarea.focus();
-    });
+    document
+      .getElementById("nai-ext-batch-import")
+      ?.addEventListener("click", () => {
+        const modal = document.getElementById("nai-ext-batch-modal");
+        const textarea = document.getElementById("nai-ext-batch-textarea");
+        const countEl = document.getElementById("nai-ext-batch-count");
+        if (!modal) return;
+        document.getElementById("nai-ext-help-modal")?.classList.remove("open");
+        textarea.value = "";
+        countEl.textContent = "0 prompts detected";
+        document.getElementById("nai-ext-batch-confirm").disabled = true;
+        modal.classList.add("open");
+        textarea.focus();
+      });
 
-    document.getElementById("nai-ext-batch-textarea")?.addEventListener("input", () => {
-      const raw = document.getElementById("nai-ext-batch-textarea").value;
-      const prompts = parseBatchPrompts(raw);
-      const countEl = document.getElementById("nai-ext-batch-count");
-      const confirmBtn = document.getElementById("nai-ext-batch-confirm");
-      countEl.textContent = `${prompts.length} prompt${prompts.length !== 1 ? "s" : ""} detected`;
-      confirmBtn.disabled = prompts.length === 0;
-    });
+    document
+      .getElementById("nai-ext-batch-textarea")
+      ?.addEventListener("input", () => {
+        const raw = document.getElementById("nai-ext-batch-textarea").value;
+        const prompts = parseBatchPrompts(raw);
+        const countEl = document.getElementById("nai-ext-batch-count");
+        const confirmBtn = document.getElementById("nai-ext-batch-confirm");
+        countEl.textContent = `${prompts.length} prompt${prompts.length === 1 ? "" : "s"} detected`;
+        confirmBtn.disabled = prompts.length === 0;
+      });
 
     function closeBatchModal() {
       document.getElementById("nai-ext-batch-modal")?.classList.remove("open");
     }
 
-    document.getElementById("nai-ext-batch-close")?.addEventListener("click", closeBatchModal);
-    document.getElementById("nai-ext-batch-cancel")?.addEventListener("click", closeBatchModal);
+    document
+      .getElementById("nai-ext-batch-close")
+      ?.addEventListener("click", closeBatchModal);
+    document
+      .getElementById("nai-ext-batch-cancel")
+      ?.addEventListener("click", closeBatchModal);
 
-    document.getElementById("nai-ext-batch-confirm")?.addEventListener("click", () => {
-      const raw = document.getElementById("nai-ext-batch-textarea").value;
-      const prompts = parseBatchPrompts(raw);
-      if (prompts.length === 0) return;
-      enqueuePrompts(prompts);
-      saveQueueState();
-      renderQueue();
-      updateButtonStates();
-      closeBatchModal();
-    });
+    document
+      .getElementById("nai-ext-batch-confirm")
+      ?.addEventListener("click", () => {
+        const raw = document.getElementById("nai-ext-batch-textarea").value;
+        const prompts = parseBatchPrompts(raw);
+        if (prompts.length === 0) return;
+        enqueuePrompts(prompts);
+        saveQueueState();
+        renderQueue();
+        updateButtonStates();
+        closeBatchModal();
+      });
 
     // Help modal open / close
     document.getElementById("nai-ext-help")?.addEventListener("click", () => {
       closeBatchModal();
       document.getElementById("nai-ext-help-modal")?.classList.add("open");
     });
-    document.getElementById("nai-ext-help-close")?.addEventListener("click", () => {
-      document.getElementById("nai-ext-help-modal")?.classList.remove("open");
-    });
+    document
+      .getElementById("nai-ext-help-close")
+      ?.addEventListener("click", () => {
+        document.getElementById("nai-ext-help-modal")?.classList.remove("open");
+      });
 
     document.addEventListener("keydown", (e) => {
       // Escape: close modals
@@ -6140,14 +6464,23 @@
 
       // Skip shortcuts when typing in any input/textarea
       const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable) return;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        document.activeElement?.isContentEditable
+      )
+        return;
 
       // Ctrl+Enter — start or resume queue
       if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key === "Enter") {
         e.preventDefault();
         if (state.isQueuePaused) {
           resumeQueue();
-        } else if (!state.isQueueRunning && state.queue.length > 0 && state.currentQueueIndex < state.queue.length) {
+        } else if (
+          !state.isQueueRunning &&
+          state.queue.length > 0 &&
+          state.currentQueueIndex < state.queue.length
+        ) {
           startQueue();
         }
         return;
@@ -6169,54 +6502,76 @@
     });
 
     // Model selector buttons (quality strip)
-    document.getElementById("nai-ext-model-tabs")?.addEventListener("click", (e) => {
-      const btn = e.target.closest(".nai-ext-model-btn");
-      if (!btn) return;
-      state.settings.currentModel = btn.dataset.model;
-      saveSettings();
-      updateQualityTagsUI();
-      updateAnlasUI(); // base cost changes per model
-    });
+    document
+      .getElementById("nai-ext-model-tabs")
+      ?.addEventListener("click", (e) => {
+        const btn = e.target.closest(".nai-ext-model-btn");
+        if (!btn) return;
+        state.settings.currentModel = btn.dataset.model;
+        saveSettings();
+        updateQualityTagsUI();
+        updateAnlasUI(); // base cost changes per model
+      });
 
     // Insert quality tags button
-    document.getElementById("nai-ext-insert-quality-tags")?.addEventListener("click", () => {
-      const model = state.settings.currentModel || "v5_full";
-      const preset = QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v5_full;
-      const current = NovelAI.getCurrentPrompt();
-      const newPrompt = current ? `${current}, ${preset.tags}` : preset.tags;
-      NovelAI.setPrompt(newPrompt);
-    });
+    document
+      .getElementById("nai-ext-insert-quality-tags")
+      ?.addEventListener("click", () => {
+        const model = state.settings.currentModel || "v5_full";
+        const preset =
+          QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v5_full;
+        const current = NovelAI.getCurrentPrompt();
+        const newPrompt = current ? `${current}, ${preset.tags}` : preset.tags;
+        NovelAI.setPrompt(newPrompt);
+      });
 
     // Anlas calculator — Opus plan toggle
-    document.getElementById("nai-ext-opus-toggle")?.addEventListener("click", () => {
-      state.settings.opusPlan = !state.settings.opusPlan;
-      saveSettings();
-      updateAnlasUI();
-    });
+    document
+      .getElementById("nai-ext-opus-toggle")
+      ?.addEventListener("click", () => {
+        state.settings.opusPlan = !state.settings.opusPlan;
+        saveSettings();
+        updateAnlasUI();
+      });
 
     // Precise Reference spinner
-    document.getElementById("nai-ext-ref-inc")?.addEventListener("click", () => {
-      state.settings.preciseRefCount = (state.settings.preciseRefCount || 0) + 1;
-      saveSettings();
-      updateAnlasUI();
-    });
-    document.getElementById("nai-ext-ref-dec")?.addEventListener("click", () => {
-      state.settings.preciseRefCount = Math.max(0, (state.settings.preciseRefCount || 0) - 1);
-      saveSettings();
-      updateAnlasUI();
-    });
+    document
+      .getElementById("nai-ext-ref-inc")
+      ?.addEventListener("click", () => {
+        state.settings.preciseRefCount =
+          (state.settings.preciseRefCount || 0) + 1;
+        saveSettings();
+        updateAnlasUI();
+      });
+    document
+      .getElementById("nai-ext-ref-dec")
+      ?.addEventListener("click", () => {
+        state.settings.preciseRefCount = Math.max(
+          0,
+          (state.settings.preciseRefCount || 0) - 1,
+        );
+        saveSettings();
+        updateAnlasUI();
+      });
 
     // Vibe Transfer spinner
-    document.getElementById("nai-ext-vibe-inc")?.addEventListener("click", () => {
-      state.settings.vibeCount = (state.settings.vibeCount || 0) + 1;
-      saveSettings();
-      updateAnlasUI();
-    });
-    document.getElementById("nai-ext-vibe-dec")?.addEventListener("click", () => {
-      state.settings.vibeCount = Math.max(0, (state.settings.vibeCount || 0) - 1);
-      saveSettings();
-      updateAnlasUI();
-    });
+    document
+      .getElementById("nai-ext-vibe-inc")
+      ?.addEventListener("click", () => {
+        state.settings.vibeCount = (state.settings.vibeCount || 0) + 1;
+        saveSettings();
+        updateAnlasUI();
+      });
+    document
+      .getElementById("nai-ext-vibe-dec")
+      ?.addEventListener("click", () => {
+        state.settings.vibeCount = Math.max(
+          0,
+          (state.settings.vibeCount || 0) - 1,
+        );
+        saveSettings();
+        updateAnlasUI();
+      });
 
     makeDraggable(document.getElementById("nai-ext-panel"));
   }
@@ -6249,7 +6604,10 @@
         state.settings.vibeCount = f.vibeCount;
         changed = true;
       }
-      if (f.preciseRefCount !== null && f.preciseRefCount !== state.settings.preciseRefCount) {
+      if (
+        f.preciseRefCount !== null &&
+        f.preciseRefCount !== state.settings.preciseRefCount
+      ) {
         state.settings.preciseRefCount = f.preciseRefCount;
         changed = true;
       }
@@ -6285,7 +6643,9 @@
       });
       const root = document.querySelector("main, #app, #root") || document.body;
       observer.observe(root, { childList: true, subtree: true });
-    } catch (e) { /* fallback: polling only */ }
+    } catch (e) {
+      /* fallback: polling only */
+    }
   }
 
   function updateTokenCounter() {
@@ -6298,7 +6658,8 @@
     const limits = MODEL_TOKEN_LIMITS[model] || MODEL_TOKEN_LIMITS.v5_full;
     const preset = QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v5_full;
     el.textContent = `~${count}/${limits.max}`;
-    el.className = count > limits.over ? "over" : count > limits.warn ? "warn" : "ok";
+    el.className =
+      count > limits.over ? "over" : count > limits.warn ? "warn" : "ok";
     el.title = `Approximate T5 token count (~${limits.max} limit for ${preset.label})`;
   }
 
@@ -6315,7 +6676,7 @@
   }
 
   function updateQualityTagsUI() {
-    const model = (state.settings.currentModel) || "v5_full";
+    const model = state.settings.currentModel || "v5_full";
     const preset = QUALITY_TAG_PRESETS[model] || QUALITY_TAG_PRESETS.v5_full;
 
     const label = document.getElementById("nai-ext-quality-model-label");
@@ -6347,7 +6708,13 @@
       opusBattery = true;
     } else if (model === "v45_full" && opus) {
       base = 0; // Opus plan: V4.5 Full is free
-    } else if (isV5 || model === "v45_full" || model === "v45_curated" || model === "v4_full" || model === "v4_curated") {
+    } else if (
+      isV5 ||
+      model === "v45_full" ||
+      model === "v45_curated" ||
+      model === "v4_full" ||
+      model === "v4_curated"
+    ) {
       base = 5; // Standard non-Opus base approximate
     } else {
       base = 4; // V3 approximate
@@ -6358,12 +6725,33 @@
     const vibeCost = vibes > 4 ? (vibes - 4) * 2 : 0;
     const total = base + refCost + vibeCost;
 
-    return { base, refCost, vibeCost, total, refs, vibes, opus, model, isV5, opusBattery };
+    return {
+      base,
+      refCost,
+      vibeCost,
+      total,
+      refs,
+      vibes,
+      opus,
+      model,
+      isV5,
+      opusBattery,
+    };
   }
 
   function updateAnlasUI() {
     const s = state.settings;
-    const { base, refCost, vibeCost, total, refs, vibes, opus, isV5, opusBattery } = calculateAnlas();
+    const {
+      base,
+      refCost,
+      vibeCost,
+      total,
+      refs,
+      vibes,
+      opus,
+      isV5,
+      opusBattery,
+    } = calculateAnlas();
 
     // Counters
     const refCountEl = document.getElementById("nai-ext-ref-count");
@@ -6387,14 +6775,20 @@
         costEl.title = `Opus rechargeable battery allowance (≤28 steps). Total added: ${total} Anlas`;
       } else {
         costEl.textContent = `${total} Anlas`;
-        costEl.className = total === 0 ? "free" : total <= 10 ? "cheap" : "costly";
+        costEl.className =
+          total === 0 ? "free" : total <= 10 ? "cheap" : "costly";
         costEl.title = `~${total} Anlas/image`;
       }
     }
 
     // Bar label
     const barLabel = document.getElementById("nai-ext-anlas-bar-label");
-    if (barLabel) barLabel.textContent = opus ? (isV5 ? "Anlas/img (Opus Batt)" : "Anlas/img (Opus)") : "Anlas/img";
+    if (barLabel)
+      barLabel.textContent = opus
+        ? isV5
+          ? "Anlas/img (Opus Batt)"
+          : "Anlas/img (Opus)"
+        : "Anlas/img";
 
     // Breakdown panel
     const breakdown = document.getElementById("nai-ext-anlas-breakdown");
@@ -6403,13 +6797,17 @@
       if (opusBattery) {
         lines.push(`Base:     0 Anlas (Opus battery allowance)`);
       } else {
-        lines.push(`Base:     ${base} Anlas${base === 0 ? " (Opus free!)" : ""}`);
+        lines.push(
+          `Base:     ${base} Anlas${base === 0 ? " (Opus free!)" : ""}`,
+        );
       }
       if (refCost > 0) lines.push(`Ref ×${refs}:  +${refCost} Anlas`);
       if (vibes > 0) {
         const freeVibes = Math.min(vibes, 4);
         const paidVibes = Math.max(0, vibes - 4);
-        lines.push(`Vibe ×${vibes}: ${freeVibes} free${paidVibes > 0 ? `, ${paidVibes} paid +${vibeCost}` : ""}`);
+        lines.push(
+          `Vibe ×${vibes}: ${freeVibes} free${paidVibes > 0 ? `, ${paidVibes} paid +${vibeCost}` : ""}`,
+        );
       }
       if (isV5 && (refs > 0 || vibes > 0)) {
         lines.push(`⚠ Precise Ref/Vibe not yet on V5`);
@@ -6422,7 +6820,9 @@
 
   function appendTags(tags) {
     const currentPrompt = NovelAI.getCurrentPrompt();
-    const newPrompt = currentPrompt ? `${currentPrompt}, ${tags.join(", ")}` : tags.join(", ");
+    const newPrompt = currentPrompt
+      ? `${currentPrompt}, ${tags.join(", ")}`
+      : tags.join(", ");
     NovelAI.setPrompt(newPrompt);
   }
 
@@ -6430,7 +6830,7 @@
     if (state.selectedTemplates.length === 0) return;
 
     const template = state.templates[state.selectedTemplates[0]];
-    let content = typeof template === "object" ? template.content : template;
+    const content = typeof template === "object" ? template.content : template;
 
     // Replace placeholders
     let result = content;
@@ -6458,9 +6858,9 @@
         ? findNegativeTemplateById(linkedNegativeId)
         : null;
       const negText = negativeTemplate
-        ? (typeof negativeTemplate === "object"
-            ? negativeTemplate.content
-            : negativeTemplate)
+        ? typeof negativeTemplate === "object"
+          ? negativeTemplate.content
+          : negativeTemplate
         : null;
       if (negText) NovelAI.setNegativePrompt(negText);
     }
@@ -6528,7 +6928,7 @@
     }
 
     state.placeholders[type].push(finalValue);
-  touchPlaceholderBucket(type);
+    touchPlaceholderBucket(type);
     setToUse.add(finalValue);
 
     if (persist) savePlaceholders();
@@ -6649,13 +7049,17 @@
     });
 
     // Suppress click after drag to prevent accidental button triggers
-    header.addEventListener("click", (e) => {
-      if (wasDragged) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        wasDragged = false;
-      }
-    }, true);
+    header.addEventListener(
+      "click",
+      (e) => {
+        if (wasDragged) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          wasDragged = false;
+        }
+      },
+      true,
+    );
 
     function flushDragFrame() {
       dragFrameId = 0;
@@ -6668,7 +7072,11 @@
         PANEL_EDGE_MARGIN_PX,
         window.innerHeight - element.offsetHeight - PANEL_EDGE_MARGIN_PX,
       );
-      const clampedLeft = clampNumber(pendingLeft, PANEL_EDGE_MARGIN_PX, maxLeft);
+      const clampedLeft = clampNumber(
+        pendingLeft,
+        PANEL_EDGE_MARGIN_PX,
+        maxLeft,
+      );
       const clampedTop = clampNumber(pendingTop, PANEL_EDGE_MARGIN_PX, maxTop);
 
       element.style.transform = `translate3d(${clampedLeft - startLeft}px, ${clampedTop - startTop}px, 0)`;
@@ -6680,7 +7088,11 @@
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
 
-      if (!isDragging && Math.abs(dx) < PANEL_DRAG_THRESHOLD_PX && Math.abs(dy) < PANEL_DRAG_THRESHOLD_PX) {
+      if (
+        !isDragging &&
+        Math.abs(dx) < PANEL_DRAG_THRESHOLD_PX &&
+        Math.abs(dy) < PANEL_DRAG_THRESHOLD_PX
+      ) {
         return;
       }
 
@@ -6743,22 +7155,27 @@
         Storage.get(CONFIG.STORAGE_KEY_TEMPLATES, null) ||
         Storage.get(CONFIG.STORAGE_KEY_LEGACY_TEMPLATES, []) ||
         [];
-      const legacyArtists = Storage.get(CONFIG.STORAGE_KEY_LEGACY_ARTISTS, []) || [];
-      const legacyPlaceholders =
-        Storage.get(CONFIG.STORAGE_KEY_PLACEHOLDERS, null) || {
-          artist: legacyArtists,
-          character: [],
-          style: [],
-        };
+      const legacyArtists =
+        Storage.get(CONFIG.STORAGE_KEY_LEGACY_ARTISTS, []) || [];
+      const legacyPlaceholders = Storage.get(
+        CONFIG.STORAGE_KEY_PLACEHOLDERS,
+        null,
+      ) || {
+        artist: legacyArtists,
+        character: [],
+        style: [],
+      };
       if (!legacyPlaceholders.artist && legacyArtists.length > 0) {
         legacyPlaceholders.artist = legacyArtists;
       }
       const migratedLibraryDoc = buildLibraryDocumentFromParts({
         templates: legacyTemplates,
-        negativeTemplates: Storage.get(CONFIG.STORAGE_KEY_NEGATIVE_TEMPLATES, []) || [],
+        negativeTemplates:
+          Storage.get(CONFIG.STORAGE_KEY_NEGATIVE_TEMPLATES, []) || [],
         placeholders: legacyPlaceholders,
         categories:
-          Storage.get(CONFIG.STORAGE_KEY_CATEGORIES, null) || getDefaultCategoryLabels(),
+          Storage.get(CONFIG.STORAGE_KEY_CATEGORIES, null) ||
+          getDefaultCategoryLabels(),
       });
       hydrateLibraryState(migratedLibraryDoc);
       Storage.set(CONFIG.STORAGE_KEY_LIBRARY, migratedLibraryDoc);
@@ -6792,7 +7209,8 @@
     state.currentQueueIndex = 0;
     state.isQueueRunning = false;
     state.isQueuePaused = false;
-    state.savedQueueSnapshot = buildQueueResumeSnapshotFromSession(normalizedSessionDoc);
+    state.savedQueueSnapshot =
+      buildQueueResumeSnapshotFromSession(normalizedSessionDoc);
     state.lastSessionSavedAt = state.savedQueueSnapshot?.savedAt || 0;
 
     const lastUsedTemplateId = normalizedSessionDoc.lastUsedTemplateId;
@@ -6899,26 +7317,30 @@
     if (strip) strip.classList.add("open");
     setTimeout(updateBodyPadding, 50);
 
-    document.getElementById("nai-ext-resume-saved-queue")?.addEventListener("click", () => {
-      state.queue = [...savedQueue.queue];
-      state.queueEntries = savedQueue.queueEntries.map((entry) =>
-        normalizeQueueEntry(entry),
-      );
-      state.currentQueueIndex = savedQueue.currentQueueIndex;
-      state.failedQueueItems = [...(savedQueue.failedQueueItems || [])];
-      state.isQueueRunning = false;
-      state.isQueuePaused = false;
-      state.savedQueueSnapshot = null;
-      banner.remove();
-      renderQueue();
-      updateQueueStatus();
-      updateButtonStates();
-    });
+    document
+      .getElementById("nai-ext-resume-saved-queue")
+      ?.addEventListener("click", () => {
+        state.queue = [...savedQueue.queue];
+        state.queueEntries = savedQueue.queueEntries.map((entry) =>
+          normalizeQueueEntry(entry),
+        );
+        state.currentQueueIndex = savedQueue.currentQueueIndex;
+        state.failedQueueItems = [...(savedQueue.failedQueueItems || [])];
+        state.isQueueRunning = false;
+        state.isQueuePaused = false;
+        state.savedQueueSnapshot = null;
+        banner.remove();
+        renderQueue();
+        updateQueueStatus();
+        updateButtonStates();
+      });
 
-    document.getElementById("nai-ext-discard-saved-queue")?.addEventListener("click", () => {
-      clearSavedQueueState();
-      banner.remove();
-    });
+    document
+      .getElementById("nai-ext-discard-saved-queue")
+      ?.addEventListener("click", () => {
+        clearSavedQueueState();
+        banner.remove();
+      });
   }
 
   function exportConfig() {
@@ -6957,13 +7379,18 @@
           ? {
               schemaVersion: 4,
               exportedAt: config.exportedAt || nowIso(),
-              exportedBy: config.exportedBy || `ekphrasis-studio/${CONFIG.VERSION}`,
-              templates: Array.isArray(config.templates) ? config.templates : [],
+              exportedBy:
+                config.exportedBy || `ekphrasis-studio/${CONFIG.VERSION}`,
+              templates: Array.isArray(config.templates)
+                ? config.templates
+                : [],
               placeholders:
                 config.placeholders && typeof config.placeholders === "object"
                   ? config.placeholders
                   : {},
-              categories: Array.isArray(config.categories) ? config.categories : [],
+              categories: Array.isArray(config.categories)
+                ? config.categories
+                : [],
             }
           : buildLibraryDocumentFromParts({
               templates: config.templates || [],
@@ -6979,8 +7406,8 @@
 
         const mergeChoice = confirm(
           "How do you want to import?\n\n" +
-          "OK = Replace all existing data\n" +
-          "Cancel = Merge with existing data (keep both)",
+            "OK = Replace all existing data\n" +
+            "Cancel = Merge with existing data (keep both)",
         );
 
         if (mergeChoice) {
@@ -7032,9 +7459,15 @@
   }
 
   function setupFooterToggles() {
-    ["nai-ext-apply-bar", "nai-ext-queue-bar", "nai-ext-quality-bar", "nai-ext-anlas-bar"].forEach((barId) => {
+    [
+      "nai-ext-apply-bar",
+      "nai-ext-queue-bar",
+      "nai-ext-quality-bar",
+      "nai-ext-anlas-bar",
+    ].forEach((barId) => {
       document.getElementById(barId)?.addEventListener("click", (e) => {
-        if (e.target.closest("button:not(.nai-ext-footer-toggle), input")) return;
+        if (e.target.closest("button:not(.nai-ext-footer-toggle), input"))
+          return;
         const strip = e.target.closest(".nai-ext-footer-strip");
         if (strip) strip.classList.toggle("open");
         updateBodyPadding();
@@ -7047,18 +7480,18 @@
     }
   }
 
-// ============================================
+  // ============================================
   // INITIALIZATION
   // ============================================
   function init() {
     console.log("NAI Prompt Extension: Initializing...");
 
-    if (typeof GM_addStyle !== "undefined") {
-      GM_addStyle(STYLES);
-    } else {
+    if (typeof GM_addStyle === "undefined") {
       const style = document.createElement("style");
       style.textContent = STYLES;
       document.head.appendChild(style);
+    } else {
+      GM_addStyle(STYLES);
     }
 
     const waitForPage = setInterval(() => {
@@ -7086,7 +7519,10 @@
         initAnlasAutoDetect();
         setTimeout(updateBodyPadding, 150);
 
-        if (state.savedQueueSnapshot && state.savedQueueSnapshot.queue.length > 0) {
+        if (
+          state.savedQueueSnapshot &&
+          state.savedQueueSnapshot.queue.length > 0
+        ) {
           const savedRemaining =
             state.savedQueueSnapshot.queue.length -
             state.savedQueueSnapshot.currentQueueIndex;

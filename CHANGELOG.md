@@ -7,13 +7,16 @@
 ## [4.3.1] — August 2026
 
 ### Removed
+
 - **Dead randomizer-preview code** — removed event handlers for `nai-ext-pick-random`, `nai-ext-queue-all-variations`, and `nai-ext-preview-randomizer`, the `updateRandomizerPreview()` helper, orphaned `RANDOMIZER PREVIEW` CSS rules, the unused `state.randomizerVariations` field, and the unused `Randomizer.countVariations()` utility. None of these elements ever existed in the panel markup, so runtime behavior is unchanged. The wired RAND toggle, expansion-at-queue and random-pick-on-apply paths are untouched.
 
 ### Fixed
+
 - **Escaping gaps in render code** — category names (tab buttons) and placeholder type names were interpolated into innerHTML without `escapeHtml()`. Both are user-created strings; they now render escaped, matching the surrounding code.
 - **Landing page accuracy** — copy and panel mock now only claim implemented features (documented in the previous commit); `CLAUDE.md` key globals corrected (`STYLE_PRESETS`, `MODIFIER_PRESETS`, `QUALITY_TAG_PRESETS`, `MODEL_TOKEN_LIMITS`).
 
 ### Known Issues (documented)
+
 - InnerHTML-based rendering is flagged by automated lint as an XSS pattern; all dynamic values now pass through `escapeHtml()`, and the pattern is documented as a known issue in `CLAUDE.md` with an opt-in DOM-API refactor as follow-up.
 
 ---
@@ -21,6 +24,7 @@
 ## [4.3.0] — August 2026
 
 ### Added
+
 - **Tools & Styles Toolkit Section** — New collapsible studio section with 4 dedicated sub-tabs:
   - **Styles**: Art Movements (`art nouveau`, `ukiyo-e`, `impressionism`, `surrealism`, `cyberpunk`, `retro 90s`), Traditional Media (`watercolor`, `oil painting`, `ink drawing`, `graphite sketch`, `pastel`, `gouache`), and Digital Media (`painterly`, `lineart`, `vector style`, `cel shaded`, `flat color`, `chibi`).
   - **Modifiers**: Dataset switches (`background dataset` for V4.5 pure scenery, `fur dataset`), Content Rating tags (`rating:general`, `sensitive`, `questionable`, `explicit`), and V4.5 negative suppression modifiers (`-0.8::feet::`, `-1::extra limbs::`, `-1::bad anatomy::`, `-1::monochrome::`).
@@ -32,6 +36,7 @@
 ## [4.2.0] — August 2026
 
 ### Added
+
 - **NovelAI Diffusion V5 Full & Curated support** — Added official `v5-full` and `v5-curated` model configurations, model selector buttons (`V5 Full`, `V5 Cur`), and quality tag presets (`high complexity, very aesthetic, masterpiece, absurdres`).
 - **Dynamic Model-Aware Token Counter** — Token count denominator dynamically adapts to active model: 1,471 tokens for V5 Full, 703 tokens for V5 Curated, and 505/512 tokens for V4.5/V4/V3, with model-adjusted threshold coloring.
 - **NovelAI V5 Anlas & Opus Allowance Calculator** — Updated cost estimation to support Opus rechargeable allowance battery rules on V5 and added compatibility notices for Precise Reference & Vibe Transfer.
@@ -43,6 +48,7 @@
 ## [4.0.2] — May 2026
 
 ### Changed
+
 - **UI icon cleanup** — all emoji characters throughout the panel replaced with inline SVG icons: section headers (Templates, Placeholders), help button, footer strip indicators (quality tags, anlas), queue/settings action buttons, and modal titles. Panel icon language now matches the landing page.
 - **Negative badge design token** — the red **N** badge on linked templates now uses `.nai-ext-neg-badge` CSS class with `--ekp-error` token instead of a hardcoded `#dc2626` inline style.
 - **Collapsible section chevrons** — expanded/collapsed indicators updated from `−`/`+` to `▾`/`▸`.
@@ -52,11 +58,13 @@
 ## [4.0.1] — May 2026
 
 ### Changed
+
 - **Panel motion + controls polish** — drag now uses pointer events plus `requestAnimationFrame` transform previews, making the floating studio feel lighter while moving and less prone to layout thrash.
 - **Header refresh** — the top bar now uses the existing Ekphrasis brand icon, a clearer full SemVer badge (`v4.0.1`), refined control buttons, and a branded reopen chip when the panel is closed.
 - **Help modal refresh** — Help now includes an About section with product description and metadata, improved contrast, and smoother open/close transitions.
 
 ### Fixed
+
 - **Minimize state persistence** — minimized/restored state is now wired into saved UI settings instead of existing only in CSS.
 - **Closed-state styling** — the reopen affordance now uses globally available `--ekp-*` tokens, so it renders consistently even outside the panel DOM subtree.
 
@@ -65,6 +73,7 @@
 ## [4.0.0] — May 2026
 
 ### Added
+
 - **Storage schema v4 rollout** — Studio now persists the exact three-document contract from `SCHEMA.md`:
   - `ekphrasis.library.v4` → `library.json`
   - `ekphrasis.settings.v4` → `settings.json`
@@ -73,12 +82,14 @@
 - **Queue session metadata** — resumable queue state is now serialized as queue item objects (`pending` / `running` / `done` / `failed`) instead of the old flat queue snapshot.
 
 ### Changed
+
 - **Export / import contract** — export now writes `library.json` directly. Import accepts full v4 libraries, partial v4 bundles, and legacy v3 exports.
 - **Unified template identity** — positive and negative templates are stored with stable `tpl_*` IDs plus `linkedNegativeId`, matching `SCHEMA.md`.
 - **Placeholder + category metadata** — placeholders now carry stable `ph_*` IDs and timestamps; categories carry stable `cat_*` IDs and survive rename without breaking references.
 - **Placeholder rename behavior** — renaming `{shortName}` now rewrites matching template content atomically, as required by the v4 schema.
 
 ### Fixed
+
 - **Negative-template linking** — deleting a negative template now unlinks by stable template ID instead of shifting array indices.
 
 ---
@@ -86,6 +97,7 @@
 ## [3.9.1] — May 2026
 
 ### Changed
+
 - **Brand design system applied** — full dark theme rollout across the userscript UI:
   - CSS custom properties (`--ekp-*` tokens) for all colors, fonts, and radii, scoped under `#nai-ext-panel`
   - IBM Plex Mono + IBM Plex Sans loaded via Google Fonts `@import`
@@ -96,6 +108,7 @@
 ## [3.9.0] — May 2026
 
 ### Added
+
 - **Negative template click-to-apply** — clicking an item in the Negative Template list directly fills the NAI negative prompt field (same behavior as positive templates).
 - **Anlas auto-detection** — `initAnlasAutoDetect()` polls every 4 seconds + MutationObserver:
   - **Vibe Transfer count** — auto-counted from thumbnail images in the "Vibe Transfer" section of the NAI UI.
@@ -106,12 +119,14 @@
 - `initAnlasAutoDetect()` — sets up polling interval + MutationObserver, debounced 700ms.
 
 ### Fixed
+
 - **Negative prompt editor detection** — `getNegativePromptEditor()` now handles two NAI layouts:
   - **Separate layout** (two editors visible) → `editors[1]` as before.
   - **Combined/tabs layout** (single area + NAI Positive/Negative tabs) → detected via label proximity ("Undesired Content").
 - **`setNegativePrompt()` tabs layout** — if only one editor is present (tab layout), automatically clicks NAI's "Undesired Content" tab, sets content, then restores the positive tab after 250ms.
 
 ### Added (helpers on `NovelAI` object)
+
 - `_findEditorNearLabel(labels)` — traverses the DOM to find a ProseMirror inside a labeled container.
 - `_findNAIPromptTab(type)` — finds the "Prompt" or "Undesired Content" tab button in the NAI UI.
 
@@ -120,6 +135,7 @@
 ## [3.8.0] — May 2026
 
 ### Added
+
 - **Anlas Calculator** — new footer Strip 5 (`💎`).
   - **Opus Plan toggle** — when active, V4.5 Full base cost = 0 Anlas.
   - **Precise Reference spinner** (+/−) — each reference adds +5 Anlas; expanded panel shows cost breakdown.
@@ -137,6 +153,7 @@
 ## [3.7.0] — May 2026
 
 ### Added
+
 - **T5 Token Counter** — real-time `~N/512` badge in the Quality strip footer bar.
   Uses a `MutationObserver` on the NAI ProseMirror prompt editor.
   Colors: green (≤400), yellow (401–480), red (>480).
@@ -155,6 +172,7 @@
 ## [3.6.0] — May 2026
 
 ### Added
+
 - **Negative Template UI** — Positive/Negative tabs in the Templates panel.
   - Full CRUD: add, edit inline (name + content), delete.
   - Delete automatically shifts all `negativeId` references in positive templates.
@@ -166,12 +184,14 @@
 - `openEditTemplateModal(index)` — inline modal with Name, Prompt, and Linked Negative fields.
 
 ### Fixed
+
 - `applyPrompt()` — graceful fallback if `negativeId` is out-of-bounds (after delete).
 - `updatePreview()` — handles `{ content, name }` object format for negative templates.
 - `renderNegativeTemplates()` now called in main init and the import config handler (was missing).
 - `saveNegativeTemplates()` now called in the import config handler.
 
 ### Changed
+
 - **"Pos+Neg" button** — different tooltip when template has no linked negative; opacity dimmed.
 
 ---
@@ -179,10 +199,12 @@
 ## [3.3.1] — March 2026
 
 ### Fixed
+
 - **Randomizer + Apply+** — `applyPrompt` now calls `Randomizer.pickRandom()` before setting the NAI prompt. Previously `||a|b||` was pasted literally into the prompt field.
 - **Category/Placeholder tab management** — added inline `✎` rename and `×` delete buttons on the active tab, plus `+` to add a new category.
 
 ### Changed
+
 - **Help modal** — weight syntax updated (added `{{tag}}`, example changed to `3::tag::` per NAI docs), randomizer description corrected ("Apply+ picks one randomly; Queue expands all"), placeholder section now notes the difference between `{name}` substitution and `{tag}` weight boost.
 
 ---
@@ -190,6 +212,7 @@
 ## [3.3.0] — March 2026
 
 ### Changed
+
 - **Framing → Composition rework** — Replaced the 4-tab framing system (Shot / Angle / Focus / Pose) with a flat grid of 15 named **Composition Bundles**. Each bundle injects 2–4 tags at once with a single click (append-only, no toggle). Hover shows the exact tags via tooltip.
 - Removed `FRAMING_PRESETS`, `CAMERA_ANGLE_PRESETS`, `FOCUS_PRESETS`, `POSE_PRESETS` — replaced by single `COMPOSITION_BUNDLES` array.
 - Removed `toggleTag` — replaced by `appendTags(tags[])`.
@@ -200,6 +223,7 @@
 ## [3.2.3] — March 2026
 
 ### Added
+
 - **Batch Raw Import** — the 📋 button in the queue bar opens a modal overlay for pasting multiple prompts at once.
   A `---` separator on its own line splits prompt blocks; each block becomes one queue item.
   A live counter shows the number of detected prompts before confirming.
@@ -210,8 +234,8 @@
 
 **Confirmed from code** (comments `(New)` / `(Expanded)` + header `@version 3.2.0`):
 
-
 ### Added
+
 - **Pose tab** in Framing section (`POSE_PRESETS` — 16 poses: Standing, Sitting, Kneeling,
   Lying, Leaning, Squatting, Walking, Running, Jumping, Floating, Arms Up, Arms Behind,
   Hand on Hip, Crossed Arms, Peace Sign, V Sign)
@@ -232,12 +256,15 @@
   — ⚠️ **Not wired to any UI** (dead code / in progress)
 
 ### Internals
+
 - `WeightSyntax` updated to prioritize V4.5 format (`N::tag::`) over legacy bracket notation
 - `setupFramingTabs()` and `setupFooterToggles()` extracted as separate init helpers
 
 ### ⚠️ Known orphaned code (utilities without UI)
+
 The following utilities exist in the codebase but have **no corresponding UI section**
 in `createPanel()`. All their `getElementById()` calls silently return `null` at runtime:
+
 - `updateWeightEditor()` — weight slider UI elements not in panel HTML
 - `updateRandomizerPreview()` — randomizer preview/actions elements not in panel HTML
 - `MultiCharacter` — charSlots in state, CSS for `.nai-ext-char-slot` exists, no UI section
@@ -258,6 +285,7 @@ distinguishes 3.1 from 3.0 changes — likely minor bug fixes / UI polish).
 utility classes present):
 
 ### Added
+
 - `WeightSyntax` utility — parse/format V4.5 (`N::tag::`) and legacy (`{tag}`, `[tag]`)
 - `Randomizer` utility — parse `||opt1|opt2||`, expand all variations, count permutations
 - `MultiCharacter` utility — parse/build `base | char1 | char2` syntax
@@ -270,6 +298,7 @@ utility classes present):
 - `GENERATION_CHECK_INTERVAL`, `WEIGHT_MULTIPLIER`, `PLACEHOLDER_REGEX` added to CONFIG
 
 ### ⚠️ Claimed in ROADMAP but NOT in code
+
 - Quality tag presets (V4.5 Full, V4.5 Curated, V4 Full, V4 Curated, V3) — **no code found**
 - Weight editor UI — utility exists, UI was never built or was removed
 - Randomizer preview UI — utility exists, UI was never built or was removed
@@ -280,6 +309,7 @@ utility classes present):
 ## [2.0.0] — January 2026
 
 **Inferred from migration code** in `loadState()` (lines 3469–3513):
+
 ```
 "NAI Ext: Migrating from v2 data..."
 Storage keys: nai_ext_templates_v2, nai_ext_artists
@@ -287,6 +317,7 @@ Storage keys: nai_ext_templates_v2, nai_ext_artists
 ```
 
 ### Added
+
 - Dynamic placeholder types: `{artist}`, `{character}`, `{style}`, + custom
 - Placeholder tabs UI (add/remove types, multi-select values, batch add, prefix toggle)
 - Template categories (general, portraits, landscapes + custom)
@@ -303,10 +334,12 @@ Storage keys: nai_ext_templates_v2, nai_ext_artists
 ## [1.0.0] — December 2025
 
 **Inferred from legacy storage keys** present in migration code:
+
 - `nai_ext_artists` (plain string array)
 - `nai_ext_templates_v2` (templates array, simple format)
 
 ### Features (inferred)
+
 - Floating panel (fixed position, draggable, minimize/maximize)
 - Prompt templates (plain text, no objects)
 - Artist list (`{artist}` placeholder only)
@@ -321,7 +354,7 @@ Storage keys: nai_ext_templates_v2, nai_ext_artists
 ## Legend
 
 | Symbol | Meaning |
-|--------|---------|
+| -------- | --------- |
 | Confirmed | Directly evident from code, comments, or identifiers |
 | Inferred | Reconstructed from migration code, storage keys, or ROADMAP notes |
 | ⚠️ | Discrepancy between ROADMAP/docs and actual code |

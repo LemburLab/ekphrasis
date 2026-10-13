@@ -341,7 +341,9 @@ check("landing page shows the current script version", () => {
     throw new Error("no version chip on landing page");
   const stale = matches.filter((v) => v !== configVersion);
   if (stale.length > 0)
-    throw new Error(`stale version on landing: ${stale.join(", ")} (script is ${configVersion})`);
+    throw new Error(
+      `stale version on landing: ${stale.join(", ")} (script is ${configVersion})`,
+    );
 });
 check("mock preview mirrors real panel structure", () => {
   for (const label of [

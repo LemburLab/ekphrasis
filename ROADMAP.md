@@ -3,7 +3,7 @@
 ## Version History
 
 | Version | Date | Summary |
-|---------|------|---------|
+| --------- | ------ | --------- |
 | v1.0.0 | Dec 2025 | Templates, artist lists, basic queue |
 | v2.0.0 | Jan 2026 | Multiple placeholders, categories, import/export, enhanced queue |
 | v3.0.0 | Jan 2026 | Weight syntax, randomizers, quality presets, framing/composition, multi-character support |
@@ -31,6 +31,7 @@ All v1–v4.3.1 shipped features are complete. See git history for details.
 ## 🚀 Phase 4: Planned
 
 ### 🔴 Active (in-progress)
+
 - [x] **Tools & Styles Toolkit** *(v4.3.0)* — Art styles (`STYLE_PRESETS`), Datasets, Ratings, V4.5 Turnaround/Expression generator, Multi-character interaction inserters
 - [x] **NovelAI Diffusion V5 Format Support** *(v4.2.0)* — V5 Full & Curated presets, dynamic token counter (1471/703/505), Opus allowance battery, V5 tags guide
 - [x] **Negative Template UI** *(v3.6.0)* — CRUD tab + positive→negative linking, Both button functional
@@ -40,6 +41,7 @@ All v1–v4.3.1 shipped features are complete. See git history for details.
 - [x] **Schema v4 storage alignment** *(v4.0.0)* — `library/settings/session` docs, legacy migration, direct `library.json` export/import
 
 ### Queue Enhancements
+
 - [ ] Preview combinations before queuing
 - [ ] Random delay range between generations
 - [ ] Rate limiting protection
@@ -52,11 +54,13 @@ All v1–v4.3.1 shipped features are complete. See git history for details.
 - [ ] Queue history (view past runs, re-queue, export)
 
 ### Generation Features
+
 - [ ] Auto-save generated images locally (custom naming, folder structure)
 - [ ] Seed management: save/restore, random toggle, seed history, seed lock
 - [ ] Sampler Preset Manager — save named sampler + steps + guidance combinations (e.g. "Fast" = Euler 20 steps, "Quality" = DPM++ 2M SDE 28 steps)
 
 ### NovelAI-Specific
+
 - [x] Art style & medium presets UI — `STYLE_PRESETS` UI with Movements, Traditional, and Digital media *(v4.3.0)*
 - [x] Character reference sheet generator (Turnaround, Expression Sheet, Costume Concept) *(v4.3.0)*
 - [x] Dataset tag toggles: `fur dataset` (V4+), `background dataset` (V4.5+) *(v4.3.0)*
@@ -70,6 +74,7 @@ All v1–v4.3.1 shipped features are complete. See git history for details.
 ## 💎 Phase 5: Quality of Life
 
 ### UI
+
 - [ ] Light/dark theme + auto-detect system preference
 - [ ] Resize panel width/height; remember position/size in storage; snap to edges
 - [ ] Keyboard shortcuts: `Ctrl+Enter` apply, `Ctrl+Shift+Enter` queue, `Ctrl+.` toggle panel
@@ -78,6 +83,7 @@ All v1–v4.3.1 shipped features are complete. See git history for details.
 - [ ] Template variables with defaults, conditionals, weight modifiers, inheritance
 
 ### NovelAI Tag Library
+
 - [ ] Searchable tag database (hair, eyes, poses, expressions, backgrounds, art styles)
 - [ ] Tag autocomplete & context suggestions in template editor
 - [ ] Step-by-step character builder (gender, hair, eyes, expression, clothing, accessories)
