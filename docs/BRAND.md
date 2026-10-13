@@ -1,4 +1,4 @@
-# Ekphrasis — Brand & Design System v1.0
+# Ekphrasis — Brand & Design System v1.1
 
 > Implementation-ready spec. Reads alongside [`PHILOSOPHY.md`](./PHILOSOPHY.md) (the why) and [`SCHEMA.md`](./SCHEMA.md) (the data). This doc is the **how it looks and feels**.
 >
@@ -99,6 +99,8 @@ Default to **Mono**. Reach for Sans only when a label would feel laborious in mo
 --ekp-text-xl:  20px;   /* modal titles, About */
 ```
 
+**Floor: 10px.** Nothing in the UI goes below `--ekp-text-2xs`.
+
 **Line heights:**
 - Tight (1.3): UI labels, button text
 - Normal (1.5): body text, template content
@@ -114,6 +116,8 @@ Default to **Mono**. Reach for Sans only when a label would feel laborious in mo
 
 **No bold (700+).** Medium and semibold are sufficient. Avoiding bold keeps the visual rhythm calm.
 
+**Default UI weight is 500.** The panel root sets IBM Plex Mono Medium; every mono label, input, tab, chip and preview inherits it. 600 marks headings, template names and footer values. 400 is for IBM Plex Sans prose only (Help/About paragraphs, documentation) — long paragraphs at 500 read heavy.
+
 ---
 
 ## 4. Color system
@@ -127,49 +131,57 @@ One accent. Status colors only where status is real. Everything else is a neutra
 ```css
 :root {
   /* Surfaces — ascending elevation */
-  --ekp-bg-base:      #0E0E10;   /* outermost, panel backdrop */
-  --ekp-bg-surface:   #16161A;   /* default panel surface */
-  --ekp-bg-elevated:  #1E1E24;   /* modals, popovers, command palette */
-  --ekp-bg-input:     #0A0A0C;   /* input fields — slightly recessed */
-  --ekp-bg-hover:     #22222A;   /* hover state on interactive surfaces */
-  --ekp-bg-active:    #2A2A33;   /* active/pressed state */
+  --ekp-bg-base:      #090A0C;   /* outermost, panel backdrop */
+  --ekp-bg-surface:   #16171B;   /* default panel surface */
+  --ekp-bg-elevated:  #24262A;   /* modals, popovers, command palette */
+  --ekp-bg-input:     #060608;   /* input fields — recessed */
+  --ekp-bg-hover:     #313237;   /* hover state on interactive surfaces */
+  --ekp-bg-active:    #3D3E43;   /* active/pressed state */
 
-  /* Borders */
-  --ekp-border:        #2A2A30;  /* default dividers */
-  --ekp-border-strong: #3A3A42;  /* hover, focus halo */
+  /* Borders — lighter than every fill, so an active row keeps its edge */
+  --ekp-border:        #4A4C50;  /* default dividers */
+  --ekp-border-strong: #6A6C71;  /* hover, focus halo, section dividers */
   --ekp-border-accent: var(--ekp-accent);
 
   /* Foreground */
-  --ekp-fg-primary:    #EDEDF0;  /* body text, active labels */
-  --ekp-fg-muted:      #9A9AA3;  /* secondary text, inactive tabs */
-  --ekp-fg-subtle:     #6A6A73;  /* placeholders, disabled, dividericons */
-  --ekp-fg-inverse:    #0E0E10;  /* text on accent backgrounds */
+  --ekp-fg-primary:    #F6F7FA;  /* body text, active labels */
+  --ekp-fg-muted:      #C7C9CE;  /* secondary text, inactive tabs */
+  --ekp-fg-subtle:     #A7A9AE;  /* placeholders, disabled, divider icons */
+  --ekp-fg-inverse:    #090A0C;  /* text on accent backgrounds */
 
   /* Accent */
-  --ekp-accent:        #5FBFA8;  /* muted teal — buttons, focus, links, cursor */
-  --ekp-accent-hover:  #6FCFB8;
-  --ekp-accent-active: #4FAF98;
-  --ekp-accent-fg:     #0A1F1A;  /* text on accent fill */
+  --ekp-accent:        #42DAB7;  /* phosphor teal — buttons, focus, links, cursor */
+  --ekp-accent-hover:  #58EAC7;
+  --ekp-accent-active: #28C9A7;
+  --ekp-accent-fg:     #051A15;  /* text on accent fill */
 
   /* Status — used sparingly */
-  --ekp-success:       #6EC78B;
-  --ekp-warning:       #E0B85C;
-  --ekp-error:         #E07B7B;
-  --ekp-info:          #7BB5E0;
+  --ekp-success:       #91E155;  /* lime: kept off the accent's teal */
+  --ekp-warning:       #FFDA7D;
+  --ekp-error:         #FF7072;
+  --ekp-info:          #8AB9FF;
 
   /* Semantic shortcuts */
-  --ekp-focus-ring: 0 0 0 2px rgba(95, 191, 168, 0.4);
+  --ekp-focus-ring: 0 0 0 2px rgba(66, 218, 183, 0.55);
 }
 ```
 
 ### Contrast guarantees
 
-All token pairs meet WCAG AA at 13px:
-- `fg-primary` on `bg-base`: 14.2:1 ✓
-- `fg-primary` on `bg-surface`: 13.1:1 ✓
-- `fg-muted` on `bg-surface`: 5.8:1 ✓
-- `accent` on `bg-surface`: 7.4:1 ✓ (links, button text on dark bg)
-- `accent-fg` on `accent`: 12.1:1 ✓ (text on filled buttons)
+All text tokens meet WCAG AA at 13px on every surface, `bg-active` included, except where noted:
+- `fg-primary` on `bg-surface`: 16.7:1 ✓ (10.0:1 on `bg-active`)
+- `fg-muted` on `bg-surface`: 10.8:1 ✓ (6.4:1 on `bg-active`)
+- `fg-subtle` on `bg-surface`: 7.6:1 ✓ (4.5:1 on `bg-active`)
+- `accent` on `bg-surface`: 10.2:1 ✓ (links, accent text)
+- `accent-fg` on `accent`: 10.3:1 ✓ (8.6:1 on `accent-active`)
+- `success` / `warning` / `info` on `bg-surface`: 11.2 / 13.3 / 8.9:1 ✓
+- `error` on `bg-surface`: 6.7:1 ✓ — 4.0:1 on `bg-active`: keep error text off pressed fills
+- `border` on `bg-surface`: 2.1:1, `border-strong` 3.4:1 — a control whose only edge is `border` also needs its `bg-input` fill to read
+
+Separation, not just contrast:
+- Surfaces step about 1.1–1.2:1 apart (`base` → `surface` → `elevated`), hover 1.4:1 above `surface`
+- `accent` and `success` differ by hue and chroma, not lightness (1.1:1). Every status carries its word or number, and error states add a tinted background, so nothing relies on the colour alone
+- The focus ring (55% accent) reaches 3.9:1 on `bg-surface`, 3.6:1 on `bg-elevated` and 3.3:1 on `bg-hover`, with the solid `border-accent` edge beside it
 
 ### Usage rules
 
@@ -217,15 +229,23 @@ All token pairs meet WCAG AA at 13px:
 
 ### Z-index scale
 
+Studio sits on top of NovelAI's own page, so page-level layers start at 10000. Inside the panel (its own stacking context) small numbers are enough.
+
 ```css
+/* inside the panel */
 --ekp-z-base: 1;
---ekp-z-panel: 100;
---ekp-z-dropdown: 200;
---ekp-z-tooltip: 300;
---ekp-z-modal: 400;
---ekp-z-toast: 500;
---ekp-z-command-palette: 600;
+--ekp-z-panel-footer: 5;      /* footer strips over scrolled content */
+--ekp-z-panel-overlay: 20;    /* Help, Batch import */
+/* page level, above NovelAI */
+--ekp-z-panel: 10000;         /* the panel and the reopen chip */
+--ekp-z-dropdown: 10100;
+--ekp-z-tooltip: 10200;
+--ekp-z-modal: 10300;
+--ekp-z-toast: 10400;
+--ekp-z-command-palette: 10500;   /* planned */
 ```
+
+The userscript declares the layers it uses in its token block: the panel and reopen chip, the footer strips, the Help/Batch overlays and the Edit Template overlay all read these variables (no literal z-index left).
 
 ---
 
@@ -272,7 +292,7 @@ color: var(--ekp-fg-primary)
 border: 1px solid var(--ekp-border)
 border-radius: var(--ekp-radius-sm)
 padding: var(--ekp-space-3) var(--ekp-space-4)
-font: regular, --ekp-text-base, mono
+font: medium, --ekp-text-base, mono
 placeholder: var(--ekp-fg-subtle)
 focus: border --ekp-accent, box-shadow --ekp-focus-ring
 ```
@@ -304,7 +324,7 @@ Hover: border shifts to `--ekp-border-strong`. No transform, no shadow on hover 
 ### Modal
 
 ```
-backdrop: rgba(14, 14, 16, 0.7), backdrop-filter blur(4px)
+backdrop: rgba(9, 10, 12, 0.7), backdrop-filter blur(4px)
 surface: var(--ekp-bg-elevated)
 border: 1px solid var(--ekp-border-strong)
 border-radius: var(--ekp-radius-md)
@@ -558,6 +578,7 @@ When future contributors deviate from this doc, they note it here with date + ra
 | Date | Change | Rationale |
 |---|---|---|
 | 2026-05-08 | v1.0 spec authored | Initial brand & design system lockdown |
+| 2026-10-13 | v1.1: palette B "phosphor" — surfaces/borders re-stepped, accent `#5FBFA8` → `#42DAB7`, success → lime `#91E155`, warning/error/info re-tuned; default UI weight 400 → 500; 10px type floor; z-index rebased to 10000+ and every layer in the script on the variables; focus ring 40% → 55% (2.6:1 → 3.9:1); logo cursor block recoloured to the accent (SVG and PNG) | Surfaces and borders blended (border `#2A2A30` was 1.00:1 against `bg-active` `#2A2A33`), accent and success were ΔE 0.05 apart, UI text read thin. Shipped in userscript v4.3.2 |
 
 ---
 

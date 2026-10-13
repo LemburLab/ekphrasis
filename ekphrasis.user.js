@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ekphrasis
 // @namespace    ekphrasis
-// @version      4.3.1
+// @version      4.3.2
 // @description  Prompt studio for NovelAI — templates, weights, randomizers, and batch queue
 // @author       lemburlab
 // @match        https://novelai.net/image*
@@ -17,7 +17,7 @@
   // CONFIGURATION
   // ============================================
   const CONFIG = {
-    VERSION: "4.3.1",
+    VERSION: "4.3.2",
     STORAGE_KEY_LIBRARY: "ekphrasis.library.v4",
     STORAGE_KEY_SETTINGS_DOC: "ekphrasis.settings.v4",
     STORAGE_KEY_SESSION: "ekphrasis.session.v4",
@@ -246,7 +246,7 @@
   };
 
   // ============================================
-  // STYLES - Ekphrasis Brand Dark Theme v1.0
+  // STYLES - Ekphrasis Brand Dark Theme v1.1 (palette B "phosphor")
   // ============================================
   const STYLES = `
         @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
@@ -257,32 +257,37 @@
             --ekp-font-mono: "IBM Plex Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
             --ekp-font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
 
-            --ekp-bg-base:      #0E0E10;
-            --ekp-bg-surface:   #16161A;
-            --ekp-bg-elevated:  #1E1E24;
-          --ekp-bg-input:     #101015;
-          --ekp-bg-hover:     #262630;
-          --ekp-bg-active:    #30303A;
+            --ekp-bg-base:      #090A0C;
+            --ekp-bg-surface:   #16171B;
+            --ekp-bg-elevated:  #24262A;
+          --ekp-bg-input:     #060608;
+          --ekp-bg-hover:     #313237;
+          --ekp-bg-active:    #3D3E43;
 
-          --ekp-border:        #32323A;
-          --ekp-border-strong: #464650;
+          --ekp-border:        #4A4C50;
+          --ekp-border-strong: #6A6C71;
 
-            --ekp-fg-primary:    #EDEDF0;
-          --ekp-fg-muted:      #B3B3BD;
-          --ekp-fg-subtle:     #8A8A95;
-            --ekp-fg-inverse:    #0E0E10;
+            --ekp-fg-primary:    #F6F7FA;
+          --ekp-fg-muted:      #C7C9CE;
+          --ekp-fg-subtle:     #A7A9AE;
+            --ekp-fg-inverse:    #090A0C;
 
-            --ekp-accent:        #5FBFA8;
-            --ekp-accent-hover:  #6FCFB8;
-            --ekp-accent-active: #4FAF98;
-            --ekp-accent-fg:     #0A1F1A;
+            --ekp-accent:        #42DAB7;
+            --ekp-accent-hover:  #58EAC7;
+            --ekp-accent-active: #28C9A7;
+            --ekp-accent-fg:     #051A15;
 
-            --ekp-success:       #6EC78B;
-            --ekp-warning:       #E0B85C;
-            --ekp-error:         #E07B7B;
-            --ekp-info:          #7BB5E0;
+            --ekp-success:       #91E155;
+            --ekp-warning:       #FFDA7D;
+            --ekp-error:         #FF7072;
+            --ekp-info:          #8AB9FF;
 
-            --ekp-focus-ring: 0 0 0 2px rgba(95, 191, 168, 0.4);
+            --ekp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--ekp-accent) 55%, transparent);
+
+            --ekp-z-panel-footer: 5;
+            --ekp-z-panel-overlay: 20;
+            --ekp-z-panel: 10000;
+            --ekp-z-modal: 10300;
 
             --ekp-radius-sm: 3px;
             --ekp-radius-md: 5px;
@@ -302,14 +307,15 @@
             right: 20px;
             width: 360px;
             max-height: calc(100vh - 90px);
-          background: linear-gradient(180deg, rgba(30, 30, 36, 0.97) 0%, rgba(22, 22, 26, 0.99) 100%);
+          background: linear-gradient(180deg, color-mix(in srgb, var(--ekp-bg-elevated) 97%, transparent) 0%, color-mix(in srgb, var(--ekp-bg-surface) 99%, transparent) 100%);
             border: 1px solid var(--ekp-border);
             border-radius: var(--ekp-radius-md);
           box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52);
             font-family: var(--ekp-font-mono);
             font-size: 13px;
+            font-weight: 500;
             color: var(--ekp-fg-primary);
-            z-index: 10000;
+            z-index: var(--ekp-z-panel);
             overflow: hidden;
           contain: layout paint style;
           backdrop-filter: blur(10px);
@@ -374,7 +380,7 @@
             justify-content: space-between;
           gap: 12px;
           padding: 10px 12px 10px 14px;
-          background: linear-gradient(180deg, rgba(14, 14, 16, 0.98) 0%, rgba(18, 18, 22, 0.98) 100%);
+          background: linear-gradient(180deg, color-mix(in srgb, var(--ekp-bg-base) 98%, transparent) 0%, color-mix(in srgb, var(--ekp-bg-base) 50%, var(--ekp-bg-surface)) 100%);
           border-bottom: 1px solid var(--ekp-border-strong);
           cursor: grab;
             user-select: none;
@@ -423,8 +429,8 @@
           justify-content: center;
           padding: 3px 7px;
           border-radius: var(--ekp-radius-pill);
-          border: 1px solid rgba(95, 191, 168, 0.28);
-          background: rgba(95, 191, 168, 0.14);
+          border: 1px solid color-mix(in srgb, var(--ekp-accent) 28%, transparent);
+          background: color-mix(in srgb, var(--ekp-accent) 14%, transparent);
           color: var(--ekp-fg-primary);
           font-family: var(--ekp-font-mono);
           font-size: 10px;
@@ -486,13 +492,13 @@
 
         .nai-ext-btn-icon:focus-visible {
           outline: none;
-          border-color: rgba(95, 191, 168, 0.38);
+          border-color: color-mix(in srgb, var(--ekp-accent) 38%, transparent);
           box-shadow: var(--ekp-focus-ring);
         }
 
         .nai-ext-btn-icon.danger:hover {
-          background: rgba(224, 123, 123, 0.14);
-          border-color: rgba(224, 123, 123, 0.3);
+          background: color-mix(in srgb, var(--ekp-error) 14%, transparent);
+          border-color: color-mix(in srgb, var(--ekp-error) 30%, transparent);
           color: var(--ekp-error);
         }
 
@@ -502,13 +508,13 @@
           align-items: center;
           gap: 8px;
           padding: 8px 12px 8px 8px;
-          background: rgba(22, 22, 26, 0.94);
+          background: color-mix(in srgb, var(--ekp-bg-surface) 94%, transparent);
           border: 1px solid var(--ekp-border-strong);
           border-radius: var(--ekp-radius-pill);
           box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
           color: var(--ekp-fg-primary);
           cursor: pointer;
-          z-index: 10000;
+          z-index: var(--ekp-z-panel);
           opacity: 0;
           transform: translateY(8px) scale(0.96);
           transition: opacity var(--ekp-duration-base) var(--ekp-easing),
@@ -524,8 +530,8 @@
         }
 
         #nai-ext-reopen:hover {
-          background: rgba(30, 30, 36, 0.98);
-          border-color: rgba(95, 191, 168, 0.38);
+          background: color-mix(in srgb, var(--ekp-bg-elevated) 98%, transparent);
+          border-color: color-mix(in srgb, var(--ekp-accent) 38%, transparent);
         }
 
         #nai-ext-reopen:focus-visible {
@@ -641,7 +647,7 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             font-size: 12px;
-            font-weight: 400;
+            font-weight: 500;
             color: var(--ekp-fg-primary);
         }
 
@@ -693,7 +699,7 @@
             border: 1px solid var(--ekp-border);
             border-radius: var(--ekp-radius-pill);
             font-size: 11px;
-            font-weight: 400;
+            font-weight: 500;
             cursor: pointer;
             transition: background var(--ekp-duration-fast) var(--ekp-easing),
                         border-color var(--ekp-duration-fast) var(--ekp-easing),
@@ -745,7 +751,7 @@
             border-radius: var(--ekp-radius-sm);
             color: var(--ekp-fg-primary);
             font-size: 12px;
-            font-weight: 400;
+            font-weight: 500;
             font-family: var(--ekp-font-mono);
             transition: border-color var(--ekp-duration-fast) var(--ekp-easing);
         }
@@ -822,7 +828,7 @@
         }
 
         .nai-ext-btn.danger:hover {
-            background: rgba(224, 123, 123, 0.12);
+            background: color-mix(in srgb, var(--ekp-error) 12%, transparent);
         }
 
         .nai-ext-btn.success {
@@ -850,8 +856,8 @@
 
         /* ============ QUEUE RESUME BANNER ============ */
         .nai-ext-queue-resume-banner {
-            background: rgba(224, 184, 92, 0.08);
-            border: 1px solid rgba(224, 184, 92, 0.3);
+            background: color-mix(in srgb, var(--ekp-warning) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--ekp-warning) 30%, transparent);
             border-radius: var(--ekp-radius-sm);
             padding: 8px 10px;
             margin-bottom: 6px;
@@ -901,8 +907,8 @@
         }
 
         .nai-ext-queue-item.failed {
-            background: rgba(224, 123, 123, 0.08);
-            border-color: rgba(224, 123, 123, 0.4);
+            background: color-mix(in srgb, var(--ekp-error) 8%, transparent);
+            border-color: color-mix(in srgb, var(--ekp-error) 40%, transparent);
             color: var(--ekp-error);
         }
 
@@ -1074,7 +1080,7 @@
 
         .nai-ext-settings-label {
             font-size: 12px;
-            font-weight: 400;
+            font-weight: 500;
             color: var(--ekp-fg-primary);
         }
 
@@ -1180,7 +1186,7 @@
             border: 1px solid transparent;
             border-radius: var(--ekp-radius-sm);
             font-size: 10px;
-            font-weight: 400;
+            font-weight: 500;
             font-family: var(--ekp-font-mono);
             color: var(--ekp-fg-muted);
             cursor: pointer;
@@ -1206,7 +1212,7 @@
         .nai-ext-tab-action {
             display: inline-block;
             margin-left: 3px;
-            font-size: 9px;
+            font-size: 10px;
             opacity: 0.5;
             cursor: pointer;
             padding: 0 2px;
@@ -1230,7 +1236,7 @@
 
         /* ============ CATEGORY BADGE ============ */
         .nai-ext-template-category {
-            font-size: 9px;
+            font-size: 10px;
             padding: 1px 5px;
             background: var(--ekp-bg-elevated);
             border: 1px solid var(--ekp-border);
@@ -1242,12 +1248,12 @@
 
         /* ============ NEGATIVE BADGE ============ */
         .nai-ext-neg-badge {
-            font-size: 9px;
+            font-size: 10px;
             font-weight: 600;
             padding: 1px 5px;
-            background: rgba(224, 123, 123, 0.15);
+            background: color-mix(in srgb, var(--ekp-error) 15%, transparent);
             color: var(--ekp-error);
-            border: 1px solid rgba(224, 123, 123, 0.4);
+            border: 1px solid color-mix(in srgb, var(--ekp-error) 40%, transparent);
             border-radius: 2px;
             flex-shrink: 0;
         }
@@ -1399,7 +1405,7 @@
 
         /* ============ TAG GROUP HEADERS ============ */
         .nai-ext-tag-group-header {
-            font-size: 9px;
+            font-size: 10px;
             font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -1486,7 +1492,7 @@
             right: 0;
             background: var(--ekp-bg-base);
             border-top: 1px solid var(--ekp-border);
-            z-index: 5;
+            z-index: var(--ekp-z-panel-footer);
         }
 
         #nai-ext-panel.minimized .nai-ext-footer {
@@ -1526,7 +1532,7 @@
 
         .nai-ext-footer-toggle {
             margin-left: auto;
-            font-size: 9px;
+            font-size: 10px;
             color: var(--ekp-fg-subtle);
             cursor: pointer;
             padding: 2px 5px;
@@ -1635,14 +1641,14 @@
           line-height: 1.2;
         }
         .nai-ext-eta-secondary {
-          font-size: 8.5px;
+          font-size: 10px;
           color: var(--ekp-fg-subtle);
           white-space: nowrap;
           line-height: 1.2;
         }
         .nai-ext-eta-primary.calibrating {
           color: var(--ekp-fg-muted);
-          font-weight: 400;
+          font-weight: 500;
         }
 
         .nai-ext-footer-label {
@@ -1697,13 +1703,13 @@
             white-space: nowrap;
             color: var(--ekp-fg-muted);
         }
-        #nai-ext-token-count.ok   { color: var(--ekp-success); border-color: rgba(110, 199, 139, 0.3); }
-        #nai-ext-token-count.warn { color: var(--ekp-warning); border-color: rgba(224, 184, 92, 0.3); }
-        #nai-ext-token-count.over { color: var(--ekp-error); border-color: rgba(224, 123, 123, 0.3); background: rgba(224, 123, 123, 0.08); }
+        #nai-ext-token-count.ok   { color: var(--ekp-success); border-color: color-mix(in srgb, var(--ekp-success) 30%, transparent); }
+        #nai-ext-token-count.warn { color: var(--ekp-warning); border-color: color-mix(in srgb, var(--ekp-warning) 30%, transparent); }
+        #nai-ext-token-count.over { color: var(--ekp-error); border-color: color-mix(in srgb, var(--ekp-error) 30%, transparent); background: color-mix(in srgb, var(--ekp-error) 8%, transparent); }
 
         /* ============ MODEL SELECTOR ============ */
         .nai-ext-model-btn {
-            font-size: 9px;
+            font-size: 10px;
             padding: 2px 5px;
             background: var(--ekp-bg-elevated);
             border: 1px solid var(--ekp-border);
@@ -1762,11 +1768,11 @@
             border-radius: var(--ekp-radius-sm);
             white-space: nowrap;
         }
-        #nai-ext-anlas-cost.free { color: var(--ekp-success); border-color: rgba(110, 199, 139, 0.3); }
-        #nai-ext-anlas-cost.cheap { color: var(--ekp-warning); border-color: rgba(224, 184, 92, 0.3); }
-        #nai-ext-anlas-cost.costly { color: var(--ekp-error); border-color: rgba(224, 123, 123, 0.3); background: rgba(224, 123, 123, 0.08); }
+        #nai-ext-anlas-cost.free { color: var(--ekp-success); border-color: color-mix(in srgb, var(--ekp-success) 30%, transparent); }
+        #nai-ext-anlas-cost.cheap { color: var(--ekp-warning); border-color: color-mix(in srgb, var(--ekp-warning) 30%, transparent); }
+        #nai-ext-anlas-cost.costly { color: var(--ekp-error); border-color: color-mix(in srgb, var(--ekp-error) 30%, transparent); background: color-mix(in srgb, var(--ekp-error) 8%, transparent); }
         .nai-ext-opus-toggle {
-            font-size: 9px;
+            font-size: 10px;
             padding: 2px 6px;
             border: 1px solid var(--ekp-border);
             border-radius: var(--ekp-radius-sm);
@@ -1777,7 +1783,7 @@
             font-weight: 500;
             transition: background var(--ekp-duration-fast) var(--ekp-easing);
         }
-        .nai-ext-opus-toggle.active { background: rgba(124, 58, 237, 0.2); color: #a78bfa; border-color: rgba(124, 58, 237, 0.4); }
+        .nai-ext-opus-toggle.active { background: color-mix(in srgb, var(--ekp-accent) 14%, transparent); color: var(--ekp-accent); border-color: color-mix(in srgb, var(--ekp-accent) 40%, transparent); }
 
         /* Body padding-bottom to clear footer */
         .nai-ext-body {
@@ -1791,8 +1797,8 @@
             left: 0;
             right: 0;
             bottom: 0;
-          background: linear-gradient(180deg, rgba(30, 30, 36, 0.98) 0%, rgba(22, 22, 26, 0.995) 100%);
-            z-index: 20;
+          background: linear-gradient(180deg, color-mix(in srgb, var(--ekp-bg-elevated) 98%, transparent) 0%, color-mix(in srgb, var(--ekp-bg-surface) 99.5%, transparent) 100%);
+            z-index: var(--ekp-z-panel-overlay);
             overflow-y: auto;
           padding: 14px;
           opacity: 0;
@@ -1890,10 +1896,11 @@
           padding: 12px 14px;
           border: 1px solid var(--ekp-border-strong);
           border-radius: var(--ekp-radius-lg);
-          background: linear-gradient(180deg, rgba(95, 191, 168, 0.08) 0%, rgba(95, 191, 168, 0.03) 100%);
+          background: linear-gradient(180deg, color-mix(in srgb, var(--ekp-accent) 8%, transparent) 0%, color-mix(in srgb, var(--ekp-accent) 3%, transparent) 100%);
         }
 
         .nai-ext-help-about-copy {
+          font-weight: 400;
           font-family: var(--ekp-font-sans);
           font-size: 12px;
           line-height: 1.6;
@@ -1917,7 +1924,7 @@
           align-items: center;
           padding: 4px 8px;
           border-radius: var(--ekp-radius-pill);
-          border: 1px solid rgba(95, 191, 168, 0.18);
+          border: 1px solid color-mix(in srgb, var(--ekp-accent) 18%, transparent);
           background: rgba(255, 255, 255, 0.03);
           color: var(--ekp-fg-primary);
           font-size: 10px;
@@ -1998,7 +2005,7 @@
             right: 0;
             bottom: 0;
             background: var(--ekp-bg-surface);
-            z-index: 20;
+            z-index: var(--ekp-z-panel-overlay);
             padding: 12px;
             overflow-y: auto;
         }
@@ -3772,7 +3779,7 @@
             <!-- Batch Raw Import Modal -->
             <div id="nai-ext-batch-modal">
                 <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Batch Raw Import</span>
+                    <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Batch Raw Import</span>
                 <button class="nai-ext-help-close" id="nai-ext-batch-close" title="Close batch import">${PANEL_ICONS.close}<span>Close</span></button>
                 </div>
                 <div class="nai-ext-batch-hint">Paste raw prompts below. Separate each prompt with <code style="background:var(--ekp-bg-elevated);padding:1px 4px;border:1px solid var(--ekp-border);border-radius:3px;color:var(--ekp-accent);">---</code> on its own line. Each block = 1 item in queue.</div>
@@ -3906,7 +3913,7 @@
                         <!-- Search + Stats -->
                         <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center;">
                             <input type="text" class="nai-ext-input" id="nai-ext-placeholder-search" placeholder="Search..." style="flex:1;font-size:11px;padding:5px 8px;">
-                            <div style="font-size:10px;color:#666;font-weight:600;min-width:60px;text-align:right;"><span id="nai-ext-placeholder-stats">0/0</span></div>
+                            <div style="font-size:10px;color:var(--ekp-fg-subtle);font-weight:600;min-width:60px;text-align:right;"><span id="nai-ext-placeholder-stats">0/0</span></div>
                         </div>
 
                         <!-- Values list -->
@@ -4039,7 +4046,7 @@
                 <!-- Strip 4: Token Counter + Quality Tags -->
                 <div class="nai-ext-footer-strip" id="nai-ext-quality-strip">
                     <div class="nai-ext-footer-panel" id="nai-ext-quality-panel">
-                        <div style="font-size:10px;color:#666;font-weight:600;margin-bottom:5px;">Model Quality Tags</div>
+                        <div style="font-size:10px;color:var(--ekp-fg-subtle);font-weight:600;margin-bottom:5px;">Model Quality Tags</div>
                         <div id="nai-ext-model-tabs" style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:6px;">
                             <button class="nai-ext-model-btn" data-model="v5_full">V5 Full</button>
                             <button class="nai-ext-model-btn" data-model="v5_curated">V5 Cur</button>
@@ -4063,7 +4070,7 @@
                 <!-- Strip 5: Anlas Calculator -->
                 <div class="nai-ext-footer-strip" id="nai-ext-anlas-strip">
                     <div class="nai-ext-footer-panel" id="nai-ext-anlas-panel">
-                        <div style="font-size:10px;color:#666;font-weight:600;margin-bottom:6px;">Anlas Cost Calculator</div>
+                        <div style="font-size:10px;color:var(--ekp-fg-subtle);font-weight:600;margin-bottom:6px;">Anlas Cost Calculator</div>
 
                         <!-- Opus plan toggle -->
                         <div class="nai-ext-anlas-row" style="margin-bottom:7px;">
@@ -4073,7 +4080,7 @@
 
                         <!-- Precise Reference counter -->
                         <div class="nai-ext-anlas-row">
-                            <label title="Each Precise Reference costs +5 Anlas per image">Precise Ref <span style="color:#999;">(+5 ea)</span></label>
+                            <label title="Each Precise Reference costs +5 Anlas per image">Precise Ref <span style="color:var(--ekp-fg-subtle);">(+5 ea)</span></label>
                             <div class="nai-ext-anlas-spinner">
                                 <button id="nai-ext-ref-dec" title="Remove one Precise Reference">−</button>
                                 <span id="nai-ext-ref-count">0</span>
@@ -4083,7 +4090,7 @@
 
                         <!-- Vibe Transfer counter -->
                         <div class="nai-ext-anlas-row">
-                            <label title="5th+ Vibe Transfer costs +2 Anlas each">Vibe Transfer <span style="color:#999;">(5th+ +2 ea)</span></label>
+                            <label title="5th+ Vibe Transfer costs +2 Anlas each">Vibe Transfer <span style="color:var(--ekp-fg-subtle);">(5th+ +2 ea)</span></label>
                             <div class="nai-ext-anlas-spinner">
                                 <button id="nai-ext-vibe-dec" title="Remove one Vibe Transfer">−</button>
                                 <span id="nai-ext-vibe-count">0</span>
@@ -4269,7 +4276,7 @@
 
         const displayText = name ? name : content;
         const subtitle = name
-          ? `<div style="font-size:10px;color:#888;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(content.substring(0, 50))}${content.length > 50 ? "..." : ""}</div>`
+          ? `<div style="font-size:10px;color:var(--ekp-fg-subtle);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(content.substring(0, 50))}${content.length > 50 ? "..." : ""}</div>`
           : "";
 
         return `
@@ -4358,7 +4365,7 @@
     modal.id = modalId;
     modal.style.cssText = `
       position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);
-      z-index:99999;display:flex;align-items:center;justify-content:center;
+      z-index:var(--ekp-z-modal);display:flex;align-items:center;justify-content:center;
     `;
     modal.innerHTML = `
       <div style="background:var(--ekp-bg-elevated);border:1px solid var(--ekp-border-strong);border-radius:5px;padding:16px;width:340px;max-width:95vw;font-family:var(--ekp-font-mono);font-size:13px;color:var(--ekp-fg-primary);">
@@ -4552,7 +4559,7 @@
           const count = state.selectedPlaceholders[type]?.length || 0;
           const badge =
             count > 0
-              ? `<sup style="font-size:9px;color:#16a34a;">(${count})</sup>`
+              ? `<sup style="font-size:10px;color:var(--ekp-success);">(${count})</sup>`
               : "";
           const isActive = state.currentPlaceholderTab === type;
           const actions = isActive
@@ -4717,13 +4724,13 @@
     if (filtered.length > visibleCount) {
       html += `
         <div style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:4px 0;">
-          <span style="font-size:10px;color:#666;">Showing ${visibleCount}/${filtered.length}</span>
+          <span style="font-size:10px;color:var(--ekp-fg-subtle);">Showing ${visibleCount}/${filtered.length}</span>
           <button class="nai-ext-btn secondary" id="nai-ext-load-more-placeholders" style="padding:4px 8px;font-size:10px;">Load +${CONFIG.PLACEHOLDER_RENDER_PAGE_SIZE}</button>
         </div>
       `;
     } else if (filtered.length > CONFIG.PLACEHOLDER_RENDER_PAGE_SIZE) {
       html += `
-        <div style="width:100%;font-size:10px;color:#666;padding:2px 0;">Showing all ${filtered.length} values</div>
+        <div style="width:100%;font-size:10px;color:var(--ekp-fg-subtle);padding:2px 0;">Showing all ${filtered.length} values</div>
       `;
     }
 
@@ -4787,7 +4794,7 @@
       MODIFIER_PRESETS.refSheets.items.forEach((item) => {
         html += `<button class="nai-ext-btn secondary" data-insert-tag="${escapeHtml(item.tags)}" style="text-align:left;font-size:10px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;" title="${escapeHtml(item.title)}">
           <span style="font-weight:600;color:var(--ekp-accent);">${escapeHtml(item.label)}</span>
-          <span style="font-size:9px;color:var(--ekp-fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.tags)}</span>
+          <span style="font-size:10px;color:var(--ekp-fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.tags)}</span>
         </button>`;
       });
       html += `</div>`;
@@ -4837,7 +4844,7 @@
         (w, i) => `
             <div class="nai-ext-weight-row">
                 <span class="nai-ext-weight-tag" title="${escapeHtml(w.full)}">${escapeHtml(w.tag)}</span>
-                <span style="font-size:9px;color:#888;margin-left:4px;">${w.format === "v45" ? "V4.5" : "Legacy"}</span>
+                <span style="font-size:10px;color:var(--ekp-fg-subtle);margin-left:4px;">${w.format === "v45" ? "V4.5" : "Legacy"}</span>
                 <input type="range" class="nai-ext-weight-slider"
                        min="-1" max="2" step="0.1" value="${w.weight}"
                        data-index="${i}" data-tag="${escapeHtml(w.tag)}" data-format="${w.format}" data-original="${escapeHtml(w.full)}">
@@ -5359,7 +5366,7 @@
         "Select template(s) and placeholder values to preview";
       preview.textContent = emptyMessage;
       preview.title = emptyMessage;
-      preview.style.color = "#999";
+      preview.style.color = "var(--ekp-fg-subtle)";
       if (previewNeg) {
         previewNeg.style.display = "none";
         previewNeg.title = "";
@@ -5370,7 +5377,7 @@
       if (footerPreviewText) {
         footerPreviewText.textContent = "No template selected";
         footerPreviewText.title = emptyMessage;
-        footerPreviewText.style.color = "#888";
+        footerPreviewText.style.color = "var(--ekp-fg-subtle)";
       }
       return;
     }
@@ -5407,10 +5414,10 @@
         }
       }
       preview.textContent = result;
-      preview.style.color = "#16a34a";
+      preview.style.color = "var(--ekp-success)";
     } else {
       preview.textContent = content;
-      preview.style.color = "#666";
+      preview.style.color = "var(--ekp-fg-muted)";
     }
 
     if (state.selectedTemplates.length > 1) {
@@ -5439,7 +5446,9 @@
         preview.textContent || "No template selected";
       footerPreviewText.title = footerPreviewText.textContent;
       footerPreviewText.style.color =
-        state.selectedTemplates.length === 0 ? "#888" : "#444";
+        state.selectedTemplates.length === 0
+          ? "var(--ekp-fg-subtle)"
+          : "var(--ekp-fg-muted)";
     }
   }
 
@@ -7307,7 +7316,7 @@
       </div>
       <div class="nai-ext-resume-actions">
         <button class="nai-ext-btn secondary" id="nai-ext-resume-saved-queue" style="font-size:10px;padding:3px 8px;">Resume Queue</button>
-        <button class="nai-ext-btn" id="nai-ext-discard-saved-queue" style="font-size:10px;padding:3px 8px;background:#fee2e2;border-color:#ef4444;color:#b91c1c;">Discard</button>
+        <button class="nai-ext-btn danger" id="nai-ext-discard-saved-queue" style="font-size:10px;padding:3px 8px;">Discard</button>
       </div>
     `;
 

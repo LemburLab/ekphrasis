@@ -4,6 +4,24 @@
 > Since there is no git history, versions prior to 3.2.0 were reconstructed
 > from evidence in the code (migration code, storage key suffixes, comments).
 
+## [4.3.2] — October 2026
+
+### Changed
+
+- **Palette B ("phosphor")** — design tokens in the `STYLES` block retuned for separation. Surfaces step further apart (`bg-base` `#090A0C` → `bg-surface` `#16171B` → `bg-elevated` `#24262A`, hover `#313237`, active `#3D3E43`), and borders now sit above the active fill (`border` `#4A4C50`, `border-strong` `#6A6C71`) so the active row keeps its edge. Accent brightened to `#42DAB7`; status colors re-spaced so success no longer reads as the accent (`success` `#91E155`, `warning` `#FFDA7D`, `error` `#FF7072`, `info` `#8AB9FF`). Text: `fg-primary` `#F6F7FA`, `fg-muted` `#C7C9CE`, `fg-subtle` `#A7A9AE`.
+- **Tints follow the tokens** — 31 hardcoded `rgba()` copies of old token colors (status badge borders, accent washes, panel/header/help gradients, focus ring) now use `color-mix()` on the `--ekp-*` variable, so a token change carries through.
+- **Opus toggle** — active state uses the accent instead of a second (purple) accent.
+- **Minimum type size 10px** — 11 rules/inline styles at 9px or 8.5px raised to 10px.
+- **Focus ring 40% → 55%** — the ring now reaches 3.9:1 on `bg-surface` (was ~2.6:1, under the 3:1 a focus indicator needs).
+- **Z-index on tokens** — the token block declares `--ekp-z-panel` (10000), `--ekp-z-panel-footer` (5), `--ekp-z-panel-overlay` (20) and `--ekp-z-modal` (10300); the panel, reopen chip, footer, Help/Batch overlays and the Edit Template overlay (was an inline `z-index:99999`) use them.
+- **Heavier UI text** — the panel now defaults to IBM Plex Mono Medium (500) instead of Regular (400): template previews, inputs, tabs, placeholder chips, settings labels and everything that inherited the default. Headings and names stay at 600; help-modal prose (Plex Sans) stays at 400. The one inline `font-weight:700` (Batch Raw Import heading) is now 600, per the no-bold rule.
+
+### Fixed
+
+- **Light-theme leftovers on the dark panel** — inline `#666`/`#888`/`#999`/`#444`/`#16a34a` colors replaced with `fg-subtle`/`fg-muted`/`success` tokens (the footer preview at `#444` was ~1.9:1 against the panel); the saved-queue Discard button uses the existing `.nai-ext-btn.danger` style instead of a pink light-theme fill.
+
+---
+
 ## [4.3.1] — August 2026
 
 ### Removed

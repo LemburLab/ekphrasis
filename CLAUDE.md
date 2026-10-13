@@ -4,9 +4,9 @@
 
 Single-file Tampermonkey userscript for NovelAI (`novelai.net/image`).
 **Entry point:** `ekphrasis.user.js`
-**Current version:** 4.3.0 | **Storage documents:** `ekphrasis.library.v4`, `ekphrasis.settings.v4`, `ekphrasis.session.v4`
+**Current version:** 4.3.2 | **Storage documents:** `ekphrasis.library.v4`, `ekphrasis.settings.v4`, `ekphrasis.session.v4`
 
-**Landing page:** `index.html` (brand dark theme, IBM Plex, teal accent `#5FBFA8`)
+**Landing page:** `index.html` (brand dark theme, palette B "phosphor", IBM Plex, teal accent `#42DAB7`; tokens in `colors_and_type.css` must match the `STYLES` token block — `scratch/verify.js` checks it)
 **Logo assets:** `assets/images/logo1.svg` (square icon mark), `assets/images/logo2.svg` (wordmark only), `assets/images/logo3.svg` (full `▌ekphrasis` wordmark — primary logo)
 
 ## Versioning — must be updated on every change

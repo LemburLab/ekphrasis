@@ -65,7 +65,7 @@
         height: 5px;
         background: var(--ekp-accent);
         border-radius: 9999px;
-        box-shadow: 0 0 0 3px rgba(95, 191, 168, 0.18);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--ekp-accent) 18%, transparent);
       }
 
       h2.section-title {
@@ -102,8 +102,8 @@
       }
       .code-accent {
         color: var(--ekp-accent);
-        background: rgba(95, 191, 168, 0.08);
-        border-color: rgba(95, 191, 168, 0.3);
+        background: color-mix(in srgb, var(--ekp-accent) 8%, transparent);
+        border-color: color-mix(in srgb, var(--ekp-accent) 30%, transparent);
       }
 
       .kbd {
@@ -223,7 +223,7 @@
         background:
           radial-gradient(
             circle at 22% 28%,
-            rgba(95, 191, 168, 0.06),
+            color-mix(in srgb, var(--ekp-accent) 6%, transparent),
             transparent 50%
           ),
           radial-gradient(
@@ -425,7 +425,7 @@
         inset: -22px -28px;
         background: radial-gradient(
           circle at 30% 30%,
-          rgba(95, 191, 168, 0.08),
+          color-mix(in srgb, var(--ekp-accent) 8%, transparent),
           transparent 60%
         );
         pointer-events: none;
@@ -445,6 +445,7 @@
           0 0 0 1px rgba(255, 255, 255, 0.02) inset;
         overflow: hidden;
         font-family: var(--ekp-font-mono);
+        font-weight: 500;
       }
 
       .panel-head {
@@ -529,7 +530,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 9.5px;
+        font-size: 10px;
         font-weight: 500;
         letter-spacing: 1.5px;
         text-transform: uppercase;
@@ -603,7 +604,7 @@
         color: var(--ekp-fg-subtle);
       }
       .panel-list .item .badge-n {
-        font-size: 9px;
+        font-size: 10px;
         font-weight: 600;
         padding: 1px 5px;
         background: rgba(224, 123, 123, 0.15);
@@ -638,7 +639,7 @@
         color: var(--ekp-fg-primary);
       }
       .panel-actions .kbd-i {
-        font-size: 9px;
+        font-size: 10px;
         color: rgba(10, 31, 26, 0.6);
         margin-left: 2px;
       }
@@ -688,7 +689,7 @@
         color: var(--ekp-accent);
         letter-spacing: 1px;
         text-transform: uppercase;
-        font-size: 9px;
+        font-size: 10px;
         margin-bottom: 3px;
       }
       .panel-annotation::before {
@@ -768,9 +769,9 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: rgba(95, 191, 168, 0.08);
+        background: color-mix(in srgb, var(--ekp-accent) 8%, transparent);
         color: var(--ekp-accent);
-        border: 1px solid rgba(95, 191, 168, 0.25);
+        border: 1px solid color-mix(in srgb, var(--ekp-accent) 25%, transparent);
         border-radius: var(--ekp-radius-sm);
         margin-bottom: 14px;
       }
@@ -857,8 +858,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid rgba(95, 191, 168, 0.4);
-        background: rgba(95, 191, 168, 0.08);
+        border: 1px solid color-mix(in srgb, var(--ekp-accent) 40%, transparent);
+        background: color-mix(in srgb, var(--ekp-accent) 8%, transparent);
         border-radius: var(--ekp-radius-sm);
         letter-spacing: 0.5px;
       }
@@ -879,7 +880,7 @@
         color: var(--ekp-accent);
         text-decoration: underline;
         text-underline-offset: 2px;
-        text-decoration-color: rgba(95, 191, 168, 0.4);
+        text-decoration-color: color-mix(in srgb, var(--ekp-accent) 40%, transparent);
       }
       .step-body p a:hover {
         text-decoration-color: var(--ekp-accent);
@@ -897,7 +898,7 @@
       }
       .step-body .step-extra .lbl {
         color: var(--ekp-fg-subtle);
-        font-size: 9px;
+        font-size: 10px;
         letter-spacing: 1.5px;
         text-transform: uppercase;
         margin-right: 6px;
@@ -929,14 +930,14 @@
       }
       .syn-card .h .badge {
         font-family: var(--ekp-font-mono);
-        font-size: 9px;
+        font-size: 10px;
         font-weight: 600;
         letter-spacing: 0.5px;
         padding: 1px 5px;
         border-radius: 2px;
-        background: rgba(95, 191, 168, 0.15);
+        background: color-mix(in srgb, var(--ekp-accent) 15%, transparent);
         color: var(--ekp-accent);
-        border: 1px solid rgba(95, 191, 168, 0.4);
+        border: 1px solid color-mix(in srgb, var(--ekp-accent) 40%, transparent);
       }
       .syn-card h3 {
         font-family: var(--ekp-font-mono);
@@ -1021,7 +1022,7 @@
         transition: background 150ms;
       }
       details.faq[open] {
-        background: rgba(95, 191, 168, 0.025);
+        background: color-mix(in srgb, var(--ekp-accent) 2.5%, transparent);
       }
       details.faq summary {
         list-style: none;
@@ -1087,7 +1088,7 @@
         color: var(--ekp-accent);
         text-decoration: underline;
         text-underline-offset: 2px;
-        text-decoration-color: rgba(95, 191, 168, 0.4);
+        text-decoration-color: color-mix(in srgb, var(--ekp-accent) 40%, transparent);
       }
 
       /* ─── install banner / cta ───────────────────────────── */
@@ -1202,7 +1203,7 @@
         <a class="nav-brand" href="#top">
           <img src="assets/images/logo1.svg" alt="" />
           <span><span class="cur">▌</span>ekphrasis</span>
-          <span class="v">v4.3.1</span>
+          <span class="v">v4.3.2</span>
         </a>
         <div class="nav-spacer"></div>
         <div class="nav-links">
@@ -1337,7 +1338,7 @@
           <div class="panel" aria-hidden="true">
             <div class="panel-head">
               <div class="title">
-                <span class="cur">▌</span>ekphrasis<span class="v">v4.3.1</span>
+                <span class="cur">▌</span>ekphrasis<span class="v">v4.3.2</span>
               </div>
               <div class="spacer"></div>
               <div class="ico" title="close">
@@ -2080,7 +2081,7 @@
                   color: var(--ekp-accent);
                   text-decoration: underline;
                   text-underline-offset: 2px;
-                  text-decoration-color: rgba(95, 191, 168, 0.4);
+                  text-decoration-color: color-mix(in srgb, var(--ekp-accent) 40%, transparent);
                 "
                 >issue</a
               >
@@ -2362,7 +2363,7 @@
           <img src="assets/images/logo1.svg" alt="" />
           <span><span style="color: var(--ekp-accent)">▌</span>ekphrasis</span>
         </span>
-        <span>v4.3.1 · MIT</span>
+        <span>v4.3.2 · MIT</span>
         <span class="spacer"></span>
         <a href="./ekphrasis.user.js">Install</a>
         <span class="dot">·</span>

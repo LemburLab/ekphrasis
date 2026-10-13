@@ -65,6 +65,40 @@ check("v4 storage documents declared", () => {
   }
 });
 
+console.log("\n[Design tokens — userscript vs colors_and_type.css]");
+
+// The userscript inlines its tokens (no build step), and the landing page
+// loads colors_and_type.css. Both must carry the same literal values, or the
+// panel and the landing page drift apart (as they did between v4.0.2 and 4.3.1).
+const TOKENS_CSS_PATH = path.join(ROOT, "colors_and_type.css");
+const tokensCss = fs.readFileSync(TOKENS_CSS_PATH, "utf8");
+
+function readTokens(src) {
+  const out = {};
+  for (const m of src.matchAll(/(--ekp-[a-z0-9-]+)\s*:\s*([^;]+);/g)) {
+    out[m[1]] = m[2].trim().replace(/\s+/g, " ").toLowerCase();
+  }
+  return out;
+}
+
+const tokenBlock = (script.match(/DESIGN TOKENS[\s\S]*?\n\s*\}/) || [])[0];
+check("userscript DESIGN TOKENS block found", () => Boolean(tokenBlock));
+
+if (tokenBlock) {
+  const scriptTokens = readTokens(tokenBlock);
+  const cssTokens = readTokens(tokensCss);
+  // Literal values only: var()/color-mix() expressions are written per file.
+  const literal = Object.entries(scriptTokens).filter(
+    ([, v]) => !/var\(|color-mix\(/.test(v),
+  );
+  check(`token values in sync (${literal.length} literal tokens)`, () => {
+    const drift = literal
+      .filter(([k, v]) => cssTokens[k] !== v)
+      .map(([k, v]) => `${k}: script=${v} css=${cssTokens[k] ?? "missing"}`);
+    if (drift.length) throw new Error(drift.join("; "));
+  });
+}
+
 console.log("\n[Tools & Styles toolkit — plan §1: Art Style & Medium Presets]");
 
 const styleGroup = script.match(/const STYLE_PRESETS = \{[\s\S]*?\n {2}\};/);
