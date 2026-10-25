@@ -2,9 +2,9 @@
   <img src="assets/images/logo3.svg" alt="Ekphrasis" width="320" />
 </p>
 
-A Tampermonkey userscript that adds a prompt studio panel to [NovelAI](https://novelai.net/image). Manage templates, placeholders, composition presets, and batch queues — all without leaving the page.
+A Tampermonkey userscript that adds a prompt studio panel to [NovelAI](https://novelai.net/image). Manage templates, placeholders, art-style presets, and batch queues — all without leaving the page.
 
-**Current version:** 4.3.0
+**Current version:** 4.3.1
 
 ---
 
@@ -30,7 +30,7 @@ Multiple values can be selected to generate all combinations via the queue.
 
 ### Tools & Styles (NovelAI V4.5 & V5 Toolkit)
 The collapsible **Tools & Styles** section provides fast one-click tag insertion across 4 dedicated workflows:
-- **Styles**: Art Movements (`art nouveau`, `ukiyo-e`, `surrealism`), Traditional (`watercolor`, `oil painting`, `ink drawing`), and Digital (`lineart`, `painterly`, `vector`).
+- **Styles**: Art Movements (`art nouveau`, `ukiyo-e`, `surrealism`), Traditional (`watercolor`, `oil painting`, `ink drawing`), and Digital (`lineart`, `painterly`, `vector style`).
 - **Modifiers**: Dataset switches (`background dataset` for pure scenery, `fur dataset`), Rating tags (`rating:general`, `sensitive`, `questionable`, `explicit`), and V4.5 negative suppression modifiers (`-0.8::feet::`, `-1::extra limbs::`, `-1::bad anatomy::`).
 - **Ref Sheets**: Instant reference prompts for V4.5 *Precise Reference* workflows (**Turnaround Sheet**, **Expression Sheet**, and **Costume Concept**).
 - **Interactions**: Multi-character action tag inserters (`mutual#holding hands`, `source#hugging, target#hugging`, `mutual#looking at each other`).
@@ -58,11 +58,12 @@ The **Anlas** footer strip estimates the Anlas cost per generation:
 
 Anlas factors (Vibe Transfer count, Precise Reference count, Opus Plan status) are also auto-detected from the live NovelAI DOM via polling and MutationObserver.
 
-### Composition
-Quick-pick buttons organized into 15 named composition bundles (e.g. Close-Up Portrait, Dutch Angle, Dynamic Action). Each bundle appends 2–4 tags at once. Hover any bundle to preview the tags in a tooltip.
+The **FREE** toggle in the panel footer forces NovelAI's steps value to 28, right away and again before every **Apply+** or queue run.
 
 ### Batch Queue
 Automatically generates every permutation of templates × placeholder combinations and queues them for sequential generation. Supports configurable delay between generations to avoid rate limiting.
+
+**Keyboard control** — **Ctrl+Enter** starts or resumes the queue, **Ctrl+.** pauses it, **Ctrl+Shift+.** stops it. The shortcuts are ignored while a text field or the prompt editor has focus.
 
 **Batch Raw Import** — click the clipboard icon in the queue bar to paste multiple prompts at once without needing templates. Separate each prompt with `---` on its own line:
 
@@ -94,6 +95,8 @@ Use `||opt1|opt2|opt3||` in a template. At queue time, Ekphrasis expands every v
 ||red|blue|green|| hair, ||smiling|neutral|| expression
 → 6 combinations generated
 ```
+
+Expansion is off by default: turn on **RAND** in the panel footer first. With RAND on, **Apply+** resolves each block to one random option.
 
 ### Help Modal
 Press **?** in the panel header to open an in-panel reference for NovelAI V5 prompting, weight syntax, randomizer syntax, and placeholder substitution rules.
@@ -137,7 +140,7 @@ Legacy `nai_ext_*` keys are automatically migrated on first run and left in plac
 | V4.5 Full | `location, very aesthetic, masterpiece, no text` |
 | V4.5 Curated | `location, masterpiece, no text, -0.8::feet::, rating:general` |
 | V4 Full | `no text, best quality, very aesthetic, absurdres` |
-| V4 Curated | `amazing quality, very aesthetic, absurdres` |
+| V4 Curated | `rating:general, amazing quality, very aesthetic, absurdres` |
 | V3 | `best quality, amazing quality, very aesthetic, absurdres` |
 
 ### Anlas Cost Reference
@@ -162,6 +165,8 @@ Legacy `nai_ext_*` keys are automatically migrated on first run and left in plac
 | `CHANGELOG.md` | Full version history |
 | `ROADMAP.md` | Planned features |
 | `docs/SCHEMA.md` | Storage document schema reference |
+| `scratch/verify.js` | Automated checks (syntax, version sync, storage keys, landing page claims): `node scratch/verify.js` |
+| `novelai-v5-prompting/` | Agent skill (`SKILL.md` + example prompts) for writing NovelAI V5 prompts |
 
 ---
 
@@ -182,7 +187,7 @@ Bug reports, feature requests, and pull requests are welcome.
 
 ### Reporting Issues
 
-1. Open an [issue](../../issues) and describe the problem clearly
+1. Open an [issue](https://gitlab.com/adenaufal/ekphrasis/-/issues) and describe the problem clearly
 2. Include your browser, Tampermonkey version, and the current script version (shown in the panel footer)
 3. If the panel fails to load, open DevTools console and paste any relevant errors
 4. If the issue is related to a NovelAI UI change, note which element or selector appears to be broken
@@ -192,9 +197,10 @@ Bug reports, feature requests, and pull requests are welcome.
 1. Fork the repository and create a branch from `main`
 2. All logic lives in the single `ekphrasis.user.js` file — keep it that way (no module splitting)
 3. Follow the existing style: ES6+, 2-space indent, no external dependencies
-4. Update `@version` in the UserScript header **and** `CONFIG.VERSION` in the script body — both must be in sync
+4. Update `@version` in the UserScript header, `CONFIG.VERSION` in the script body, **and** the version chips in `index.html` — all must be in sync
 5. Add a brief entry to `CHANGELOG.md` under a new version heading
-6. Submit the PR with a clear description of what changed and why
+6. Run `node scratch/verify.js` and make sure every check passes
+7. Submit the PR with a clear description of what changed and why
 
 ---
 
@@ -206,6 +212,10 @@ See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
 | Version | Date | Summary |
 |---|---|---|
+| [4.3.1](CHANGELOG.md#431--august-2026) | Aug 2026 | Cleanup release — dead randomizer-preview code removed, user-created tab names escaped, landing page claims matched to the script |
+| [4.3.0](CHANGELOG.md#430--august-2026) | Aug 2026 | Tools & Styles toolkit — Styles, Modifiers, Ref Sheets, and Interactions sub-tabs |
+| [4.2.0](CHANGELOG.md#420--august-2026) | Aug 2026 | NovelAI V5 Full & Curated — model presets, model-aware token counter, Opus allowance rules, V5 guide in Help |
+| [4.0.2](CHANGELOG.md#402--may-2026) | May 2026 | Inline SVG icons replace emoji, design-token N badge, new section chevrons |
 | [4.0.1](CHANGELOG.md#401--may-2026) | May 2026 | UI polish release — smoother dragging, clearer contrast, branded header/reopen icon, Help/About refresh |
 | [4.0.0](CHANGELOG.md#400--may-2026) | May 2026 | Schema v4 — unified library/settings/session docs, stable ID-based linking, direct `library.json` export/import |
 | [3.9.1](CHANGELOG.md#391--may-2026) | May 2026 | Brand design system — `--ekp-*` CSS tokens, IBM Plex fonts, SVG logos, landing page redesign |
